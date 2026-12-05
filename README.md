@@ -64,10 +64,12 @@ Ghost Wallet's app, market collector, match engine, enrollment service, native m
 
 ## Screens from the working app
 
-| Seeker home | Offline strategy comparison |
+| First launch | Rules before wallet approval |
 |---|---|
-| ![Seeker home screen](media/01-home.png) | ![Two thresholds on the same starting basket](media/02-compare.png) |
-| **Recorded turning point** | **Verified Devnet enrollment** |
-| ![Ledger-linked turning point](media/03-turning-point.png) | ![Verified test-wallet enrollment](media/04-enrollment.png) |
+| ![Home screen of a fresh Android install](media/phone-first-home.png) | ![The two paper portfolios and the signed rule](media/phone-first-rules.png) |
+| **Final difference** | **Observations, reference prices and fill** |
+| ![Ghost B finished 0.017621 USDC ahead](media/phone-first-result.png) | ![Price sources and both recorded actions](media/phone-first-ledger.png) |
 
-The demo combines actual Seeker and Android emulator captures with English narration and captions. Its date, build coverage and test limits appear in the [QA record](evidence/acceptance.md). [English captions](media/demo.en.srt) · [Thumbnail](media/thumbnail.jpg) · [Actual exported result card](media/result-card.png) · [Art inventory and generation prompts](art/README.md) · [Track and submission copy](docs/track.md)
+The screenshots show the release APK on a fresh Android 16 emulator with the official Fake Wallet. Its signed first match settled from a GeckoTerminal pool, independent CoinGecko reference and a real 20 USDC Jupiter quote. [Fresh-install evidence](evidence/fresh-android-first-match.json) · [0.2.0 build checks](evidence/android-v0.2-build.md) · [Signature, market and language tests](evidence/pocket-regression.md)
+
+The video combines Android emulator and Seeker footage. [English captions](media/demo.en.srt) · [Thumbnail](media/thumbnail.jpg) · [Actual exported result card](media/result-card.png) · [Art inventory](art/README.md) · [Submission copy](docs/track.md) · [0.1.0 verification archive](evidence/acceptance.md)

@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.000
+Would buying SOL now beat waiting for a dip? Ghost Wallet tests both decisions with the same starting balance. I open Start a wallet match.
+
+2
+00:00:11.000 --> 00:00:25.000
+Both ghosts start with four SOL and four hundred simulated USDC. A buys twenty USDC of SOL at the opening price. B waits for the chosen dip.
+
+3
+00:00:25.000 --> 00:00:37.000
+The test wallet shows a domain verification warning in this run. I authorize the app, then approve its message. The signature commits the rules.
+
+4
+00:00:37.000 --> 00:00:47.000
+The phone verifies the returned signature and saves this private match. Both portfolios use practice funds.
+
+5
+00:00:47.000 --> 00:01:01.000
+A bought about zero point three six six SOL with twenty simulated USDC. B held. The screen shows the pool observation, its CoinGecko reference, and the Jupiter fill.
+
+6
+00:01:01.000 --> 00:01:17.000
+At the next valuation, B finished just under two cents ahead. Its half percent entry threshold never triggered. The app saved the signed match and its two observations.
+
+7
+00:01:17.000 --> 00:01:26.000
+The exact gap was zero point zero one seven six two one USDC. The result card displays each closing balance to four decimal places.
+
+8
+00:01:26.000 --> 00:01:38.000
+The first pool observation was fifty four point six two USDC per SOL. Roughly a minute later, it was fifty four point five eight. Both ghosts held at the close.
+
+9
+00:01:38.000 --> 00:01:53.000
+In this separate Seeker test, the installed model reads a new sentence in airplane mode. The requested drop is six point three five percent, with a twenty USDC budget.
+
+10
+00:01:53.000 --> 00:02:07.000
+This recorded match uses GeckoTerminal observations and Jupiter quotes. A bought at the open. B waited. At the next valuation, the gap narrowed by just over ten cents.
+
+11
+00:02:07.000 --> 00:02:18.000
+Install the APK, open Start a wallet match, and approve the message in a compatible Solana wallet. Keep the app online for market observations.

@@ -34,4 +34,4 @@ Buy SOL now, or wait for a dip? I built Ghost Wallet for Seeker. Sign two paper-
 [Solana Mobile templates](https://templates.solanamobile.com/) · [Mobile Wallet Adapter](https://docs.solanamobile.com/solana-mobile-stack/mobile-wallet-adapter) · [CoinGecko on-chain pricing](https://docs.coingecko.com/reference/onchain-simple-price) · [Jupiter Swap](https://developers.jup.ag/docs/swap) · [llama.cpp Android](https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md) · [Upstream Qwen model](https://huggingface.co/Qwen/Qwen3-0.6B)
 
 **Public submission fields**  
-Public GitHub URL, public APK release URL, public demo video URL and hosted judge-service URL are pending publication. Entry receipt pending. Fill these fields with the verified public links after publication is authorized.
+The public repository is [openai-lover/ghost-wallet-seeker](https://github.com/openai-lover/ghost-wallet-seeker). The README links to the signed APK, demo and installation instructions. The competition entry has not been filed. The weekly ranking service is separate from the phone-only first match.

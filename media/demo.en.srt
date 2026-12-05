@@ -1,43 +1,43 @@
 1
-00:00:00,000 --> 00:00:10,000
-Two ghosts start with the same Solana portfolio. Change a decision and see where their results begin to differ.
+00:00:00,000 --> 00:00:11,000
+Would buying SOL now beat waiting for a dip? Ghost Wallet tests both decisions with the same starting balance. I open Start a wallet match.
 
 2
-00:00:10,000 --> 00:00:28,000
-On a Seeker in airplane mode, I start with four simulated SOL and four hundred USDC. I can try this with an empty wallet.
+00:00:11,000 --> 00:00:25,000
+Both ghosts start with four SOL and four hundred simulated USDC. A buys twenty USDC of SOL at the opening price. B waits for the chosen dip.
 
 3
-00:00:28,000 --> 00:00:44,000
-I type a new rule. If SOL falls six point three five percent from the opening price, buy twenty USDC. The installed model runs on the phone.
+00:00:25,000 --> 00:00:37,000
+The test wallet shows a domain verification warning in this run. I authorize the app, then approve its message. The signature commits the rules.
 
 4
-00:00:44,000 --> 00:00:54,000
-One ghost waits for a six point three five percent drop. The other buys at five percent. Both use twenty USDC.
+00:00:37,000 --> 00:00:47,000
+The phone verifies the returned signature and saves this private match. Both portfolios use practice funds.
 
 5
-00:00:54,000 --> 00:01:11,000
-In this separate recording, one ghost buys at the opening observation. The other waits for a five percent dip. Prices come from GeckoTerminal. Jupiter supplied the quote for twenty USDC.
+00:00:47,000 --> 00:01:01,000
+A bought about zero point three six six SOL with twenty simulated USDC. B held. The screen shows the pool observation, its CoinGecko reference, and the Jupiter fill.
 
 6
-00:01:11,000 --> 00:01:25,000
-Only the first ghost bought. At the next valuation both held, and the gap narrowed by about ten cents. You can trace each amount to the same recorded round.
+00:01:01,000 --> 00:01:17,000
+At the next valuation, B finished just under two cents ahead. Its half percent entry threshold never triggered. The app saved the signed match and its two observations.
 
 7
-00:01:25,000 --> 00:01:37,000
-From that decision, change the entry threshold and start another experiment. The original record stays available for comparison.
+00:01:17,000 --> 00:01:26,000
+The exact gap was zero point zero one seven six two one USDC. The result card displays each closing balance to four decimal places.
 
 8
-00:01:37,000 --> 00:01:55,000
-The local AI ghost receives one round and its available balance. Here it chose to hold. The screen records its reason and a hash of the input it saw.
+00:01:26,000 --> 00:01:38,000
+The first pool observation was fifty four point six two USDC per SOL. Roughly a minute later, it was fifty four point five eight. Both ghosts held at the close.
 
 9
-00:01:55,000 --> 00:02:17,000
-On the test emulator, the wallet reviews the Devnet enrollment. Approving the message lets the judge service verify the signature and start the match. Simulated fills use a separate ledger.
+00:01:38,000 --> 00:01:53,000
+In this separate Seeker test, the installed model reads a new sentence in airplane mode. The requested drop is six point three five percent, with a twenty USDC budget.
 
 10
-00:02:17,000 --> 00:02:29,000
-Compare staying staked with holding liquid SOL. This reward comes from a finalized Solana block. The app links back to the block and keeps locked units separate.
+00:01:53,000 --> 00:02:07,000
+This recorded match uses GeckoTerminal observations and Jupiter quotes. A bought at the open. B waited. At the next valuation, the gap narrowed by just over ten cents.
 
 11
-00:02:29,000 --> 00:02:45,000
-The physical Seeker signed its own match and queued a live HOLD for the next round. Install the APK and follow the local judge setup in the README to try it.
+00:02:07,000 --> 00:02:18,000
+Install the APK, open Start a wallet match, and approve the message in a compatible Solana wallet. Keep the app online for market observations.

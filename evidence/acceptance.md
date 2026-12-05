@@ -1,4 +1,4 @@
-# Release verification
+# Release 0.1.0 verification archive
 
 **Release:** 0.1.0 (Android version code 1), tested December 5–6, 2026, Korea time. Local release source revision `3684dda3d27212ee32dccc1149924dfdc8a3dff0`. APK SHA-256 `c6ba2920b28df8a6ccb2f6db1cb913c22a8385edac824dd31ac718567902e76e`. The earlier enrollment and usability candidate was `e4f11c69…`. The final release corrects the live AI cash field and the late-decision recovery message. The same signing identity allowed an update during the physical Seeker match.
 

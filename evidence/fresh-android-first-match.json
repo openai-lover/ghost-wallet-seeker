@@ -1,0 +1,137 @@
+{
+  "releaseSha256": "e45690e4883d544e819083f7de5860a6d8044d32f05a54984b378b060e5c1a5c",
+  "device": "sdk_gphone64_x86_64",
+  "android": "16",
+  "testControl": "Android emulator, normal app UI. ADB used for QA taps and screen capture.",
+  "reverseRules": "",
+  "httpProxy": "null",
+  "onlyTestWallet": "Official Solana Mobile Fake Wallet",
+  "events": [
+    {
+      "utc": "2026-12-05T15:39:30+00:00",
+      "event": "Fresh home shown"
+    },
+    {
+      "utc": "2026-12-05T15:39:33+00:00",
+      "event": "Rules visible before wallet approval",
+      "screen": [
+        "Back",
+        "GHOST WALLET",
+        "Settings",
+        "Buy now or wait?",
+        "Compare two decisions with the next minute of SOL prices.",
+        "GHOST A",
+        "Buy 20 USDC of SOL at the open.",
+        "GHOST B",
+        "Buy only if the closing price is at least 0.5% lower.",
+        "Your wallet signs the rules for this private simulation. Both ghosts start with 4 SOL and 400 USDC in practice funds. There is no fee or transfer.",
+        "Sign and start match",
+        "Change the dip threshold"
+      ]
+    },
+    {
+      "utc": "2026-12-05T15:39:41+00:00",
+      "event": "Test wallet displayed connect"
+    },
+    {
+      "utc": "2026-12-05T15:39:45+00:00",
+      "event": "Test wallet displayed sign"
+    },
+    {
+      "utc": "2026-12-05T15:39:49+00:00",
+      "event": "Application verified signature",
+      "screen": [
+        "Back",
+        "GHOST WALLET",
+        "Settings",
+        "WALLET SIGNED · PRIVATE MATCH",
+        "Buy now vs wait",
+        "Opening round recorded",
+        "Next valuation in 60s. You can return to this match from My ghosts.",
+        "MARKET OBSERVATIONS",
+        "Dec 5 · 15:39:45 GMT",
+        "1 SOL = 54.62259 USDC",
+        "CoinGecko reference · 54.781658 USDC/SOL",
+        "A · Bought     B · Held",
+        "Simulated fill · 20 USDC → 0.366131104 SOL",
+        "On-chain data provided by GeckoTerminal",
+        "Powered by CoinGecko API",
+        "Amount-specific SOL quotes from Jupiter."
+      ]
+    },
+    {
+      "utc": "2026-12-05T15:39:49+00:00",
+      "event": "Opening round recorded",
+      "screen": [
+        "Back",
+        "GHOST WALLET",
+        "Settings",
+        "WALLET SIGNED · PRIVATE MATCH",
+        "Buy now vs wait",
+        "Opening round recorded",
+        "Next valuation in 60s. You can return to this match from My ghosts.",
+        "MARKET OBSERVATIONS",
+        "Dec 5 · 15:39:45 GMT",
+        "1 SOL = 54.62259 USDC",
+        "CoinGecko reference · 54.781658 USDC/SOL",
+        "A · Bought     B · Held",
+        "Simulated fill · 20 USDC → 0.366131104 SOL",
+        "On-chain data provided by GeckoTerminal",
+        "Powered by CoinGecko API",
+        "Amount-specific SOL quotes from Jupiter."
+      ]
+    },
+    {
+      "utc": "2026-12-05T15:40:51+00:00",
+      "event": "Final difference displayed",
+      "screen": [
+        "Back",
+        "GHOST WALLET",
+        "Settings",
+        "WALLET SIGNED · PRIVATE MATCH",
+        "What did waiting change?",
+        "FINAL DIFFERENCE",
+        "Ghost B finished 0.017621 USDC ahead.",
+        "A",
+        "618.2908 USDC",
+        "B",
+        "618.3085 USDC",
+        "Race again",
+        "Share result",
+        "MARKET OBSERVATIONS",
+        "Dec 5 · 15:39:45 GMT",
+        "1 SOL = 54.62259 USDC",
+        "CoinGecko reference · 54.781658 USDC/SOL",
+        "A · Bought     B · Held",
+        "Simulated fill · 20 USDC → 0.366131104 SOL"
+      ]
+    },
+    {
+      "utc": "2026-12-05T15:40:54+00:00",
+      "event": "Closing observation and source",
+      "screen": [
+        "Back",
+        "GHOST WALLET",
+        "Settings",
+        "MARKET OBSERVATIONS",
+        "Dec 5 · 15:39:45 GMT",
+        "1 SOL = 54.62259 USDC",
+        "CoinGecko reference · 54.781658 USDC/SOL",
+        "A · Bought     B · Held",
+        "Simulated fill · 20 USDC → 0.366131104 SOL",
+        "Dec 5 · 15:40:44 GMT",
+        "1 SOL = 54.577116 USDC",
+        "CoinGecko reference · 54.785112 USDC/SOL",
+        "A · Held     B · Held",
+        "On-chain data provided by GeckoTerminal",
+        "Powered by CoinGecko API",
+        "Amount-specific SOL quotes from Jupiter.",
+        "Show signed rules"
+      ]
+    },
+    {
+      "utc": "2026-12-05T15:40:54+00:00",
+      "event": "Test complete"
+    }
+  ]
+}
