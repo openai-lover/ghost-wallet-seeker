@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "id": "opening-20261205143045",
+  "mode": "Recorded practice",
+  "source": "GeckoTerminal pool trades and Jupiter Swap v2 exact-input quotes",
+  "sourceUrl": "https://www.geckoterminal.com/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+  "attribution": {
+    "text": "On-chain data provided by GeckoTerminal",
+    "url": "https://www.geckoterminal.com"
+  },
+  "quoteSourceUrl": "https://developers.jup.ag/docs/swap",
+  "startUtc": "2026-12-05T14:30:45.094Z",
+  "endUtc": "2026-12-05T14:33:53.245Z",
+  "network": "solana-mainnet",
+  "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "outputMint": "So11111111111111111111111111111111111111112",
+  "rules": {
+    "a": "Buy exactly 20 USDC of SOL at the first fresh observed round",
+    "b": "Buy exactly 20 USDC once at 5% below match open",
+    "baseline": "Hold",
+    "feeModel": "Jupiter net output; zero simulated chain fees"
+  },
+  "openingBasket": {
+    "solLamports": "4000000000",
+    "usdcMicros": "400000000"
+  },
+  "observations": [
+    {
+      "eventId": "round-0",
+      "utc": "2026-12-05T14:30:46.743Z",
+      "observedUtc": "2026-12-05T14:30:00.000Z",
+      "status": "marked",
+      "priceMicros": "56337280",
+      "actionA": "BUY",
+      "actionB": "HOLD",
+      "reasonA": "buy_at_open",
+      "reasonB": "threshold_not_crossed",
+      "valueAMicros": "625479481",
+      "valueBMicros": "625349120",
+      "valueHoldMicros": "625349120",
+      "gapMicros": "130361",
+      "quoteId": "01a2469d-6067-75dd-b4cf-108d10b0a885",
+      "amountInMicros": "20000000",
+      "amountOutLamports": "357318655",
+      "availableQuote": {
+        "quoteId": "01a2469d-6067-75dd-b4cf-108d10b0a885",
+        "amountInMicros": "20000000",
+        "amountOutLamports": "357318655",
+        "requestedUtc": "2026-12-05T14:30:46.309Z",
+        "receivedUtc": "2026-12-05T14:30:46.717Z",
+        "expiresUtc": "2026-12-05T14:30:56.309Z",
+        "feeBps": 2,
+        "feeMint": "So11111111111111111111111111111111111111112",
+        "route": [
+          "ZeroFi"
+        ]
+      },
+      "evidence": {
+        "market": [
+          {
+            "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/So11111111111111111111111111111111111111112/pools?page=1",
+            "requestedUtc": "2026-12-05T14:30:45.096Z",
+            "receivedUtc": "2026-12-05T14:30:45.243Z",
+            "sha256": "ce50bc87164ef748ead3cd00ef001871c08c591e05fea8ed92b0934f66296b8c"
+          },
+          {
+            "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include_last_updated_at=true",
+            "requestedUtc": "2026-12-05T14:30:45.244Z",
+            "receivedUtc": "2026-12-05T14:30:45.666Z",
+            "sha256": "3291c45953e6850a675dcd3aeaefffc9188c600af7bba9ef1a130cd6cdc587fb"
+          },
+          {
+            "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/trades?trade_volume_in_usd_greater_than=10",
+            "requestedUtc": "2026-12-05T14:30:45.245Z",
+            "receivedUtc": "2026-12-05T14:30:46.308Z",
+            "sha256": "8074943ef4d074d801d901bb0f3465ea80efda75a55f554ac5d3a17ed56b1359"
+          }
+        ],
+        "quotes": [
+          {
+            "url": "https://api.jup.ag/swap/v2/order?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=20000000",
+            "requestedUtc": "2026-12-05T14:30:46.309Z",
+            "receivedUtc": "2026-12-05T14:30:46.717Z",
+            "sha256": "d930475976c9ff0c7c18244b05ca9db91b30945936b27dbc174146e72bebd496"
+          },
+          {
+            "url": "https://api.jup.ag/swap/v2/order?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=40000000",
+            "requestedUtc": "2026-12-05T14:30:46.310Z",
+            "receivedUtc": "2026-12-05T14:30:46.743Z",
+            "sha256": "f56b3dc63ce69f6f2c9816eae5ecf93ae5f471815894956f7e81cde208239ce0"
+          }
+        ]
+      }
+    },
+    {
+      "eventId": "round-1",
+      "utc": "2026-12-05T14:31:49.290Z",
+      "observedUtc": "2026-12-05T14:30:36.000Z",
+      "status": "marked",
+      "priceMicros": "56046468",
+      "actionA": "HOLD",
+      "actionB": "HOLD",
+      "reasonA": "first_crossing_used",
+      "reasonB": "threshold_not_crossed",
+      "valueAMicros": "624212320",
+      "valueBMicros": "624185872",
+      "valueHoldMicros": "624185872",
+      "gapMicros": "26448",
+      "quoteId": null,
+      "amountInMicros": null,
+      "amountOutLamports": null,
+      "availableQuote": {
+        "quoteId": "01a2469e-54b4-74c5-9572-dfae9d30bca1",
+        "amountInMicros": "20000000",
+        "amountOutLamports": "356756634",
+        "requestedUtc": "2026-12-05T14:31:48.861Z",
+        "receivedUtc": "2026-12-05T14:31:49.290Z",
+        "expiresUtc": "2026-12-05T14:31:58.861Z",
+        "feeBps": 2,
+        "feeMint": "So11111111111111111111111111111111111111112",
+        "route": [
+          "BisonFi"
+        ]
+      },
+      "evidence": {
+        "market": [
+          {
+            "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/So11111111111111111111111111111111111111112/pools?page=1",
+            "requestedUtc": "2026-12-05T14:30:45.096Z",
+            "receivedUtc": "2026-12-05T14:30:45.243Z",
+            "sha256": "ce50bc87164ef748ead3cd00ef001871c08c591e05fea8ed92b0934f66296b8c"
+          },
+          {
+            "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include_last_updated_at=true",
+            "requestedUtc": "2026-12-05T14:31:48.289Z",
+            "receivedUtc": "2026-12-05T14:31:48.733Z",
+            "sha256": "a029096b1beb63409e6b1cacae22f9b686ca11971ed7ba662628536d5661e0e1"
+          },
+          {
+            "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/trades?trade_volume_in_usd_greater_than=10",
+            "requestedUtc": "2026-12-05T14:31:48.291Z",
+            "receivedUtc": "2026-12-05T14:31:48.860Z",
+            "sha256": "20e0cfc83735abb57f0d035d6ac020cae0541ae962507450382801bc3d8c808d"
+          }
+        ],
+        "quotes": [
+          {
+            "url": "https://api.jup.ag/swap/v2/order?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=20000000",
+            "requestedUtc": "2026-12-05T14:31:48.861Z",
+            "receivedUtc": "2026-12-05T14:31:49.290Z",
+            "sha256": "15974319d0a08649f2232f5c7e0184ef24453e55d0d9dc04878601113a58f8d2"
+          },
+          {
+            "url": "https://api.jup.ag/swap/v2/order?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=40000000",
+            "requestedUtc": "2026-12-05T14:31:48.862Z",
+            "receivedUtc": "2026-12-05T14:31:49.283Z",
+            "sha256": "2768a856694aca976aad7ff84b1c7f3d708deb2f1dc9ed65d0561c40ac9a175b"
+          }
+        ]
+      }
+    },
+    {
+      "eventId": "round-2",
+      "utc": "2026-12-05T14:32:51.292Z",
+      "observedUtc": "2026-12-05T14:32:41.000Z",
+      "status": "marked",
+      "priceMicros": "56173259",
+      "actionA": "HOLD",
+      "actionB": "HOLD",
+      "reasonA": "first_crossing_used",
+      "reasonB": "threshold_not_crossed",
+      "valueAMicros": "624764789",
+      "valueBMicros": "624693036",
+      "valueHoldMicros": "624693036",
+      "gapMicros": "71753",
+      "quoteId": null,
+      "amountInMicros": null,
+      "amountOutLamports": null,
+      "availableQuote": {
+        "quoteId": "fb7f988f-743e-5474-86ae-48f403c0d22b",
+        "amountInMicros": "20000000",
+        "amountOutLamports": "355875627",
+        "requestedUtc": "2026-12-05T14:32:50.905Z",
+        "receivedUtc": "2026-12-05T14:32:51.292Z",
+        "expiresUtc": "2026-12-05T14:33:00.905Z",
+        "feeBps": 2,
+        "feeMint": "So11111111111111111111111111111111111111112",
+        "route": [
+          "JupiterZ"
+        ]
+      },
+      "evidence": {
+        "market": [
+          {
+            "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/So11111111111111111111111111111111111111112/pools?page=1",
+            "requestedUtc": "2026-12-05T14:30:45.096Z",
+            "receivedUtc": "2026-12-05T14:30:45.243Z",
+            "sha256": "ce50bc87164ef748ead3cd00ef001871c08c591e05fea8ed92b0934f66296b8c"
+          },
+          {
+            "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include_last_updated_at=true",
+            "requestedUtc": "2026-12-05T14:32:50.296Z",
+            "receivedUtc": "2026-12-05T14:32:50.556Z",
+            "sha256": "6b07a7abbd07d7c1f4e3f884f3ed9ecde011b3e052543a13c6d3d6710311d383"
+          },
+          {
+            "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/trades?trade_volume_in_usd_greater_than=10",
+            "requestedUtc": "2026-12-05T14:32:50.297Z",
+            "receivedUtc": "2026-12-05T14:32:50.904Z",
+            "sha256": "5c0dad5bc3e376a9075985149041dd2c86cafaeac31d536345c737b73684235f"
+          }
+        ],
+        "quotes": [
+          {
+            "url": "https://api.jup.ag/swap/v2/order?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=20000000",
+            "requestedUtc": "2026-12-05T14:32:50.905Z",
+            "receivedUtc": "2026-12-05T14:32:51.292Z",
+            "sha256": "b555217550c98cfccabe2f0355a6ee4f2331fad847a899b0257aa10d9faa59bd"
+          },
+          {
+            "url": "https://api.jup.ag/swap/v2/order?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=40000000",
+            "requestedUtc": "2026-12-05T14:32:50.906Z",
+            "receivedUtc": "2026-12-05T14:32:51.274Z",
+            "sha256": "90de34b06613f05d77de37c759c6d01e0ba1f041a2ddee77ecfdc135b80cf90b"
+          }
+        ]
+      }
+    },
+    {
+      "eventId": "round-3",
+      "utc": "2026-12-05T14:33:53.245Z",
+      "observedUtc": "2026-12-05T14:33:49.000Z",
+      "status": "marked",
+      "priceMicros": "56080419",
+      "actionA": "HOLD",
+      "actionB": "HOLD",
+      "reasonA": "first_crossing_used",
+      "reasonB": "threshold_not_crossed",
+      "valueAMicros": "624360255",
+      "valueBMicros": "624321676",
+      "valueHoldMicros": "624321676",
+      "gapMicros": "38579",
+      "quoteId": null,
+      "amountInMicros": null,
+      "amountOutLamports": null,
+      "availableQuote": {
+        "quoteId": "01a246a0-3901-7002-bf91-bdedf4c0245b",
+        "amountInMicros": "20000000",
+        "amountOutLamports": "356598727",
+        "requestedUtc": "2026-12-05T14:33:52.871Z",
+        "receivedUtc": "2026-12-05T14:33:53.245Z",
+        "expiresUtc": "2026-12-05T14:34:02.871Z",
+        "feeBps": 2,
+        "feeMint": "So11111111111111111111111111111111111111112",
+        "route": [
+          "ZeroFi"
+        ]
+      },
+      "evidence": {
+        "market": [
+          {
+            "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/So11111111111111111111111111111111111111112/pools?page=1",
+            "requestedUtc": "2026-12-05T14:30:45.096Z",
+            "receivedUtc": "2026-12-05T14:30:45.243Z",
+            "sha256": "ce50bc87164ef748ead3cd00ef001871c08c591e05fea8ed92b0934f66296b8c"
+          },
+          {
+            "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?include_last_updated_at=true",
+            "requestedUtc": "2026-12-05T14:33:52.296Z",
+            "receivedUtc": "2026-12-05T14:33:52.657Z",
+            "sha256": "94b22a225eabea17b00a49ff16c80ef5f476ef80a1318dc0b30420a4d4ea1b32"
+          },
+          {
+            "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/trades?trade_volume_in_usd_greater_than=10",
+            "requestedUtc": "2026-12-05T14:33:52.297Z",
+            "receivedUtc": "2026-12-05T14:33:52.870Z",
+            "sha256": "8aa959ec8e80f15735500db85e5c89cd49c947376af4facf6c9bd83778f40703"
+          }
+        ],
+        "quotes": [
+          {
+            "url": "https://api.jup.ag/swap/v2/order?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=20000000",
+            "requestedUtc": "2026-12-05T14:33:52.871Z",
+            "receivedUtc": "2026-12-05T14:33:53.245Z",
+            "sha256": "2a01f1d9c480b8f730a95e9fc7ac6591fbb255dd3c59b4f9a1b332a8bd9dac90"
+          },
+          {
+            "url": "https://api.jup.ag/swap/v2/order?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=40000000",
+            "requestedUtc": "2026-12-05T14:33:52.871Z",
+            "receivedUtc": "2026-12-05T14:33:53.238Z",
+            "sha256": "cb4ef89452a9b553c074e2068d217f4a215b4d53baf9edf930706c2ff8b4d812"
+          }
+        ]
+      }
+    }
+  ],
+  "turningPoint": {
+    "eventId": "round-1",
+    "previousEventId": "round-0",
+    "lastDivergenceEventId": "round-0",
+    "deltaGapMicros": "-103913",
+    "magnitude": "103913"
+  },
+  "ledger": {
+    "a": [
+      {
+        "eventId": "round-0/A",
+        "quoteId": "01a2469d-6067-75dd-b4cf-108d10b0a885",
+        "cashDelta": "-20000000",
+        "solDelta": "357318655",
+        "receivedAt": 1796481046717
+      }
+    ],
+    "b": []
+  },
+  "method": "USDC per SOL is computed from the latest qualifying SOL/USDC pool trade; each quote request followed the observation. Buy at opening vs. waiting for a 5% dip. Network fees modeled at zero. Marked portfolio values are micro-USDC, rounded down.",
+  "captureSha256": "be3da4ffd0ee75f1f983e2e83bda8e828a08f25c19f8b6be6841d28914418fd5",
+  "poolOhlcvCheck": {
+    "evidence": {
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/hour?aggregate=1&limit=48&currency=token&token=base&before_timestamp=1796477445",
+      "requestedAt": 1796481046745,
+      "receivedAt": 1796481047275,
+      "sha256": "e91d6dd4ed38e0daa9ebb21cef6877851cc9fdf31227dcd7441a217c8831ae55"
+    },
+    "rowCount": 48
+  }
+}

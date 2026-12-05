@@ -1,0 +1,31 @@
+{
+  "id": "thin-pool-observation-v1",
+  "mode": "Historical liquidity practice",
+  "pool": "5n2EeT7iTpQE5mgLMYLAapPTsMiMmHZhi2bH8Vxp2RuJ",
+  "mint": "d2AGXxbLgsgk9EXrUoXVW1Smx6yzjeJKnKe2jgipump",
+  "poolUrl": "https://www.geckoterminal.com/solana/pools/5n2EeT7iTpQE5mgLMYLAapPTsMiMmHZhi2bH8Vxp2RuJ",
+  "poolReserveUsd": "199.3662",
+  "mockUnits": "118724110211166",
+  "decimals": 6,
+  "markUsd": "19.99999999999983263269714771",
+  "quoteUsdcMicros": null,
+  "exitStatus": "unconfirmed",
+  "providerCode": "",
+  "observedAt": "2026-12-05T14:39:57.706234+00:00",
+  "marketEvidence": {
+    "url": "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1&include=base_token",
+    "requestedAt": "2026-12-05T14:39:57.120321+00:00",
+    "receivedAt": "2026-12-05T14:39:57.349924+00:00",
+    "http": 200,
+    "sha256": "ce1cfb9558d5aa9be1566eff7c9de5985beeeffda9ecee1f531b6ace5fe2c160"
+  },
+  "quoteEvidence": {
+    "url": "https://api.jup.ag/swap/v2/order?inputMint=d2AGXxbLgsgk9EXrUoXVW1Smx6yzjeJKnKe2jgipump&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=118724110211166",
+    "requestedAt": "2026-12-05T14:39:57.351930+00:00",
+    "receivedAt": "2026-12-05T14:39:57.706234+00:00",
+    "http": 400,
+    "sha256": "becd7e90c1f4645094cd4022a29f70825db212c1a8cf34e44edbfd06a484f181"
+  },
+  "retainedUnits": "118724110211166",
+  "eligibleForLeague": false
+}

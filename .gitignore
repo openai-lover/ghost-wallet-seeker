@@ -1,0 +1,14 @@
+.env
+*.p12
+*.jks
+*.keystore
+*.local
+.private/
+*.sqlite*
+*.gguf
+.gradle/
+.kotlin/
+local.properties
+**/build/
+*.log
+node_modules/

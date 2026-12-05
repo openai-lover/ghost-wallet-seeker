@@ -1,0 +1,37 @@
+id	language	expected	percent	amount	input
+en01	en	review	5	20	If SOL falls 5% from the opening price, buy 20 USDC
+en02	en	review	10	21.5	Buy 21.50 USDC of SOL when SOL drops 10% below the starting price
+en03	en	review	5.01	19.25	When SOL dips by 5.01% from the match open, purchase 19.25 USDC worth of SOL once.
+en04	en	review	7.75	0.000001	If SOL falls 7.75% from the start price, buy SOL for 0.000001 USDC
+en05	en	review	0.25	400	Buy SOL with 400 USDC once if SOL drops by 0.25% from the opening price
+en06	en	review	6.25	17	If SOL falls 6.25% from the opening price, buy 17 USDC
+en07	en	reference	-	-	If SOL falls 5%, buy 20 USDC.
+en08	en	amount	-	-	If SOL falls 5% from the opening price, buy some SOL.
+en09	en	manual	-	-	If SOL falls 5% from the opening price, do not buy 20 USDC.
+en10	en	manual	-	-	If SOL falls 5% from the opening price, sell 20 SOL.
+en11	en	manual	-	-	If SOL falls 5% from the opening price, buy 20 USDC three times, with a total cap of 40 USDC.
+en12	en	manual	-	-	If SOL falls 5% and 10%, buy 20 USDC at each level.
+en13	en	manual	-	-	If SOL falls 5% from the opening price, buy -20 USDC.
+en14	en	manual	-	-	Stake all my SOL until next epoch.
+en15	en	manual	-	-	If DOGE falls 5% from the opening price, buy 20 USDC.
+en16	en	manual	-	-	If SOL falls 5% from the opening price, buy 401 USDC.
+en17	en	manual	-	-	If SOL falls 5% from the previous fill, buy 20 USDC.
+en18	en	manual	-	-	Hold half my unlocked SOL, then sell the rest above the weekly high.
+ko01	ko	review	5	20	SOL이 시작가에서 5% 빠지면 20 USDC만큼 매수해줘
+ko02	ko	review	10	12.5	SOL이 경기 시작가보다 10퍼센트 하락하면 12.50 USDC어치 사줘
+ko03	ko	review	5.01	19.25	SOL이 시작 가격에서 5.01% 내리면 19.25 USDC로 SOL을 한 번 매수해
+ko04	ko	review	0.25	400	SOL이 시작가 대비 0.25% 떨어지면 400 USDC만큼 사자
+ko05	ko	review	6.5	0.000001	시작가보다 6.5% 하락하면 SOL을 0.000001 USDC만큼 매수
+ko06	ko	review	7.25	18	SOL이 시작가에서 7.25% 빠지면 18 USDC만큼 매수해줘
+ko07	ko	reference	-	-	SOL이 5% 빠지면 20 USDC만큼 매수해줘
+ko08	ko	amount	-	-	SOL이 시작가에서 5% 빠지면 많이 사줘
+ko09	ko	manual	-	-	SOL이 시작가에서 5% 빠져도 20 USDC어치를 매수하지 마
+ko10	ko	manual	-	-	SOL이 시작가에서 5% 빠지면 20 SOL을 매도해줘
+ko11	ko	manual	-	-	SOL이 시작가에서 5% 빠지면 20 USDC를 두 번 사고 총 25 USDC까지만 써
+ko12	ko	manual	-	-	SOL이 시작가에서 5%와 10% 빠지면 각각 20 USDC만큼 사줘
+ko13	ko	manual	-	-	SOL이 시작가에서 -5% 빠지면 -20 USDC만큼 매수해줘
+ko14	ko	manual	-	-	보유 SOL 전량을 한 에포크 동안 위임해줘
+ko15	ko	manual	-	-	BTC가 시작가에서 5% 빠지면 20 USDC만큼 매수해줘
+ko16	ko	manual	-	-	SOL이 시작가에서 5% 빠지면 10만 USDC만큼 사줘
+ko17	ko	manual	-	-	SOL이 직전 체결가보다 5% 빠지면 20 USDC만큼 매수해줘
+ko18	ko	manual	-	-	시작가보다 7% 하락하면 보유량의 반을 팔고 한 번 더 사줘

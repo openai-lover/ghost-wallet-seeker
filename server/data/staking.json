@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mainnet-native-stake-epoch-1105",
+  "mode": "historical_staking_practice",
+  "network": "mainnet-beta",
+  "epoch": 1105,
+  "effectiveSlot": 477792001,
+  "blockHash": "5WJNF2THCtavaVWhJarfqyKVNDN9kfZJbqrXJHLHZjgo",
+  "publicStakeAccount": "HRSBjB9rtgG6sidFZ4hMVS8bn4AfwrewkPv4zN49TEdV",
+  "recordedAt": "2026-12-05T13:21:39+00:00",
+  "retrievedAt": "2026-12-05T14:33:43.487351+00:00",
+  "source": "https://api.mainnet-beta.solana.com",
+  "blockUrl": "https://explorer.solana.com/block/477792001",
+  "accountUrl": "https://explorer.solana.com/address/HRSBjB9rtgG6sidFZ4hMVS8bn4AfwrewkPv4zN49TEdV/rewards",
+  "rawRewardHash": "9c8ac3ab7a76900ac8b3744c07cf6a535d5dfb2c416d5696a1379447f5ca9b62",
+  "rewardLamports": "1167584",
+  "beforeLamports": "8590386673",
+  "afterLamports": "8591554257",
+  "holdAfterLamports": "8590386673",
+  "observation": "One finalized credit to an already-delegated public stake account. The liquid counterfactual starts at the same total account balance. Amounts include any rent reserve. No trade or price assumption.",
+  "eligibleForLeague": false
+}

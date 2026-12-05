@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "ledger": [
+    {
+      "name": "100 to 110",
+      "cash": "400000000",
+      "sol": "0",
+      "locked": "0",
+      "input": "20000000",
+      "output": "200000000",
+      "mark": "110000000",
+      "cashAfter": "380000000",
+      "solAfter": "200000000",
+      "valueAfter": "402000000"
+    },
+    {
+      "name": "fee included in net quote and round down",
+      "cash": "400000000",
+      "sol": "0",
+      "locked": "0",
+      "input": "20000000",
+      "output": "199333333",
+      "mark": "110000000",
+      "cashAfter": "380000000",
+      "solAfter": "199333333",
+      "valueAfter": "401926666"
+    }
+  ],
+  "crossings": [
+    {
+      "open": "100000000",
+      "previous": "96000000",
+      "price": "95000000",
+      "bps": 500,
+      "expected": true
+    },
+    {
+      "open": "100000000",
+      "previous": "95000000",
+      "price": "95000000",
+      "bps": 500,
+      "expected": false
+    },
+    {
+      "open": "100000000",
+      "previous": "96000000",
+      "price": "94990000",
+      "bps": 501,
+      "expected": true
+    },
+    {
+      "open": "100000000",
+      "previous": "96000000",
+      "price": "95000000",
+      "bps": 501,
+      "expected": false
+    },
+    {
+      "open": "100000000",
+      "previous": "100000000",
+      "price": "89000000",
+      "bps": 1000,
+      "expected": true
+    }
+  ]
+}

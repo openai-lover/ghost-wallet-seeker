@@ -1,0 +1,54 @@
+{
+  "runtime": "v24.22.3",
+  "startUtc": "2026-12-05T14:41:00.779Z",
+  "signing": "Node.js transient Ed25519 test identity",
+  "decisionSource": "fixed integration-test BUY",
+  "rounds": [
+    {
+      "utc": "2026-12-05T14:43:03.025Z",
+      "observedUtc": "2026-12-05T14:43:00.000Z",
+      "status": "marked",
+      "actionA": "HOLD",
+      "actionB": "HOLD",
+      "aiAction": "HOLD",
+      "aiReason": "no_decision_before_deadline",
+      "aiValueMicros": "623058144"
+    },
+    {
+      "utc": "2026-12-05T14:44:01.532Z",
+      "observedUtc": "2026-12-05T14:43:57.000Z",
+      "status": "marked",
+      "actionA": "HOLD",
+      "actionB": "HOLD",
+      "aiAction": "BUY",
+      "aiReason": "Integration test buys the fixed amount in the next valid round.",
+      "aiValueMicros": "623401876"
+    }
+  ],
+  "emptyDevnetSnapshot": {
+    "solLamports": "0",
+    "usdcMicros": "0",
+    "slot": 529776601,
+    "asOf": 1796481661189
+  },
+  "verified": true,
+  "scheduledStartUtc": "2026-12-05T14:43:00.000Z",
+  "decision": {
+    "inputHash": "157d13b603ca798df4b556e6f9d2db0f99df81eb3f41a56736a02b79e9b527d4",
+    "sourceRoundId": 1796481780000,
+    "targetRoundId": 1796481840000,
+    "cutoff": 1796481783025,
+    "receivedUtc": "2026-12-05T14:43:04.247Z"
+  },
+  "aiLedger": [
+    {
+      "eventId": "1796481840000/AI",
+      "quoteId": "01a246a9-8111-7118-b7fb-b6b08a5aa327",
+      "cashDelta": "-20000000",
+      "solDelta": "358427289",
+      "receivedAt": 1796481841532
+    }
+  ],
+  "result": "PASS",
+  "endUtc": "2026-12-05T14:44:01.969Z"
+}

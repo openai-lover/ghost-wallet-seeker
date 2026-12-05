@@ -1,0 +1,58 @@
+{
+  "mode": "One-time generated test identity, no wallet assets.",
+  "wallet": "G7BsAHpg6h13uffjTmqgM2QgTPDwM34nYQmh8tSgP8AF",
+  "encoding": "UTF-8",
+  "signatureEncoding": "base64",
+  "manifest": {
+    "schemaVersion": 1,
+    "domain": "ghost-wallet.local",
+    "environment": "development",
+    "network": "solana-devnet",
+    "marketNetwork": "solana-mainnet",
+    "matchId": "fee08c02-23a3-4036-8ea2-fa3fde11f71b",
+    "league": "personal",
+    "season": "private",
+    "start": 1796472060000,
+    "end": 1797076860000,
+    "orderPolicy": "SOL-USDC-v1/first-fresh-round/one-attempt/quote-output-net/zero-chain-fees",
+    "roundIntervalMs": 60000,
+    "basket": {
+      "cash": "400000000",
+      "sol": "4000000000",
+      "locked": "0",
+      "kind": "simulation-practice-basket"
+    },
+    "snapshotHash": "ca7baa72b67f3befade4b5d257108c76f8d2df0b95444bf348f351b4eef0f853",
+    "rules": [
+      {
+        "thresholdBps": 500,
+        "orderMicros": "20000000",
+        "maxExecutions": 1,
+        "maxSpendMicros": "20000000",
+        "reference": "match_open",
+        "triggerMode": "first_crossing",
+        "direction": "BUY",
+        "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "network": "solana-mainnet"
+      },
+      {
+        "thresholdBps": 1000,
+        "orderMicros": "20000000",
+        "maxExecutions": 1,
+        "maxSpendMicros": "20000000",
+        "reference": "match_open",
+        "triggerMode": "first_crossing",
+        "direction": "BUY",
+        "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "network": "solana-mainnet"
+      }
+    ],
+    "sourceStrategyVersion": null,
+    "strategyHash": "2c7974616f8155bd3af0f160796f9f03070fd9eee986110eaf52a35533739156"
+  },
+  "message": "GHOST WALLET • Simulation enrollment\nPractice basket: 4 SOL + 400 USDC. No funds move.\nBuy 20 USDC once at drops of 5% and 10%.\n{\"domain\":\"ghost-wallet.local\",\"environment\":\"development\",\"expiresAt\":1796472060000,\"league\":\"personal\",\"manifestHash\":\"f668e72db0a806ad04987db62e297647433d89c2d0d63cb10c463ec3180904a3\",\"matchId\":\"fee08c02-23a3-4036-8ea2-fa3fde11f71b\",\"network\":\"solana-devnet\",\"nonce\":\"f6436f97ce7c52a67acbbf4e02f75f616dea4aa39f73d912\",\"rulesVersion\":\"SOL-USDC-v1/first-fresh-round/one-attempt/quote-output-net/zero-chain-fees\",\"season\":\"private\",\"snapshotHash\":\"ca7baa72b67f3befade4b5d257108c76f8d2df0b95444bf348f351b4eef0f853\",\"start\":1796472060000,\"strategyHash\":\"2c7974616f8155bd3af0f160796f9f03070fd9eee986110eaf52a35533739156\",\"wallet\":\"G7BsAHpg6h13uffjTmqgM2QgTPDwM34nYQmh8tSgP8AF\"}",
+  "signature": "XvOJIbhjK18FAo3zA8dR4lwNsLxYl5da7SVeqcYUPCJTc1osQyKdRb1uva55DqpZu4imLmH2YxE8HqhOUxN+Aw==",
+  "commitment": "f668e72db0a806ad04987db62e297647433d89c2d0d63cb10c463ec3180904a3"
+}
