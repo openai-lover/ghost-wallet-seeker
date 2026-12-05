@@ -59,6 +59,14 @@ test('Snapshot allowance is per client behind the configured local proxy', async
   }
 })
 
+test('Digital Asset Links uses the exact JSON content type required by the Solana Android verifier', async t => {
+  const {origin} = await localJudge(t)
+  const response = await fetch(origin + '/.well-known/assetlinks.json', {redirect:'error'})
+  assert.equal(response.status,200)
+  assert.equal(response.headers.get('content-type'),'application/json')
+  assert(Array.isArray(await response.json()))
+})
+
 test('A live valuation uses one pool trade request per update after discovery', async t => {
   const queries:string[] = []
   const tradedAt = Date.now()-1000

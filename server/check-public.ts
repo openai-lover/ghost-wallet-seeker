@@ -12,7 +12,12 @@ assert(/^(?:[A-F0-9]{2}:){31}[A-F0-9]{2}$/.test(expectedCert),'Invalid signing c
 async function read(path: string) {
   const res = await fetch(new URL(path,origin),{signal:AbortSignal.timeout(25000),redirect:'error'})
   if (!res.ok) throw Error(path+' returned HTTP '+res.status+'. '+(res.status===503 ? 'The service or its live provider is unavailable.' : 'Check the public URL and access settings.'))
-  assert(res.headers.get('content-type')?.includes('application/json'),path+' must return JSON')
+  const type = res.headers.get('content-type')
+  if (path === '/.well-known/assetlinks.json') {
+    assert.equal(type,'application/json','The Android wallet requires exactly application/json for Digital Asset Links.')
+  } else {
+    assert(type?.includes('application/json'),path+' must return JSON')
+  }
   return res.json()
 }
 

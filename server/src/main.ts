@@ -91,8 +91,8 @@ export function service(file: string, domain='ghost-wallet.local', trustLoopback
   }
   const ips = new Map<string,{minute:number,count:number,writes:number,snapshots:number}>()
   const server=createServer(async (req,res)=>{
-    const json=(code:number, body:any) => {
-      res.writeHead(code,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'})
+    const json=(code:number, body:any, contentType='application/json; charset=utf-8') => {
+      res.writeHead(code,{'content-type':contentType,'cache-control':'no-store','x-content-type-options':'nosniff'})
       res.end(JSON.stringify(body))
     }
     try {
@@ -115,7 +115,8 @@ export function service(file: string, domain='ghost-wallet.local', trustLoopback
         if(p==='/.well-known/assetlinks.json'){
           const cert=process.env.ANDROID_CERT_SHA256
           const valid=cert && /^(?:[A-Fa-f0-9]{2}:){31}[A-Fa-f0-9]{2}$/.test(cert)
-          return json(200,valid?[{relation:['delegate_permission/common.handle_all_urls'],target:{namespace:'android_app',package_name:'dev.ghostwallet',sha256_cert_fingerprints:[cert.toUpperCase()]}}]:[])
+          // Solana's Android wallet verifier compares the entire MIME value, including parameters.
+          return json(200,valid?[{relation:['delegate_permission/common.handle_all_urls'],target:{namespace:'android_app',package_name:'dev.ghostwallet',sha256_cert_fingerprints:[cert.toUpperCase()]}}]:[],'application/json')
         }
         if(/^\/v1\/strategies\/[0-9a-f]{64}$/.test(p))return json(200,store.publicStrategy(p.split('/')[3]))
         if (p==='/v1/market') {

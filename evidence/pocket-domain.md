@@ -1,0 +1,11 @@
+# Android and wallet verification of the published origin
+
+The Android 16 API 36 emulator ran the signed 0.2.0 APK, SHA-256 `e45690e4883d544e819083f7de5860a6d8044d32f05a54984b378b060e5c1a5c`. Ghost Wallet and the official Solana Mobile Fake Wallet 2.2.1 used their normal Mainnet association. No user override for domain verification was applied.
+
+| Check | Result |
+|---|---|
+| Public association file | An anonymous HTTPS GET of the canonical file returned HTTP 200 and the exact content type `application/json`. Its statement grants `delegate_permission/common.handle_all_urls` to `dev.ghostwallet`. The listed SHA-256 matches the signing certificate of the installed APK. [Asset statement](https://ghost-wallet-seeker.vercel.app/.well-known/assetlinks.json) |
+| Android package association | After requesting `pm verify-app-links --re-verify dev.ghostwallet`, `pm get-app-links` reported `ghost-wallet-seeker.vercel.app: verified`. Android listed the package under `VERIFIED[4]` for user 0. An HTTPS VIEW intent for the recorded-match path with DEFAULT and BROWSABLE categories resolved to `dev.ghostwallet/.MainActivity`. |
+| Wallet identity | During a fresh authorization, Fake Wallet displayed **AUTHORIZE DAPP**, **Ghost Wallet**, the exact HTTPS origin, **mainnet-beta**, and **Verification successful**. This check stops at the identity screen. The signed match and ledger are covered by the first-match evidence. |
+
+Before the server header correction, Android verified the domain but Fake Wallet reported **Verification failed**. The initial public response used `application/json; charset=utf-8`. Fake Wallet 2.2.1 pins the Digital Asset Links Android library at 1.0.4. That version compares the entire content type to the bare JSON media type. After the production header changed, fresh wallet authorizations displayed success. The optional Node service has a regression test for the same response header. [Wallet dependency version](https://github.com/solana-mobile/mobile-wallet-adapter/blob/v2.2.1/android/gradle/libs.versions.toml) · [Pinned verifier implementation](https://github.com/solana-mobile/digital-asset-links-android/blob/v1.0.4/digitalassetlinks/src/main/java/com/solana/digitalassetlinks/URISourceVerifier.java)
