@@ -2,7 +2,7 @@
 
 What did waiting cost? Sign two paper-trading rules with your Solana wallet, let the next minute of real SOL prices play out, then see which decision finished ahead and by how much.
 
-[Download the signed Android APK](releases/GhostWallet-0.2.0-release.apk) · [SHA-256](releases/GhostWallet-0.2.0-release.apk.sha256) · [Watch the demo](media/Ghost-Wallet-demo.mp4) · [한국어 안내](docs/start-ko.md)
+[Download the signed Android APK](https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/GhostWallet-0.2.0-release.apk) · [SHA-256](releases/GhostWallet-0.2.0-release.apk.sha256) · [Demo video](https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/Ghost-Wallet-demo.mp4) · [한국어 안내](docs/start-ko.md)
 
 ## Try your first match on your phone
 
@@ -70,6 +70,6 @@ Ghost Wallet's app, market collector, match engine, enrollment service, native m
 | **Final difference** | **Observations, reference prices and fill** |
 | ![Ghost B finished 0.017621 USDC ahead](media/phone-first-result.png) | ![Price sources and both recorded actions](media/phone-first-ledger.png) |
 
-The screenshots show the release APK on a fresh Android 16 emulator with the official Fake Wallet. Its signed first match settled from a GeckoTerminal pool, independent CoinGecko reference and a real 20 USDC Jupiter quote. [Fresh-install evidence](evidence/fresh-android-first-match.json) · [0.2.0 build checks](evidence/android-v0.2-build.md) · [Signature, market and language tests](evidence/pocket-regression.md)
+The screenshots show the release APK on a fresh Android 16 emulator with the official Fake Wallet. Its signed first match settled from a GeckoTerminal pool, independent CoinGecko reference and a real 20 USDC Jupiter quote. [0.2.0 verification](evidence/release-0.2.md) · [UI event timestamps](evidence/fresh-android-first-match.json) · [Restart, cancellation and widget tests](evidence/pocket-recovery.md) · [Android build](evidence/android-v0.2-build.md) · [Signature, market and language tests](evidence/pocket-regression.md)
 
 The video combines Android emulator and Seeker footage. [English captions](media/demo.en.srt) · [Thumbnail](media/thumbnail.jpg) · [Actual exported result card](media/result-card.png) · [Art inventory](art/README.md) · [Submission copy](docs/track.md) · [0.1.0 verification archive](evidence/acceptance.md)

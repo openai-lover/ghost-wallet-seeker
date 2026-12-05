@@ -10,6 +10,12 @@ On the first launch, **Start a wallet match** opened the two rules. Fake Wallet 
 
 An earlier candidate run signed successfully with broken emulator DNS and retained the pending match. The video of the successful run preserves Fake Wallet's app-domain verification warning as shown at the time. The app independently verified the signed message. [Watch the 2:18 demo](../media/Ghost-Wallet-demo.mp4)
 
+The completed match reopened after an app force-stop. Changing the next threshold to 1% and declining the new wallet signature preserved the original result and created no second signed match. The actual Android launcher widget showed the same difference and opened the original match. [Recovery and home-screen widget evidence](pocket-recovery.md)
+
+## Public artifact download
+
+An unauthenticated HTTP client retrieved the APK, MP4, English subtitles and checksum via their release asset URLs. All four downloads matched the local bytes. The 138-second MP4 is 3,074,530 bytes, SHA-256 `7fffd9da62e50b04e2592d747b84c46583daf3dd06915e2934f8708032ea4323`. [Public release](https://github.com/openai-lover/ghost-wallet-seeker/releases/tag/v0.2.0)
+
 ## Test scope
 
 Android verification covered signing, quote validation, provider disagreement, stale and repeated observations, integer accounting, UI recovery and the source-number confirmation. Server regression tests cover the optional service, including deployment checks. The raw bilingual model measurement remains 12/36 on the original fixed set; input validation prevented incorrect reviewable orders in those cases. Independent participant retention and a public seven-day league season have not been measured. [Android build](android-v0.2-build.md) · [Market and input validation tests](pocket-regression.md) · [Earlier physical Seeker league and model evidence](acceptance.md)
