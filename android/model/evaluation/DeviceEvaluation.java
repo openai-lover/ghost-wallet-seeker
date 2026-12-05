@@ -2,14 +2,12 @@ package dev.ghostwallet.ai;
 
 import android.content.Context;
 import android.content.ContextWrapper;
-import android.os.Debug;
 import android.os.SystemClock;
 import org.json.JSONObject;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /** A USB shell test runner. Its only storage is the directory supplied as the first argument. */
 public final class DeviceEvaluation {

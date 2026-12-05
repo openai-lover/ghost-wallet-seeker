@@ -65,4 +65,19 @@ class PracticeTest {
         assertTrue(runCatching{originalTape(match,newer)}.isFailure)
         assertEquals(old,originalTape(match,old))
     }
+    @Test fun liveCashUsesAvailableBasketAndPreservesUnknown(){
+        fun response(cash:Any?) = JSONObject().put("state",JSONObject().put("ai",JSONObject().put("cash","990000000")
+            .put("basket",JSONObject().put("cash",cash))))
+        assertEquals("380.250001",aiCash(response("380250001")))
+        assertEquals("0",aiCash(response("0")))
+        for(unavailable in listOf(null, JSONObject.NULL, "unknown", "-1", "0.2")) assertNull(aiCash(response(unavailable)))
+        assertNull(aiCash(null));assertNull(aiCash(JSONObject()))
+    }
+    @Test fun onlyFinalizedDecisionConflictsSkipTheirRound(){
+        assertTrue(skippedRound(ServiceError(409,"late_or_stale_context")))
+        assertTrue(skippedRound(ServiceError(409,"decision_already_locked")))
+        assertFalse(skippedRound(ServiceError(403,"invalid_ai_token")))
+        assertFalse(skippedRound(ServiceError(409,"unknown_error")))
+        assertFalse(skippedRound(ServiceError(503,"late_or_stale_context")))
+    }
 }

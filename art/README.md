@@ -29,6 +29,10 @@ The built-in ImageGen tool produced three transparent master sheets. `export.py`
 
 Each output exists independently. For the exact labels attached to individual buttons in this build, see `MainActivity.kt`, `Design.kt`, `Replay.kt` and the feature composables. Some operations use system dialogs or native text-only controls.
 
+## Provenance
+
+The six-cell master was generated from a text description. The other two masters used that first sheet as their style reference. The delivered sources contain the original PNG outputs and the Android derivatives. No third-party character, stock illustration or proprietary typeface file was supplied as an art input. OpenAI's published terms address ownership of generated output between the customer and OpenAI, subject to applicable law and the agreement governing the account. [Terms of use](https://openai.com/policies/terms-of-use/) · [Services agreement](https://openai.com/policies/services-agreement/)
+
 ## Generation prompts
 
 ### Master 1

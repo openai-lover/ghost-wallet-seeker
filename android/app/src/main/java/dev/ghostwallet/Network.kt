@@ -46,6 +46,8 @@ fun serviceUrl(value: String): String {
     return uri.toString()
 }
 
+internal class ServiceError(val status:Int, val code:String):java.io.IOException("HTTP $status")
+
 suspend fun request(url: String, body: JSONObject? = null, bearer: String? = null, recoverySignature:String?=null): JSONObject = withContext(Dispatchers.IO) {
     val c = URL(url).openConnection() as HttpURLConnection
     try {
@@ -61,7 +63,19 @@ suspend fun request(url: String, body: JSONObject? = null, bearer: String? = nul
             c.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
         }
         val status = c.responseCode
-        check(status in 200..299) { "HTTP $status" }
+        if(status !in 200..299) {
+            val code=runCatching { c.errorStream?.bufferedReader()?.use { reader ->
+                val buffer=CharArray(1024)
+                var length=0
+                while(length<buffer.size) {
+                    val n=reader.read(buffer,length,buffer.size-length)
+                    if(n<0) break
+                    length+=n
+                }
+                if(length>0) JSONObject(String(buffer,0,length)).optString("error") else ""
+            } }.getOrNull().orEmpty()
+            throw ServiceError(status,code)
+        }
         JSONObject(c.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() })
     } finally { c.disconnect() }
 }
