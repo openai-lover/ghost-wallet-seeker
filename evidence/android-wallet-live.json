@@ -1,0 +1,68 @@
+{
+  "artifact": "Ghost Wallet QA on Android Emulator",
+  "os": "Android 16 x86_64",
+  "viewport": "360dp, 720x1440 px",
+  "language": "en",
+  "wallet": "Official Solana Mobile Fake Wallet v1.0 release",
+  "walletSha256": "ba0b09ef332ef74dcf80144376cfd08607fbfc7d706391a852dc35953ea088af",
+  "enrollmentApkSha256": "55ead29a1b0623063398d07069e0064243dfed9758bdf08bc485c5fc58f8b17d",
+  "updatedApkSha256": "e4f11c6929ed1908ee86b25707157f4d9531f0a9158fbd07721d92e343b4ae6e",
+  "connectDeclinedThenAuthorized": true,
+  "messageDeclinedThenAuthorized": true,
+  "retainedThresholdBps": [
+    700,
+    1000
+  ],
+  "orderMicros": "20000000",
+  "verified": true,
+  "verifiedAt": "2026-12-05T14:53:46.497Z",
+  "cluster": "solana-devnet",
+  "mode": "personal",
+  "matchStartUtc": "2026-12-05T14:55:00.000Z",
+  "roundsSeen": 9,
+  "lastRoundUtc": "2026-12-05T15:03:02.515Z",
+  "memo": "Fake Wallet authorized the Devnet Memo and attempted to send it to the cluster. The wallet had zero lamports. Public RPC airdrop returned HTTP 410. No confirmed memo or Explorer link.",
+  "retainedOnUpgrade": true,
+  "modelImport": "396705472-byte verified GGUF imported through Android system file picker; Settings showed Installed · works offline.",
+  "decisionCount": 0,
+  "lastSubmitted": null,
+  "modelRounds": [],
+  "modelLedger": [],
+  "x86ClockChecks": [
+    {
+      "time": "2026-12-05T15:01:36.671Z",
+      "kind": "ai-decisions",
+      "status": 409,
+      "state": "late_or_stale_context",
+      "round": 1796482860000,
+      "action": "HOLD",
+      "reason": "Local inference unavailable: IllegalStateException",
+      "deadlineMarginMs": -36658,
+      "roundValueType": "number"
+    },
+    {
+      "time": "2026-12-05T15:01:46.684Z",
+      "kind": "ai-context",
+      "status": 200,
+      "state": "ready",
+      "round": 1796482920000,
+      "action": null,
+      "reason": null,
+      "deadlineMarginMs": 13318,
+      "roundValueType": "undefined"
+    },
+    {
+      "time": "2026-12-05T15:02:46.703Z",
+      "kind": "ai-decisions",
+      "status": 409,
+      "state": "late_or_stale_context",
+      "round": 1796482920000,
+      "action": "HOLD",
+      "reason": "Local inference unavailable: IllegalStateException",
+      "deadlineMarginMs": -46701,
+      "roundValueType": "number"
+    }
+  ],
+  "x86Outcome": "A context was ready 13.318 seconds before the deadline. After about 60.019 seconds, local inference returned a guarded HOLD with IllegalStateException. The server rejected the late submission with HTTP 409, and no model-generated fill was booked.",
+  "cleanup": "Local AI paused in the QA app. USB loopback restored to the judge service."
+}

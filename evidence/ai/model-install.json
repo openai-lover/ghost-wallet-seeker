@@ -1,0 +1,33 @@
+{
+  "device": "Solana Seeker",
+  "android": "16",
+  "abi": "arm64-v8a",
+  "interface": "Java public model installer from Android app via USB shell harness",
+  "weightFileBytes": 396705472,
+  "weightSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "connection": "Wi-Fi",
+  "transfer": [
+    "PASS pause after 1470724 bytes; elapsedMs=1587",
+    "PASS clean HTTPS install with actual interruption, resume and SHA-256; elapsedMs=58851"
+  ],
+  "integrity": [
+    "PASS truncated import rejected",
+    "PASS cancellation preserved install state",
+    "PASS full-size same-length checksum corruption rejected",
+    "PASS offline model import and SHA-256, elapsedMs=674",
+    "PASS production HTTPS range resume and full checksum"
+  ],
+  "limits": [
+    "Free-space refusal implemented but no physical storage exhaustion induced.",
+    "APK install and model installation are separate measurements."
+  ],
+  "syntheticStorageTest": {
+    "outcome": "PASS",
+    "cases": 3,
+    "tested": "remaining bytes plus 16 MiB allowance"
+  },
+  "inferenceCancellation": [
+    "PASS in-flight inference returned an error after cancellation",
+    "PASS same original sentence produced a correct review after retry"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "ggufVersion": 3,
+  "tensors": 310,
+  "headerFields": {
+    "general.architecture": "qwen3",
+    "general.name": "Qwen3-0.6B",
+    "tokenizer.ggml.model": "gpt2",
+    "tokenizer.ggml.pre": "qwen2",
+    "tokenizer.ggml.eos_token_id": 151645,
+    "general.file_type": 15
+  },
+  "embeddedChatTemplateSha256": "5da44855ab7e0641774d5ed0ff0b4f89671d01df7d316e54d06557a962211cb4",
+  "test": "Rendered the GGUF-embedded Jinja template with enable_thinking=false and add_generation_prompt=true for English and Korean messages. Both matched the exact single-turn RoleReader.prompt framing byte for byte."
+}

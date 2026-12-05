@@ -1,0 +1,16 @@
+{
+  "apkFilename": "GhostWallet-0.1.0-release.apk",
+  "apkSha256": "c6ba2920b28df8a6ccb2f6db1cb913c22a8385edac824dd31ac718567902e76e",
+  "nativeModulesSha256": {
+    "arm64-v8a": "415d361137605807fc731b184d67c57fb04f90314e531bd2cb5d33c8ffd09bc7",
+    "x86_64": "a048e315a273fac933e68bb9c457134a9294890dc08eac2bdc886cfe89c0cdd1"
+  },
+  "weightPackaging": "GGUF is separately installed",
+  "finalJavaFeatureMarkersInDex": [
+    "Mark compared with open:",
+    "questionSource"
+  ],
+  "nativeMatch": "Exact SHA-256 match for both libraries against delivered source package",
+  "arm64DeviceComparison": "Physical Seeker harness used the same libghost_model.so hash",
+  "earlierCandidateSha256": "e4f11c6929ed1908ee86b25707157f4d9531f0a9158fbd07721d92e343b4ae6e"
+}

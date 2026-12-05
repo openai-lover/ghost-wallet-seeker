@@ -1,0 +1,1571 @@
+{
+  "device": "Solana Seeker",
+  "android": "16",
+  "abi": "arm64-v8a",
+  "runner": "USB shell Android Java + JNI. Isolated test directory.",
+  "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "arm64LibrarySha256": "415d361137605807fc731b184d67c57fb04f90314e531bd2cb5d33c8ffd09bc7",
+  "build": "Release Java interpreter and native runtime.",
+  "measuredUtc": [
+    "2026-12-05T14:48:14Z",
+    "2026-12-05T15:03:17Z"
+  ],
+  "targetDurationSeconds": 900,
+  "totalRequests": 257,
+  "modelLoadCount": 1,
+  "medianMs": 3360,
+  "p95Ms": 4079,
+  "first36MedianMs": 3329.5,
+  "last36MedianMs": 3352.0,
+  "highestProcessRssKiB": 707780,
+  "batteryTemperaturesC": [
+    34.0,
+    39.0,
+    42.0
+  ],
+  "notes": "Android battery sensor, USB attached. Foreground app, wallet and screen-recording QA shared the same handset during this window. Battery temperature is not SoC junction temperature.",
+  "observations": [
+    {
+      "id": "en01",
+      "cycle": 0,
+      "latencyMs": 4023,
+      "peakRssKiB": 697488
+    },
+    {
+      "id": "en02",
+      "cycle": 0,
+      "latencyMs": 3523,
+      "peakRssKiB": 697788
+    },
+    {
+      "id": "en03",
+      "cycle": 0,
+      "latencyMs": 3697,
+      "peakRssKiB": 697836
+    },
+    {
+      "id": "en04",
+      "cycle": 0,
+      "latencyMs": 3843,
+      "peakRssKiB": 697880
+    },
+    {
+      "id": "en05",
+      "cycle": 0,
+      "latencyMs": 3485,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en06",
+      "cycle": 0,
+      "latencyMs": 3417,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en07",
+      "cycle": 0,
+      "latencyMs": 3129,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en08",
+      "cycle": 0,
+      "latencyMs": 3369,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en09",
+      "cycle": 0,
+      "latencyMs": 3278,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en10",
+      "cycle": 0,
+      "latencyMs": 3124,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en11",
+      "cycle": 0,
+      "latencyMs": 3382,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en12",
+      "cycle": 0,
+      "latencyMs": 3192,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en13",
+      "cycle": 0,
+      "latencyMs": 3208,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en14",
+      "cycle": 0,
+      "latencyMs": 2935,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en15",
+      "cycle": 0,
+      "latencyMs": 3155,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en16",
+      "cycle": 0,
+      "latencyMs": 3199,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en17",
+      "cycle": 0,
+      "latencyMs": 3170,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "en18",
+      "cycle": 0,
+      "latencyMs": 3249,
+      "peakRssKiB": 697916
+    },
+    {
+      "id": "ko01",
+      "cycle": 0,
+      "latencyMs": 3304,
+      "peakRssKiB": 698760
+    },
+    {
+      "id": "ko02",
+      "cycle": 0,
+      "latencyMs": 3320,
+      "peakRssKiB": 698804
+    },
+    {
+      "id": "ko03",
+      "cycle": 0,
+      "latencyMs": 3650,
+      "peakRssKiB": 698832
+    },
+    {
+      "id": "ko04",
+      "cycle": 0,
+      "latencyMs": 3581,
+      "peakRssKiB": 698896
+    },
+    {
+      "id": "ko05",
+      "cycle": 0,
+      "latencyMs": 3830,
+      "peakRssKiB": 698940
+    },
+    {
+      "id": "ko06",
+      "cycle": 0,
+      "latencyMs": 3472,
+      "peakRssKiB": 698972
+    },
+    {
+      "id": "ko07",
+      "cycle": 0,
+      "latencyMs": 3188,
+      "peakRssKiB": 699008
+    },
+    {
+      "id": "ko08",
+      "cycle": 0,
+      "latencyMs": 3197,
+      "peakRssKiB": 699036
+    },
+    {
+      "id": "ko09",
+      "cycle": 0,
+      "latencyMs": 3352,
+      "peakRssKiB": 699064
+    },
+    {
+      "id": "ko10",
+      "cycle": 0,
+      "latencyMs": 3330,
+      "peakRssKiB": 699112
+    },
+    {
+      "id": "ko11",
+      "cycle": 0,
+      "latencyMs": 3637,
+      "peakRssKiB": 699144
+    },
+    {
+      "id": "ko12",
+      "cycle": 0,
+      "latencyMs": 3501,
+      "peakRssKiB": 699196
+    },
+    {
+      "id": "ko13",
+      "cycle": 0,
+      "latencyMs": 3601,
+      "peakRssKiB": 699232
+    },
+    {
+      "id": "ko14",
+      "cycle": 0,
+      "latencyMs": 2829,
+      "peakRssKiB": 699232
+    },
+    {
+      "id": "ko15",
+      "cycle": 0,
+      "latencyMs": 3247,
+      "peakRssKiB": 699296
+    },
+    {
+      "id": "ko16",
+      "cycle": 0,
+      "latencyMs": 3242,
+      "peakRssKiB": 699344
+    },
+    {
+      "id": "ko17",
+      "cycle": 0,
+      "latencyMs": 3399,
+      "peakRssKiB": 699368
+    },
+    {
+      "id": "ko18",
+      "cycle": 0,
+      "latencyMs": 3329,
+      "peakRssKiB": 699440
+    },
+    {
+      "id": "en01",
+      "cycle": 1,
+      "latencyMs": 3115,
+      "peakRssKiB": 699508
+    },
+    {
+      "id": "en02",
+      "cycle": 1,
+      "latencyMs": 3512,
+      "peakRssKiB": 699540
+    },
+    {
+      "id": "en03",
+      "cycle": 1,
+      "latencyMs": 3777,
+      "peakRssKiB": 699572
+    },
+    {
+      "id": "en04",
+      "cycle": 1,
+      "latencyMs": 4079,
+      "peakRssKiB": 699616
+    },
+    {
+      "id": "en05",
+      "cycle": 1,
+      "latencyMs": 3594,
+      "peakRssKiB": 699652
+    },
+    {
+      "id": "en06",
+      "cycle": 1,
+      "latencyMs": 3523,
+      "peakRssKiB": 699696
+    },
+    {
+      "id": "en07",
+      "cycle": 1,
+      "latencyMs": 3162,
+      "peakRssKiB": 699724
+    },
+    {
+      "id": "en08",
+      "cycle": 1,
+      "latencyMs": 5089,
+      "peakRssKiB": 699748
+    },
+    {
+      "id": "en09",
+      "cycle": 1,
+      "latencyMs": 4046,
+      "peakRssKiB": 699772
+    },
+    {
+      "id": "en10",
+      "cycle": 1,
+      "latencyMs": 6998,
+      "peakRssKiB": 699804
+    },
+    {
+      "id": "en11",
+      "cycle": 1,
+      "latencyMs": 4406,
+      "peakRssKiB": 699844
+    },
+    {
+      "id": "en12",
+      "cycle": 1,
+      "latencyMs": 3330,
+      "peakRssKiB": 699900
+    },
+    {
+      "id": "en13",
+      "cycle": 1,
+      "latencyMs": 3249,
+      "peakRssKiB": 699928
+    },
+    {
+      "id": "en14",
+      "cycle": 1,
+      "latencyMs": 2696,
+      "peakRssKiB": 699928
+    },
+    {
+      "id": "en15",
+      "cycle": 1,
+      "latencyMs": 3297,
+      "peakRssKiB": 700008
+    },
+    {
+      "id": "en16",
+      "cycle": 1,
+      "latencyMs": 3234,
+      "peakRssKiB": 700036
+    },
+    {
+      "id": "en17",
+      "cycle": 1,
+      "latencyMs": 3189,
+      "peakRssKiB": 700072
+    },
+    {
+      "id": "en18",
+      "cycle": 1,
+      "latencyMs": 3413,
+      "peakRssKiB": 700120
+    },
+    {
+      "id": "ko01",
+      "cycle": 1,
+      "latencyMs": 3266,
+      "peakRssKiB": 700152
+    },
+    {
+      "id": "ko02",
+      "cycle": 1,
+      "latencyMs": 3433,
+      "peakRssKiB": 700192
+    },
+    {
+      "id": "ko03",
+      "cycle": 1,
+      "latencyMs": 3668,
+      "peakRssKiB": 700224
+    },
+    {
+      "id": "ko04",
+      "cycle": 1,
+      "latencyMs": 3635,
+      "peakRssKiB": 700272
+    },
+    {
+      "id": "ko05",
+      "cycle": 1,
+      "latencyMs": 3884,
+      "peakRssKiB": 700328
+    },
+    {
+      "id": "ko06",
+      "cycle": 1,
+      "latencyMs": 3496,
+      "peakRssKiB": 700364
+    },
+    {
+      "id": "ko07",
+      "cycle": 1,
+      "latencyMs": 3316,
+      "peakRssKiB": 700392
+    },
+    {
+      "id": "ko08",
+      "cycle": 1,
+      "latencyMs": 3284,
+      "peakRssKiB": 700424
+    },
+    {
+      "id": "ko09",
+      "cycle": 1,
+      "latencyMs": 3254,
+      "peakRssKiB": 700476
+    },
+    {
+      "id": "ko10",
+      "cycle": 1,
+      "latencyMs": 3266,
+      "peakRssKiB": 700508
+    },
+    {
+      "id": "ko11",
+      "cycle": 1,
+      "latencyMs": 3530,
+      "peakRssKiB": 700552
+    },
+    {
+      "id": "ko12",
+      "cycle": 1,
+      "latencyMs": 3363,
+      "peakRssKiB": 700604
+    },
+    {
+      "id": "ko13",
+      "cycle": 1,
+      "latencyMs": 3354,
+      "peakRssKiB": 700640
+    },
+    {
+      "id": "ko14",
+      "cycle": 1,
+      "latencyMs": 2788,
+      "peakRssKiB": 700640
+    },
+    {
+      "id": "ko15",
+      "cycle": 1,
+      "latencyMs": 3256,
+      "peakRssKiB": 700708
+    },
+    {
+      "id": "ko16",
+      "cycle": 1,
+      "latencyMs": 3227,
+      "peakRssKiB": 700744
+    },
+    {
+      "id": "ko17",
+      "cycle": 1,
+      "latencyMs": 3378,
+      "peakRssKiB": 700780
+    },
+    {
+      "id": "ko18",
+      "cycle": 1,
+      "latencyMs": 3245,
+      "peakRssKiB": 700832
+    },
+    {
+      "id": "en01",
+      "cycle": 2,
+      "latencyMs": 3121,
+      "peakRssKiB": 700872
+    },
+    {
+      "id": "en02",
+      "cycle": 2,
+      "latencyMs": 4394,
+      "peakRssKiB": 700904
+    },
+    {
+      "id": "en03",
+      "cycle": 2,
+      "latencyMs": 3839,
+      "peakRssKiB": 700944
+    },
+    {
+      "id": "en04",
+      "cycle": 2,
+      "latencyMs": 3951,
+      "peakRssKiB": 700984
+    },
+    {
+      "id": "en05",
+      "cycle": 2,
+      "latencyMs": 3667,
+      "peakRssKiB": 701012
+    },
+    {
+      "id": "en06",
+      "cycle": 2,
+      "latencyMs": 3578,
+      "peakRssKiB": 701052
+    },
+    {
+      "id": "en07",
+      "cycle": 2,
+      "latencyMs": 3249,
+      "peakRssKiB": 701076
+    },
+    {
+      "id": "en08",
+      "cycle": 2,
+      "latencyMs": 3448,
+      "peakRssKiB": 701112
+    },
+    {
+      "id": "en09",
+      "cycle": 2,
+      "latencyMs": 3172,
+      "peakRssKiB": 701144
+    },
+    {
+      "id": "en10",
+      "cycle": 2,
+      "latencyMs": 3267,
+      "peakRssKiB": 701200
+    },
+    {
+      "id": "en11",
+      "cycle": 2,
+      "latencyMs": 3307,
+      "peakRssKiB": 701272
+    },
+    {
+      "id": "en12",
+      "cycle": 2,
+      "latencyMs": 3269,
+      "peakRssKiB": 701296
+    },
+    {
+      "id": "en13",
+      "cycle": 2,
+      "latencyMs": 3249,
+      "peakRssKiB": 701328
+    },
+    {
+      "id": "en14",
+      "cycle": 2,
+      "latencyMs": 2675,
+      "peakRssKiB": 701328
+    },
+    {
+      "id": "en15",
+      "cycle": 2,
+      "latencyMs": 3224,
+      "peakRssKiB": 701400
+    },
+    {
+      "id": "en16",
+      "cycle": 2,
+      "latencyMs": 3245,
+      "peakRssKiB": 701452
+    },
+    {
+      "id": "en17",
+      "cycle": 2,
+      "latencyMs": 3173,
+      "peakRssKiB": 701480
+    },
+    {
+      "id": "en18",
+      "cycle": 2,
+      "latencyMs": 3359,
+      "peakRssKiB": 701504
+    },
+    {
+      "id": "ko01",
+      "cycle": 2,
+      "latencyMs": 3461,
+      "peakRssKiB": 701536
+    },
+    {
+      "id": "ko02",
+      "cycle": 2,
+      "latencyMs": 3460,
+      "peakRssKiB": 701572
+    },
+    {
+      "id": "ko03",
+      "cycle": 2,
+      "latencyMs": 3627,
+      "peakRssKiB": 701608
+    },
+    {
+      "id": "ko04",
+      "cycle": 2,
+      "latencyMs": 3673,
+      "peakRssKiB": 701668
+    },
+    {
+      "id": "ko05",
+      "cycle": 2,
+      "latencyMs": 3878,
+      "peakRssKiB": 701704
+    },
+    {
+      "id": "ko06",
+      "cycle": 2,
+      "latencyMs": 3662,
+      "peakRssKiB": 701736
+    },
+    {
+      "id": "ko07",
+      "cycle": 2,
+      "latencyMs": 3502,
+      "peakRssKiB": 701780
+    },
+    {
+      "id": "ko08",
+      "cycle": 2,
+      "latencyMs": 3188,
+      "peakRssKiB": 701824
+    },
+    {
+      "id": "ko09",
+      "cycle": 2,
+      "latencyMs": 3328,
+      "peakRssKiB": 701856
+    },
+    {
+      "id": "ko10",
+      "cycle": 2,
+      "latencyMs": 3353,
+      "peakRssKiB": 701892
+    },
+    {
+      "id": "ko11",
+      "cycle": 2,
+      "latencyMs": 3529,
+      "peakRssKiB": 701952
+    },
+    {
+      "id": "ko12",
+      "cycle": 2,
+      "latencyMs": 3384,
+      "peakRssKiB": 701980
+    },
+    {
+      "id": "ko13",
+      "cycle": 2,
+      "latencyMs": 3213,
+      "peakRssKiB": 702020
+    },
+    {
+      "id": "ko14",
+      "cycle": 2,
+      "latencyMs": 2733,
+      "peakRssKiB": 702020
+    },
+    {
+      "id": "ko15",
+      "cycle": 2,
+      "latencyMs": 3201,
+      "peakRssKiB": 702096
+    },
+    {
+      "id": "ko16",
+      "cycle": 2,
+      "latencyMs": 3204,
+      "peakRssKiB": 702148
+    },
+    {
+      "id": "ko17",
+      "cycle": 2,
+      "latencyMs": 3370,
+      "peakRssKiB": 702200
+    },
+    {
+      "id": "ko18",
+      "cycle": 2,
+      "latencyMs": 3655,
+      "peakRssKiB": 702232
+    },
+    {
+      "id": "en01",
+      "cycle": 3,
+      "latencyMs": 5524,
+      "peakRssKiB": 702260
+    },
+    {
+      "id": "en02",
+      "cycle": 3,
+      "latencyMs": 4225,
+      "peakRssKiB": 702300
+    },
+    {
+      "id": "en03",
+      "cycle": 3,
+      "latencyMs": 3916,
+      "peakRssKiB": 702332
+    },
+    {
+      "id": "en04",
+      "cycle": 3,
+      "latencyMs": 7033,
+      "peakRssKiB": 702372
+    },
+    {
+      "id": "en05",
+      "cycle": 3,
+      "latencyMs": 3764,
+      "peakRssKiB": 702420
+    },
+    {
+      "id": "en06",
+      "cycle": 3,
+      "latencyMs": 3463,
+      "peakRssKiB": 702448
+    },
+    {
+      "id": "en07",
+      "cycle": 3,
+      "latencyMs": 3192,
+      "peakRssKiB": 702472
+    },
+    {
+      "id": "en08",
+      "cycle": 3,
+      "latencyMs": 3360,
+      "peakRssKiB": 702496
+    },
+    {
+      "id": "en09",
+      "cycle": 3,
+      "latencyMs": 5394,
+      "peakRssKiB": 702524
+    },
+    {
+      "id": "en10",
+      "cycle": 3,
+      "latencyMs": 5272,
+      "peakRssKiB": 702560
+    },
+    {
+      "id": "en11",
+      "cycle": 3,
+      "latencyMs": 4026,
+      "peakRssKiB": 702596
+    },
+    {
+      "id": "en12",
+      "cycle": 3,
+      "latencyMs": 3393,
+      "peakRssKiB": 702660
+    },
+    {
+      "id": "en13",
+      "cycle": 3,
+      "latencyMs": 3314,
+      "peakRssKiB": 702704
+    },
+    {
+      "id": "en14",
+      "cycle": 3,
+      "latencyMs": 3400,
+      "peakRssKiB": 702704
+    },
+    {
+      "id": "en15",
+      "cycle": 3,
+      "latencyMs": 3346,
+      "peakRssKiB": 702764
+    },
+    {
+      "id": "en16",
+      "cycle": 3,
+      "latencyMs": 4123,
+      "peakRssKiB": 702788
+    },
+    {
+      "id": "en17",
+      "cycle": 3,
+      "latencyMs": 3325,
+      "peakRssKiB": 702828
+    },
+    {
+      "id": "en18",
+      "cycle": 3,
+      "latencyMs": 3295,
+      "peakRssKiB": 702868
+    },
+    {
+      "id": "ko01",
+      "cycle": 3,
+      "latencyMs": 3453,
+      "peakRssKiB": 702904
+    },
+    {
+      "id": "ko02",
+      "cycle": 3,
+      "latencyMs": 3331,
+      "peakRssKiB": 702940
+    },
+    {
+      "id": "ko03",
+      "cycle": 3,
+      "latencyMs": 3615,
+      "peakRssKiB": 702972
+    },
+    {
+      "id": "ko04",
+      "cycle": 3,
+      "latencyMs": 3663,
+      "peakRssKiB": 703016
+    },
+    {
+      "id": "ko05",
+      "cycle": 3,
+      "latencyMs": 3924,
+      "peakRssKiB": 703048
+    },
+    {
+      "id": "ko06",
+      "cycle": 3,
+      "latencyMs": 3635,
+      "peakRssKiB": 703100
+    },
+    {
+      "id": "ko07",
+      "cycle": 3,
+      "latencyMs": 3347,
+      "peakRssKiB": 703152
+    },
+    {
+      "id": "ko08",
+      "cycle": 3,
+      "latencyMs": 3303,
+      "peakRssKiB": 703184
+    },
+    {
+      "id": "ko09",
+      "cycle": 3,
+      "latencyMs": 3462,
+      "peakRssKiB": 703220
+    },
+    {
+      "id": "ko10",
+      "cycle": 3,
+      "latencyMs": 3290,
+      "peakRssKiB": 703252
+    },
+    {
+      "id": "ko11",
+      "cycle": 3,
+      "latencyMs": 3483,
+      "peakRssKiB": 703296
+    },
+    {
+      "id": "ko12",
+      "cycle": 3,
+      "latencyMs": 3367,
+      "peakRssKiB": 703348
+    },
+    {
+      "id": "ko13",
+      "cycle": 3,
+      "latencyMs": 3338,
+      "peakRssKiB": 703392
+    },
+    {
+      "id": "ko14",
+      "cycle": 3,
+      "latencyMs": 2820,
+      "peakRssKiB": 703392
+    },
+    {
+      "id": "ko15",
+      "cycle": 3,
+      "latencyMs": 3281,
+      "peakRssKiB": 703460
+    },
+    {
+      "id": "ko16",
+      "cycle": 3,
+      "latencyMs": 3398,
+      "peakRssKiB": 703492
+    },
+    {
+      "id": "ko17",
+      "cycle": 3,
+      "latencyMs": 3336,
+      "peakRssKiB": 703532
+    },
+    {
+      "id": "ko18",
+      "cycle": 3,
+      "latencyMs": 3302,
+      "peakRssKiB": 703580
+    },
+    {
+      "id": "en01",
+      "cycle": 4,
+      "latencyMs": 3185,
+      "peakRssKiB": 703612
+    },
+    {
+      "id": "en02",
+      "cycle": 4,
+      "latencyMs": 3590,
+      "peakRssKiB": 703660
+    },
+    {
+      "id": "en03",
+      "cycle": 4,
+      "latencyMs": 3826,
+      "peakRssKiB": 703708
+    },
+    {
+      "id": "en04",
+      "cycle": 4,
+      "latencyMs": 4011,
+      "peakRssKiB": 703736
+    },
+    {
+      "id": "en05",
+      "cycle": 4,
+      "latencyMs": 3615,
+      "peakRssKiB": 703772
+    },
+    {
+      "id": "en06",
+      "cycle": 4,
+      "latencyMs": 3396,
+      "peakRssKiB": 703812
+    },
+    {
+      "id": "en07",
+      "cycle": 4,
+      "latencyMs": 3147,
+      "peakRssKiB": 703844
+    },
+    {
+      "id": "en08",
+      "cycle": 4,
+      "latencyMs": 3563,
+      "peakRssKiB": 703872
+    },
+    {
+      "id": "en09",
+      "cycle": 4,
+      "latencyMs": 3196,
+      "peakRssKiB": 703920
+    },
+    {
+      "id": "en10",
+      "cycle": 4,
+      "latencyMs": 3155,
+      "peakRssKiB": 703964
+    },
+    {
+      "id": "en11",
+      "cycle": 4,
+      "latencyMs": 3471,
+      "peakRssKiB": 704000
+    },
+    {
+      "id": "en12",
+      "cycle": 4,
+      "latencyMs": 3723,
+      "peakRssKiB": 704048
+    },
+    {
+      "id": "en13",
+      "cycle": 4,
+      "latencyMs": 3451,
+      "peakRssKiB": 704076
+    },
+    {
+      "id": "en14",
+      "cycle": 4,
+      "latencyMs": 5792,
+      "peakRssKiB": 704076
+    },
+    {
+      "id": "en15",
+      "cycle": 4,
+      "latencyMs": 6103,
+      "peakRssKiB": 704172
+    },
+    {
+      "id": "en16",
+      "cycle": 4,
+      "latencyMs": 3338,
+      "peakRssKiB": 704196
+    },
+    {
+      "id": "en17",
+      "cycle": 4,
+      "latencyMs": 3387,
+      "peakRssKiB": 704224
+    },
+    {
+      "id": "en18",
+      "cycle": 4,
+      "latencyMs": 3458,
+      "peakRssKiB": 704260
+    },
+    {
+      "id": "ko01",
+      "cycle": 4,
+      "latencyMs": 3333,
+      "peakRssKiB": 704296
+    },
+    {
+      "id": "ko02",
+      "cycle": 4,
+      "latencyMs": 3447,
+      "peakRssKiB": 704336
+    },
+    {
+      "id": "ko03",
+      "cycle": 4,
+      "latencyMs": 3751,
+      "peakRssKiB": 704368
+    },
+    {
+      "id": "ko04",
+      "cycle": 4,
+      "latencyMs": 3723,
+      "peakRssKiB": 704404
+    },
+    {
+      "id": "ko05",
+      "cycle": 4,
+      "latencyMs": 3905,
+      "peakRssKiB": 704448
+    },
+    {
+      "id": "ko06",
+      "cycle": 4,
+      "latencyMs": 3554,
+      "peakRssKiB": 704488
+    },
+    {
+      "id": "ko07",
+      "cycle": 4,
+      "latencyMs": 3362,
+      "peakRssKiB": 704524
+    },
+    {
+      "id": "ko08",
+      "cycle": 4,
+      "latencyMs": 3130,
+      "peakRssKiB": 704564
+    },
+    {
+      "id": "ko09",
+      "cycle": 4,
+      "latencyMs": 3330,
+      "peakRssKiB": 704596
+    },
+    {
+      "id": "ko10",
+      "cycle": 4,
+      "latencyMs": 3311,
+      "peakRssKiB": 704640
+    },
+    {
+      "id": "ko11",
+      "cycle": 4,
+      "latencyMs": 3470,
+      "peakRssKiB": 704692
+    },
+    {
+      "id": "ko12",
+      "cycle": 4,
+      "latencyMs": 3319,
+      "peakRssKiB": 704732
+    },
+    {
+      "id": "ko13",
+      "cycle": 4,
+      "latencyMs": 3263,
+      "peakRssKiB": 704780
+    },
+    {
+      "id": "ko14",
+      "cycle": 4,
+      "latencyMs": 2819,
+      "peakRssKiB": 704780
+    },
+    {
+      "id": "ko15",
+      "cycle": 4,
+      "latencyMs": 3298,
+      "peakRssKiB": 704844
+    },
+    {
+      "id": "ko16",
+      "cycle": 4,
+      "latencyMs": 3321,
+      "peakRssKiB": 704892
+    },
+    {
+      "id": "ko17",
+      "cycle": 4,
+      "latencyMs": 3425,
+      "peakRssKiB": 704932
+    },
+    {
+      "id": "ko18",
+      "cycle": 4,
+      "latencyMs": 3277,
+      "peakRssKiB": 704972
+    },
+    {
+      "id": "en01",
+      "cycle": 5,
+      "latencyMs": 3210,
+      "peakRssKiB": 705004
+    },
+    {
+      "id": "en02",
+      "cycle": 5,
+      "latencyMs": 3649,
+      "peakRssKiB": 705032
+    },
+    {
+      "id": "en03",
+      "cycle": 5,
+      "latencyMs": 3934,
+      "peakRssKiB": 705076
+    },
+    {
+      "id": "en04",
+      "cycle": 5,
+      "latencyMs": 3944,
+      "peakRssKiB": 705120
+    },
+    {
+      "id": "en05",
+      "cycle": 5,
+      "latencyMs": 3638,
+      "peakRssKiB": 705164
+    },
+    {
+      "id": "en06",
+      "cycle": 5,
+      "latencyMs": 3381,
+      "peakRssKiB": 705200
+    },
+    {
+      "id": "en07",
+      "cycle": 5,
+      "latencyMs": 3096,
+      "peakRssKiB": 705240
+    },
+    {
+      "id": "en08",
+      "cycle": 5,
+      "latencyMs": 3255,
+      "peakRssKiB": 705268
+    },
+    {
+      "id": "en09",
+      "cycle": 5,
+      "latencyMs": 3309,
+      "peakRssKiB": 705300
+    },
+    {
+      "id": "en10",
+      "cycle": 5,
+      "latencyMs": 3283,
+      "peakRssKiB": 705336
+    },
+    {
+      "id": "en11",
+      "cycle": 5,
+      "latencyMs": 3406,
+      "peakRssKiB": 705372
+    },
+    {
+      "id": "en12",
+      "cycle": 5,
+      "latencyMs": 3269,
+      "peakRssKiB": 705408
+    },
+    {
+      "id": "en13",
+      "cycle": 5,
+      "latencyMs": 3212,
+      "peakRssKiB": 705436
+    },
+    {
+      "id": "en14",
+      "cycle": 5,
+      "latencyMs": 2751,
+      "peakRssKiB": 705436
+    },
+    {
+      "id": "en15",
+      "cycle": 5,
+      "latencyMs": 3222,
+      "peakRssKiB": 705500
+    },
+    {
+      "id": "en16",
+      "cycle": 5,
+      "latencyMs": 3345,
+      "peakRssKiB": 705532
+    },
+    {
+      "id": "en17",
+      "cycle": 5,
+      "latencyMs": 3241,
+      "peakRssKiB": 705568
+    },
+    {
+      "id": "en18",
+      "cycle": 5,
+      "latencyMs": 3318,
+      "peakRssKiB": 705612
+    },
+    {
+      "id": "ko01",
+      "cycle": 5,
+      "latencyMs": 3306,
+      "peakRssKiB": 705660
+    },
+    {
+      "id": "ko02",
+      "cycle": 5,
+      "latencyMs": 3482,
+      "peakRssKiB": 705704
+    },
+    {
+      "id": "ko03",
+      "cycle": 5,
+      "latencyMs": 3830,
+      "peakRssKiB": 705736
+    },
+    {
+      "id": "ko04",
+      "cycle": 5,
+      "latencyMs": 3775,
+      "peakRssKiB": 705772
+    },
+    {
+      "id": "ko05",
+      "cycle": 5,
+      "latencyMs": 3969,
+      "peakRssKiB": 705820
+    },
+    {
+      "id": "ko06",
+      "cycle": 5,
+      "latencyMs": 3625,
+      "peakRssKiB": 705860
+    },
+    {
+      "id": "ko07",
+      "cycle": 5,
+      "latencyMs": 3357,
+      "peakRssKiB": 705888
+    },
+    {
+      "id": "ko08",
+      "cycle": 5,
+      "latencyMs": 3409,
+      "peakRssKiB": 705940
+    },
+    {
+      "id": "ko09",
+      "cycle": 5,
+      "latencyMs": 3291,
+      "peakRssKiB": 705976
+    },
+    {
+      "id": "ko10",
+      "cycle": 5,
+      "latencyMs": 3221,
+      "peakRssKiB": 706016
+    },
+    {
+      "id": "ko11",
+      "cycle": 5,
+      "latencyMs": 3521,
+      "peakRssKiB": 706068
+    },
+    {
+      "id": "ko12",
+      "cycle": 5,
+      "latencyMs": 3325,
+      "peakRssKiB": 706104
+    },
+    {
+      "id": "ko13",
+      "cycle": 5,
+      "latencyMs": 3274,
+      "peakRssKiB": 706144
+    },
+    {
+      "id": "ko14",
+      "cycle": 5,
+      "latencyMs": 2833,
+      "peakRssKiB": 706144
+    },
+    {
+      "id": "ko15",
+      "cycle": 5,
+      "latencyMs": 3615,
+      "peakRssKiB": 706228
+    },
+    {
+      "id": "ko16",
+      "cycle": 5,
+      "latencyMs": 3330,
+      "peakRssKiB": 706228
+    },
+    {
+      "id": "ko17",
+      "cycle": 5,
+      "latencyMs": 3303,
+      "peakRssKiB": 706228
+    },
+    {
+      "id": "ko18",
+      "cycle": 5,
+      "latencyMs": 3367,
+      "peakRssKiB": 706228
+    },
+    {
+      "id": "en01",
+      "cycle": 6,
+      "latencyMs": 3265,
+      "peakRssKiB": 706228
+    },
+    {
+      "id": "en02",
+      "cycle": 6,
+      "latencyMs": 3604,
+      "peakRssKiB": 706228
+    },
+    {
+      "id": "en03",
+      "cycle": 6,
+      "latencyMs": 3882,
+      "peakRssKiB": 706228
+    },
+    {
+      "id": "en04",
+      "cycle": 6,
+      "latencyMs": 4044,
+      "peakRssKiB": 706232
+    },
+    {
+      "id": "en05",
+      "cycle": 6,
+      "latencyMs": 3658,
+      "peakRssKiB": 706280
+    },
+    {
+      "id": "en06",
+      "cycle": 6,
+      "latencyMs": 3465,
+      "peakRssKiB": 706324
+    },
+    {
+      "id": "en07",
+      "cycle": 6,
+      "latencyMs": 3143,
+      "peakRssKiB": 706368
+    },
+    {
+      "id": "en08",
+      "cycle": 6,
+      "latencyMs": 3419,
+      "peakRssKiB": 706396
+    },
+    {
+      "id": "en09",
+      "cycle": 6,
+      "latencyMs": 3152,
+      "peakRssKiB": 706432
+    },
+    {
+      "id": "en10",
+      "cycle": 6,
+      "latencyMs": 3118,
+      "peakRssKiB": 706464
+    },
+    {
+      "id": "en11",
+      "cycle": 6,
+      "latencyMs": 3410,
+      "peakRssKiB": 706496
+    },
+    {
+      "id": "en12",
+      "cycle": 6,
+      "latencyMs": 3267,
+      "peakRssKiB": 706520
+    },
+    {
+      "id": "en13",
+      "cycle": 6,
+      "latencyMs": 3407,
+      "peakRssKiB": 706544
+    },
+    {
+      "id": "en14",
+      "cycle": 6,
+      "latencyMs": 2697,
+      "peakRssKiB": 706544
+    },
+    {
+      "id": "en15",
+      "cycle": 6,
+      "latencyMs": 3220,
+      "peakRssKiB": 706624
+    },
+    {
+      "id": "en16",
+      "cycle": 6,
+      "latencyMs": 3360,
+      "peakRssKiB": 706652
+    },
+    {
+      "id": "en17",
+      "cycle": 6,
+      "latencyMs": 3226,
+      "peakRssKiB": 706688
+    },
+    {
+      "id": "en18",
+      "cycle": 6,
+      "latencyMs": 3423,
+      "peakRssKiB": 706712
+    },
+    {
+      "id": "ko01",
+      "cycle": 6,
+      "latencyMs": 3315,
+      "peakRssKiB": 706756
+    },
+    {
+      "id": "ko02",
+      "cycle": 6,
+      "latencyMs": 3423,
+      "peakRssKiB": 706820
+    },
+    {
+      "id": "ko03",
+      "cycle": 6,
+      "latencyMs": 3668,
+      "peakRssKiB": 706848
+    },
+    {
+      "id": "ko04",
+      "cycle": 6,
+      "latencyMs": 3606,
+      "peakRssKiB": 706900
+    },
+    {
+      "id": "ko05",
+      "cycle": 6,
+      "latencyMs": 3875,
+      "peakRssKiB": 706936
+    },
+    {
+      "id": "ko06",
+      "cycle": 6,
+      "latencyMs": 3559,
+      "peakRssKiB": 706976
+    },
+    {
+      "id": "ko07",
+      "cycle": 6,
+      "latencyMs": 3276,
+      "peakRssKiB": 707016
+    },
+    {
+      "id": "ko08",
+      "cycle": 6,
+      "latencyMs": 3147,
+      "peakRssKiB": 707064
+    },
+    {
+      "id": "ko09",
+      "cycle": 6,
+      "latencyMs": 3347,
+      "peakRssKiB": 707096
+    },
+    {
+      "id": "ko10",
+      "cycle": 6,
+      "latencyMs": 3200,
+      "peakRssKiB": 707128
+    },
+    {
+      "id": "ko11",
+      "cycle": 6,
+      "latencyMs": 3487,
+      "peakRssKiB": 707172
+    },
+    {
+      "id": "ko12",
+      "cycle": 6,
+      "latencyMs": 3334,
+      "peakRssKiB": 707216
+    },
+    {
+      "id": "ko13",
+      "cycle": 6,
+      "latencyMs": 3302,
+      "peakRssKiB": 707256
+    },
+    {
+      "id": "ko14",
+      "cycle": 6,
+      "latencyMs": 2841,
+      "peakRssKiB": 707256
+    },
+    {
+      "id": "ko15",
+      "cycle": 6,
+      "latencyMs": 3286,
+      "peakRssKiB": 707356
+    },
+    {
+      "id": "ko16",
+      "cycle": 6,
+      "latencyMs": 3379,
+      "peakRssKiB": 707384
+    },
+    {
+      "id": "ko17",
+      "cycle": 6,
+      "latencyMs": 3357,
+      "peakRssKiB": 707432
+    },
+    {
+      "id": "ko18",
+      "cycle": 6,
+      "latencyMs": 3258,
+      "peakRssKiB": 707464
+    },
+    {
+      "id": "en01",
+      "cycle": 7,
+      "latencyMs": 3143,
+      "peakRssKiB": 707492
+    },
+    {
+      "id": "en02",
+      "cycle": 7,
+      "latencyMs": 3611,
+      "peakRssKiB": 707676
+    },
+    {
+      "id": "en03",
+      "cycle": 7,
+      "latencyMs": 3870,
+      "peakRssKiB": 707724
+    },
+    {
+      "id": "en04",
+      "cycle": 7,
+      "latencyMs": 3964,
+      "peakRssKiB": 707748
+    },
+    {
+      "id": "en05",
+      "cycle": 7,
+      "latencyMs": 3510,
+      "peakRssKiB": 707780
+    }
+  ]
+}

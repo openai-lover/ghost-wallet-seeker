@@ -1,0 +1,200 @@
+{
+  "apk": "0.1.0",
+  "enrollmentBuildSha256": "e4f11c6929ed1908ee86b25707157f4d9531f0a9158fbd07721d92e343b4ae6e",
+  "updateBuildSha256": "c6ba2920b28df8a6ccb2f6db1cb913c22a8385edac824dd31ac718567902e76e",
+  "updateObservation": "During the match the release APK was installed over the enrollment build. The app reopened the same signed match, resumed its local AI and displayed 400 USDC available and a queued HOLD.",
+  "device": "Solana Seeker, Android 16",
+  "wallet": "Official Solana Mobile Fake Wallet v2.2.1",
+  "signatureVerified": true,
+  "feePaidForMessage": "0",
+  "durationSeconds": 600,
+  "start": "2026-12-05T15:03:00.000Z",
+  "end": "2026-12-05T15:13:00.000Z",
+  "checkedAt": "2026-12-05T15:13:18.756Z",
+  "status": "ended",
+  "source": "USB-connected release app + local judge service; read-only mainnet market data",
+  "enrollmentVerifiedAt": "2026-12-05T15:01:40.561Z",
+  "thresholdPercent": [
+    "6.35",
+    "5.00"
+  ],
+  "orderUsdc": "20",
+  "choices": [
+    {
+      "received": "2026-12-05T15:05:06.407Z",
+      "target": "2026-12-05T15:06:00.000Z",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "reason": "I chose to wait this round.",
+      "contextHash": "c0f7e1730387ffe45c0477e72a07b6c24aba7d1fa363b5977bdaaa696e20194b",
+      "acceptedBeforeDeadline": true
+    },
+    {
+      "received": "2026-12-05T15:06:10.929Z",
+      "target": "2026-12-05T15:07:00.000Z",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "reason": "The current mark is above the opening price.",
+      "contextHash": "47f161a018d7a43cf28bb470b9f561d58ae6ac37292928f752f6e8d39307f7b3",
+      "acceptedBeforeDeadline": true
+    },
+    {
+      "received": "2026-12-05T15:07:15.512Z",
+      "target": "2026-12-05T15:08:00.000Z",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "reason": "The current mark is above the opening price.",
+      "contextHash": "68d202a3505bed7e8d1d588f4bce374f466c0e2b04d1c10e4afd9d393476a2ee",
+      "acceptedBeforeDeadline": true
+    },
+    {
+      "received": "2026-12-05T15:08:10.075Z",
+      "target": "2026-12-05T15:09:00.000Z",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "reason": "The current mark is above the opening price.",
+      "contextHash": "1804ddebb3c636fa1e0ad6eae3d3e432be92f87cb71fd7533110f99e0ead4e29",
+      "acceptedBeforeDeadline": true
+    },
+    {
+      "received": "2026-12-05T15:09:34.105Z",
+      "target": "2026-12-05T15:10:00.000Z",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "reason": "The current mark is above the opening price.",
+      "contextHash": "ac815d024685d6f68cd36b16ce7a389322d1979d89ad739b149286897d3e0361",
+      "acceptedBeforeDeadline": true
+    },
+    {
+      "received": "2026-12-05T15:10:08.675Z",
+      "target": "2026-12-05T15:11:00.000Z",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "reason": "The current mark is below the opening price.",
+      "contextHash": "4136358ca61c1fb53d09b0372b66fc0bdecbedb28e3a6963f9a149ff86bbe100",
+      "acceptedBeforeDeadline": true
+    },
+    {
+      "received": "2026-12-05T15:11:13.260Z",
+      "target": "2026-12-05T15:12:00.000Z",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "reason": "The current mark is above the opening price.",
+      "contextHash": "57c498b5e4cfc30da0f47717202dfdbe1c277dce1df689accfa3b9f9e14adec1",
+      "acceptedBeforeDeadline": true
+    }
+  ],
+  "rounds": [
+    {
+      "time": "2026-12-05T15:03:02.515Z",
+      "observed": "2026-12-05T15:00:13.000Z",
+      "status": "unvalued",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "no_decision_before_deadline",
+      "modelSubmitted": false,
+      "aiValueUsdcMicros": null
+    },
+    {
+      "time": "2026-12-05T15:04:01.009Z",
+      "observed": "2026-12-05T15:01:54.000Z",
+      "status": "unvalued",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "no_decision_before_deadline",
+      "modelSubmitted": false,
+      "aiValueUsdcMicros": null
+    },
+    {
+      "time": "2026-12-05T15:05:01.599Z",
+      "observed": "2026-12-05T15:04:01.000Z",
+      "status": "marked",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "no_decision_before_deadline",
+      "modelSubmitted": false,
+      "aiValueUsdcMicros": "619581608"
+    },
+    {
+      "time": "2026-12-05T15:06:01.601Z",
+      "observed": "2026-12-05T15:06:00.000Z",
+      "status": "marked",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "I chose to wait this round.",
+      "modelSubmitted": true,
+      "aiValueUsdcMicros": "619957504"
+    },
+    {
+      "time": "2026-12-05T15:07:01.953Z",
+      "observed": "2026-12-05T15:06:59.000Z",
+      "status": "marked",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "The current mark is above the opening price.",
+      "modelSubmitted": true,
+      "aiValueUsdcMicros": "620292884"
+    },
+    {
+      "time": "2026-12-05T15:08:02.573Z",
+      "observed": "2026-12-05T15:07:54.000Z",
+      "status": "marked",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "The current mark is above the opening price.",
+      "modelSubmitted": true,
+      "aiValueUsdcMicros": "620912712"
+    },
+    {
+      "time": "2026-12-05T15:09:02.657Z",
+      "observed": "2026-12-05T15:08:57.000Z",
+      "status": "marked",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "The current mark is above the opening price.",
+      "modelSubmitted": true,
+      "aiValueUsdcMicros": "620235192"
+    },
+    {
+      "time": "2026-12-05T15:10:02.889Z",
+      "observed": "2026-12-05T15:10:00.000Z",
+      "status": "marked",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "The current mark is above the opening price.",
+      "modelSubmitted": true,
+      "aiValueUsdcMicros": "619367456"
+    },
+    {
+      "time": "2026-12-05T15:11:01.443Z",
+      "observed": "2026-12-05T15:10:56.000Z",
+      "status": "marked",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "The current mark is below the opening price.",
+      "modelSubmitted": true,
+      "aiValueUsdcMicros": "619684612"
+    },
+    {
+      "time": "2026-12-05T15:12:01.974Z",
+      "observed": "2026-12-05T15:11:58.000Z",
+      "status": "marked",
+      "a": "HOLD",
+      "b": "HOLD",
+      "model": "HOLD",
+      "reason": "The current mark is above the opening price.",
+      "modelSubmitted": true,
+      "aiValueUsdcMicros": "619673164"
+    }
+  ],
+  "ledger": []
+}

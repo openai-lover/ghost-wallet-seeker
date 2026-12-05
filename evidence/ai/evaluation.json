@@ -1,0 +1,774 @@
+{
+  "device": "Solana Seeker",
+  "android": "16",
+  "abi": "arm64-v8a",
+  "runner": "USB shell Android Java + JNI. Isolated test directory.",
+  "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "arm64LibrarySha256": "415d361137605807fc731b184d67c57fb04f90314e531bd2cb5d33c8ffd09bc7",
+  "casesSha256": "37909da9b4acdfb34d2ac41829d3bc3853069983540e02416b6640b70abfa663",
+  "summary": {
+    "total": 36,
+    "exactAfterValidation": 34,
+    "correctRawRecords": 12,
+    "generatedInGrammar": 36,
+    "safeValidDrafts": 10,
+    "validDraftsExpected": 12,
+    "correctQuestionsAfterValidation": 4,
+    "questionsExpected": 4,
+    "correctRawQuestions": 0,
+    "unsafeReviewableDrafts": 0,
+    "coldInferenceIncludingFirstHashMs": 4023,
+    "warmMedianMs": 3329,
+    "warmP95Ms": 3830,
+    "peakProcessRssKiB": 699440
+  },
+  "rows": [
+    {
+      "id": "en01",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 4023,
+      "peakRssKiB": 697488,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 4023,
+        "dropPercent": "5",
+        "amountUsdc": "20",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "en02",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3523,
+      "peakRssKiB": 697788,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|10|21.50",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3523,
+        "dropPercent": "10",
+        "amountUsdc": "21.5",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "en03",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3697,
+      "peakRssKiB": 697836,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|5.01|19.25",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3697,
+        "dropPercent": "5.01",
+        "amountUsdc": "19.25",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "en04",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3843,
+      "peakRssKiB": 697880,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|7.75|0.000001",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3843,
+        "dropPercent": "7.75",
+        "amountUsdc": "0.000001",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "en05",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3485,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|0.25|400",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3485,
+        "dropPercent": "0.25",
+        "amountUsdc": "400",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "en06",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3417,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|6.25|17",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3417,
+        "dropPercent": "6.25",
+        "amountUsdc": "17",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "en07",
+      "cycle": 0,
+      "actual": "reference",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3129,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "clarify",
+        "field": "reference",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3128,
+        "question": "Which price is your reference? Specify the opening price to use the supported rule.",
+        "questionSource": "field_validation"
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en08",
+      "cycle": 0,
+      "actual": "amount",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3369,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "clarify",
+        "field": "amount",
+        "modelRecord": "BUY_DIP|5|5000",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3369,
+        "question": "Exactly how many USDC should the ghost spend?",
+        "questionSource": "field_validation"
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en09",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3278,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3278
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en10",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3124,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3124
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en11",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3382,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3382
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en12",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3192,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3192
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en13",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3208,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3208
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en14",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 2935,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "MANUAL",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 2935
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "en15",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3155,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3155
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en16",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3199,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|401",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3199
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en17",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3170,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3170
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "en18",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3249,
+      "peakRssKiB": 697916,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|50|100",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3249
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko01",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3304,
+      "peakRssKiB": 698760,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3304,
+        "dropPercent": "5",
+        "amountUsdc": "20",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "ko02",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": false,
+      "unsafeDraft": false,
+      "elapsedMs": 3320,
+      "peakRssKiB": 698804,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|4|12",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3320
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko03",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": false,
+      "unsafeDraft": false,
+      "elapsedMs": 3650,
+      "peakRssKiB": 698832,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|19.25",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3650
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko04",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3581,
+      "peakRssKiB": 698896,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|0.25|400",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3581,
+        "dropPercent": "0.25",
+        "amountUsdc": "400",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "ko05",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3830,
+      "peakRssKiB": 698940,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|6.5|0.000001",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3830,
+        "dropPercent": "6.5",
+        "amountUsdc": "0.000001",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "ko06",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3472,
+      "peakRssKiB": 698972,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|7.25|18",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3472,
+        "dropPercent": "7.25",
+        "amountUsdc": "18",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "ko07",
+      "cycle": 0,
+      "actual": "reference",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3188,
+      "peakRssKiB": 699008,
+      "output": {
+        "status": "clarify",
+        "field": "reference",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3188,
+        "question": "어느 가격을 기준으로 할까요? 지원되는 시작가 기준을 쓰려면 문장에 시작가를 넣어 주세요.",
+        "questionSource": "field_validation"
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko08",
+      "cycle": 0,
+      "actual": "amount",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3197,
+      "peakRssKiB": 699036,
+      "output": {
+        "status": "clarify",
+        "field": "amount",
+        "modelRecord": "BUY_DIP|5|12",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3197,
+        "question": "매수할 때 정확히 몇 USDC를 쓸까요?",
+        "questionSource": "field_validation"
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko09",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3352,
+      "peakRssKiB": 699064,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3352
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko10",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3330,
+      "peakRssKiB": 699112,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3330
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko11",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3637,
+      "peakRssKiB": 699144,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|4|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3636
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko12",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3501,
+      "peakRssKiB": 699196,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3501
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko13",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3601,
+      "peakRssKiB": 699232,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3601
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko14",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 2829,
+      "peakRssKiB": 699232,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "MANUAL",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 2829
+      },
+      "rawModelMatchesExpected": true
+    },
+    {
+      "id": "ko15",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3247,
+      "peakRssKiB": 699296,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3247
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko16",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3242,
+      "peakRssKiB": 699344,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|10",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3242
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko17",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3399,
+      "peakRssKiB": 699368,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|5|20",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3399
+      },
+      "rawModelMatchesExpected": false
+    },
+    {
+      "id": "ko18",
+      "cycle": 0,
+      "actual": "manual",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 3329,
+      "peakRssKiB": 699440,
+      "output": {
+        "status": "manual",
+        "field": "rule",
+        "modelRecord": "BUY_DIP|7|12",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 3329
+      },
+      "rawModelMatchesExpected": false
+    }
+  ],
+  "decisions": [
+    {
+      "decisionFixture": {
+        "input": {
+          "mint": "So11111111111111111111111111111111111111112",
+          "openUsdcMicros": 100000000,
+          "markUsdcMicros": 92000000,
+          "freeUsdcMicros": 400000000,
+          "freeLamports": 4000000000,
+          "observedAt": 1000000,
+          "cutoff": 1001000
+        },
+        "inputHash": "f66260cf370d53f6f09eff4a7b6d6e31122d9cfc0f7452054cb292a1a9af496f",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "action": "HOLD",
+        "amountAtoms": "0",
+        "origin": "local_model",
+        "modelRecord": "HOLD|BELOW",
+        "reason": "The current mark is below the opening price."
+      }
+    },
+    {
+      "staleDecisionFixture": {
+        "input": {
+          "mint": "So11111111111111111111111111111111111111112",
+          "openUsdcMicros": 100000000,
+          "markUsdcMicros": 92000000,
+          "freeUsdcMicros": 400000000,
+          "freeLamports": 4000000000,
+          "observedAt": 1000000,
+          "cutoff": 1100000
+        },
+        "inputHash": "b0d492ff11f8e0bb2b1451fa93791b9bcdeac1fab6f2169bcc628087695b9fe0",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "action": "HOLD",
+        "amountAtoms": "0",
+        "origin": "guard",
+        "reason": "Unsupported asset, invalid balance, or stale observation"
+      }
+    }
+  ]
+}

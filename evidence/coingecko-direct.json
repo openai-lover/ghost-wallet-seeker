@@ -1,0 +1,31 @@
+{
+  "host": "https://api.coingecko.com/api/v3",
+  "authentication": "None. One direct GET for each route.",
+  "checks": [
+    {
+      "name": "SOL on-chain simple price",
+      "url": "https://api.coingecko.com/api/v3/onchain/simple/networks/solana/token_price/So11111111111111111111111111111111111111112",
+      "requestedUtc": "2026-12-05T15:04:11.639Z",
+      "receivedUtc": "2026-12-05T15:04:11.989Z",
+      "httpStatus": 401,
+      "responseSha256": "9ce37737b45a8140c189dbf7e7b69de9f5a12db7629a22df9d577666c7d199c0"
+    },
+    {
+      "name": "Top pools for SOL",
+      "url": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools?page=1",
+      "requestedUtc": "2026-12-05T15:04:11.989Z",
+      "receivedUtc": "2026-12-05T15:04:12.208Z",
+      "httpStatus": 401,
+      "responseSha256": "40cf1e1a02baa17e28b2c4508c6ce9570fbb1b6fcffa60f65901669f591ae808"
+    },
+    {
+      "name": "Selected SOL/USDC pool hourly OHLCV",
+      "url": "https://api.coingecko.com/api/v3/onchain/networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/hour?aggregate=1&limit=1&currency=token&token=base",
+      "requestedUtc": "2026-12-05T15:04:12.209Z",
+      "receivedUtc": "2026-12-05T15:04:12.412Z",
+      "httpStatus": 401,
+      "responseSha256": "d4e8fa6b7347dbb84932af4c34e4d70a96e353039e8162ba23196ffb848f2242"
+    }
+  ],
+  "replaySource": "The bundled four-round match used the public GeckoTerminal API (api.geckoterminal.com), separately from these direct-host probes."
+}

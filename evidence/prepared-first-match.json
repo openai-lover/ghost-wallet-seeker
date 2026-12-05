@@ -1,0 +1,67 @@
+{
+  "sampleCount": 1,
+  "result": "PASS",
+  "device": "Android 16 x86_64 emulator, English, 360 dp",
+  "apkSha256": "e4f11c6929ed1908ee86b25707157f4d9531f0a9158fbd07721d92e343b4ae6e",
+  "mode": "Prepared install; manual editor; fee-free MWA message; personal live match",
+  "clock": "Host monotonic timer; elapsed includes input, UI hierarchy polling, scrolling, rendering, wallet handoff and local HTTP service round trips. The endpoint is the first successful UI observation; polling introduces observation latency.",
+  "preconditions": [
+    "Ghost Wallet and official Fake Wallet 1.0 already installed.",
+    "Verified GGUF already installed; this timed path uses the manual rule editor.",
+    "A fresh Fake Wallet connection was confirmed immediately before the timed attempt. B=10%, order=20 USDC were already present. A was manually changed to 6.25%. The previous message signature was not reused.",
+    "The judge service was running and USB loopback forwarding was already established."
+  ],
+  "priorIncompleteAttempt": "An earlier attempt using the wallet address cached across an APK update showed a DApp reauthorization request. Automation expected an immediate message approval, the app preserved the draft and the attempt did not produce a verified receipt. That attempt and reconnecting the wallet are outside this prepared-connection measurement.",
+  "automation": "ADB/UIAutomator on the actual apps. No simulated taps inside the wallet protocol or synthetic backend signatures. This is one automated prepared-device observation. Model download, first device setup, wallet installation and independent human usability were outside this timer.",
+  "events": [
+    {
+      "event": "Tap Create a ghost from Home",
+      "elapsedSeconds": 0,
+      "observedUtc": "2026-12-05T15:11:34.866+00:00"
+    },
+    {
+      "event": "Tap Use practice assets",
+      "elapsedSeconds": 2.32,
+      "observedUtc": "2026-12-05T15:11:37.187+00:00"
+    },
+    {
+      "event": "Enter 6.25% for A in the manual editor",
+      "elapsedSeconds": 5.161,
+      "observedUtc": "2026-12-05T15:11:40.027+00:00"
+    },
+    {
+      "event": "Read side-by-side 6.25% and 10% thresholds",
+      "elapsedSeconds": 11.865,
+      "observedUtc": "2026-12-05T15:11:46.731+00:00"
+    },
+    {
+      "event": "View the new server enrollment challenge",
+      "elapsedSeconds": 19.174,
+      "observedUtc": "2026-12-05T15:11:54.041+00:00"
+    },
+    {
+      "event": "Fake Wallet displays the real message request",
+      "elapsedSeconds": 24.842,
+      "observedUtc": "2026-12-05T15:11:59.708+00:00"
+    },
+    {
+      "event": "Approve the new message in Fake Wallet",
+      "elapsedSeconds": 24.949,
+      "observedUtc": "2026-12-05T15:11:59.816+00:00"
+    },
+    {
+      "event": "Ghost Wallet displays server-verified receipt",
+      "elapsedSeconds": 27.499,
+      "observedUtc": "2026-12-05T15:12:02.365+00:00"
+    }
+  ],
+  "elapsedSeconds": 27.499,
+  "receiptCorroboration": {
+    "serverVerifiedUtc": "2026-12-05T15:12:00.103Z",
+    "elapsedFromFirstTapSeconds": 25.237,
+    "cluster": "solana-devnet",
+    "thresholdABps": 625,
+    "thresholdBBps": 1000,
+    "orderMicros": "20000000"
+  }
+}

@@ -1,0 +1,21 @@
+# Market and server verification
+
+Verified 5 December 2026 on Windows with Node.js 24.22.3. The Android APK and device checks are tracked separately. The server uses built-in SQLite and TypeScript execution with no installed NPM runtime dependencies.
+
+| Check | Input and procedure | Observed result |
+| --- | --- | --- |
+| PASS · Recorded decisions | Real SOL/USDC marks and two actual Jupiter exact-in quote sizes over four rounds from 14:30:45 to 14:33:53 UTC. Recompute the entire recording from atomic inputs. | A bought 0.357318655 SOL for 20 USDC. B held. The next valuation reduced A's lead by 0.103913 USDC. Last marked lead 0.038579 USDC. |
+| PASS · On-chain data | No-key GeckoTerminal simple token prices, top pools by mint, latest qualifying trades in the selected SOL/USDC pool, and one 48-row hourly OHLCV request. | Each endpoint returned live data. URLs, UTC request/receipt times and response SHA-256 digests are attached to the derived match. The price used for crossing and valuation comes from actual same-pool trade amounts. |
+| PASS · Router | Jupiter Swap v2 quote-only, 20 and 40 USDC inputs, no taker. Verify input/output mint, amount, valid window, returned route, and net output. | Eight quotes across the recording. One 20-USDC quote became the recorded simulated buy. The zero-chain-fee assumption is visible in the match rules. |
+| PASS · Backend live flow | Fresh judge enrollment, one ephemeral software signature and two real server-clock rounds. Submit a predetermined BUY from the first observation and wait for the second. | 14:43:03 UTC HOLD. Decision accepted 14:43:04. At 14:44:01 the ledger debited 20000000 USDC atomic units and credited 358427289 SOL lamports. This run used a fixed test action; no Android LLM or MWA claim derives from it. |
+| PASS · Empty Devnet balance | A temporary test public key, finalized native balance and both token programs at one matching context slot. | Slot 529776601, 0 lamports and 0 USDC atomic units. No deposits, transfers, airdrops or paid operations. |
+| PASS · Deterministic and HTTP tests | Run `node --test test/server.test.ts` from the server directory. | 18 passed, 0 failed. Includes exact amounts, rounding, threshold edges, gap triggers, stale marks, expired/wrong-mint quotes, locked balances, idempotence, restart, nonce replay, public/private visibility, signature verification, recovery, forks, provisional and tied final rankings, and bounded next-round AI decisions. |
+| PASS · TypeScript static check | Official npm TypeScript 5.9.3 verified against its registry SHA-512, strict/noEmit, NodeNext, ESNext, Node declarations 25.9.5; all server, capture, export and test entry points included. | Zero compiler diagnostics. `node --check` also passed on all TypeScript source files. |
+| PARTIAL · Weekly live season | Weekly final standings require a common seven-day season, uninterrupted marked rounds and valid terminal size-specific liquidation estimates. | Synthetic final/tie cases and missing-data rules passed. No observed completed live public season or public entrants. |
+| UNVERIFIED · Public host | Local share previews for recorded/weekly results and public strategy versions; conditional TLS/App Links and APK URL configuration. | Local preview and private-route rejection passed. Public DNS, deployment and external clients were outside this local run. |
+
+The server-side MWA-compatible verifier accepts an exact UTF-8 signed enrollment message. The test vector contains only a public key and signature. Device-level wallet consent and model output belong to the Android evidence.
+
+The checked-in Android replay and server copy both hash to `95fa57c008cceb073ff35bfb8fb70530df23d857487b4fbc09a5d9eace379e1f`. The private capture file hashes to `be3da4ffd0ee75f1f983e2e83bda8e828a08f25c19f8b6be6841d28914418fd5`. The separate live smoke report hashes to `2928a5d65d93425ac1612d1009eab6be71e4a5c1c36ef36d9534325ba82e6b8a`.
+
+The derived [recorded match](../server/data/replay.json), [live smoke evidence](../server/data/live-smoke.json), [accounting vectors](../server/data/golden.json), [signing vector](../server/data/signature-vector.json), and [operator instructions](../server/README.md) are included in the source package.

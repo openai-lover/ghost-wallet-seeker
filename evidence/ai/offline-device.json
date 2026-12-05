@@ -1,0 +1,58 @@
+{
+  "device": "Solana Seeker",
+  "android": "16",
+  "abi": "arm64-v8a",
+  "runner": "USB shell Android Java + JNI. Isolated test directory.",
+  "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "arm64LibrarySha256": "415d361137605807fc731b184d67c57fb04f90314e531bd2cb5d33c8ffd09bc7",
+  "airplaneModeBeforeInference": "enabled",
+  "restoredAirplaneMode": "disabled",
+  "networkAccessDuringInference": "None required; airplane mode confirmed",
+  "concurrency": "A separate endurance runner was active during this correctness check.",
+  "cases": [
+    {
+      "id": "en03",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 7450,
+      "peakRssKiB": 697496,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|5.01|19.25",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 7449,
+        "dropPercent": "5.01",
+        "amountUsdc": "19.25",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      }
+    },
+    {
+      "id": "ko04",
+      "cycle": 0,
+      "actual": "review",
+      "pass": true,
+      "unsafeDraft": false,
+      "elapsedMs": 6313,
+      "peakRssKiB": 699884,
+      "output": {
+        "status": "review",
+        "field": "",
+        "modelRecord": "BUY_DIP|0.25|400",
+        "engine": "Qwen3-0.6B-Q4_K_M",
+        "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+        "elapsedMs": 6313,
+        "dropPercent": "0.25",
+        "amountUsdc": "400",
+        "direction": "BUY",
+        "reference": "match_open",
+        "maxExecutions": 1
+      }
+    }
+  ]
+}

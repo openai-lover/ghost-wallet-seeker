@@ -1,0 +1,65 @@
+{
+  "device": "Solana Seeker",
+  "android": "16",
+  "abi": "arm64-v8a",
+  "runner": "USB shell Android Java + JNI. Isolated test directory.",
+  "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "arm64LibrarySha256": "415d361137605807fc731b184d67c57fb04f90314e531bd2cb5d33c8ffd09bc7",
+  "inputs": "Three fictional rounds; otherwise normal production decision dispatch.",
+  "rows": [
+    {
+      "input": {
+        "mint": "So11111111111111111111111111111111111111112",
+        "openUsdcMicros": 100000000,
+        "markUsdcMicros": 92000000,
+        "freeUsdcMicros": 400000000,
+        "freeLamports": 4000000000,
+        "observedAt": 1000000,
+        "cutoff": 1001000
+      },
+      "inputHash": "f66260cf370d53f6f09eff4a7b6d6e31122d9cfc0f7452054cb292a1a9af496f",
+      "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "origin": "local_model",
+      "modelRecord": "HOLD|BELOW",
+      "reason": "The current mark is below the opening price."
+    },
+    {
+      "input": {
+        "mint": "So11111111111111111111111111111111111111112",
+        "openUsdcMicros": 100000000,
+        "markUsdcMicros": 118000000,
+        "freeUsdcMicros": 0,
+        "freeLamports": 900000000,
+        "observedAt": 1000000,
+        "cutoff": 1001000
+      },
+      "inputHash": "4719fc04a69b88a10dcb9d9c30a6af3dcacac0d858dd65841156aa1890699153",
+      "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "origin": "local_model",
+      "modelRecord": "HOLD|ABOVE",
+      "reason": "The current mark is above the opening price."
+    },
+    {
+      "input": {
+        "mint": "So11111111111111111111111111111111111111112",
+        "openUsdcMicros": 100000000,
+        "markUsdcMicros": 100000000,
+        "freeUsdcMicros": 0,
+        "freeLamports": 0,
+        "observedAt": 1000000,
+        "cutoff": 1001000
+      },
+      "inputHash": "eb86b489ac336a5ee2dcc7f4c5028ed742d4a140f183f4d025f4c7c5fa087acf",
+      "modelSha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+      "action": "HOLD",
+      "amountAtoms": "0",
+      "origin": "local_model",
+      "modelRecord": "HOLD|WAIT",
+      "reason": "I chose to wait this round."
+    }
+  ]
+}
