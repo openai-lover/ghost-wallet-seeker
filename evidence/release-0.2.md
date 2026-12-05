@@ -16,7 +16,9 @@ The completed match reopened after an app force-stop. Changing the next threshol
 
 An unauthenticated HTTP client retrieved the APK, MP4, English subtitles and checksum via their release asset URLs. All four downloads matched the local bytes. The 138-second MP4 is 3,074,530 bytes, SHA-256 `7fffd9da62e50b04e2592d747b84c46583daf3dd06915e2934f8708032ea4323`. [Public release](https://github.com/openai-lover/ghost-wallet-seeker/releases/tag/v0.2.0)
 
-Six unauthenticated production requests on the public judge site returned HTTP 200 and byte-identical files for the landing page, video player, Android asset links, app icon, English captions and MP4. The final static deployment sets the asset links response MIME type to exactly `application/json`, as required by the verifier in the tested wallet. The landing page, video player, MP4 and identity document each returned HTTP 200 after that change. [Judge site](https://ghost-wallet-seeker.vercel.app/) · [Public video](https://ghost-wallet-seeker.vercel.app/watch.html)
+Six unauthenticated production requests on the public judge site returned HTTP 200 and byte-identical files for the landing page, video player, Android asset links, app icon, English captions and MP4. The static deployment sets the asset links response MIME type to exactly `application/json`, as required by the verifier in the tested wallet. The landing page, video player, MP4 and identity document each returned HTTP 200 after that change.
+
+The preferred competition cut shows the successful wallet domain check, message approval, quarter-minute excerpts of the live UI and the final difference from the same post-publication run. A bought 0.370227743 simulated SOL with 20 USDC. A finished 0.008927 USDC ahead of B. The observations were 63 seconds apart. The preferred file is 3,277,488 bytes, 144.021 seconds, SHA-256 `216b5ef078526ca3155c1f84159d011d8185cbd64e37c32c4597649653f06a58`. [Judge site](https://ghost-wallet-seeker.vercel.app/) · [Preferred video](https://ghost-wallet-seeker.vercel.app/watch.html) · [Wallet and second-race evidence](pocket-domain.md)
 
 ## Test scope
 

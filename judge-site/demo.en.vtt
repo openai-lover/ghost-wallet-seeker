@@ -9,37 +9,37 @@ Would buying SOL now beat waiting for a dip? Ghost Wallet tests both decisions w
 Both ghosts start with four SOL and four hundred simulated USDC. A buys twenty USDC of SOL at the opening price. B waits for the chosen dip.
 
 3
-00:00:25.000 --> 00:00:37.000
-The test wallet shows a domain verification warning in this run. I authorize the app, then approve its message. The signature commits the rules.
+00:00:25.000 --> 00:00:43.000
+The official test wallet recognizes the public Ghost Wallet domain. Its status reads verification successful. I approve the connection and sign the simulation message. The app verifies the returned signature.
 
 4
-00:00:37.000 --> 00:00:47.000
-The phone verifies the returned signature and saves this private match. Both portfolios use practice funds.
+00:00:43.000 --> 00:00:53.000
+Back in Ghost Wallet, the phone saves the signed match. Both ghosts use practice funds. The app waits for the first usable market observation.
 
 5
-00:00:47.000 --> 00:01:01.000
-A bought about zero point three six six SOL with twenty simulated USDC. B held. The screen shows the pool observation, its CoinGecko reference, and the Jupiter fill.
+00:00:53.000 --> 00:01:07.000
+At the opening observation, A spent twenty simulated USDC for about zero point three seven SOL. B waited. The screen shows the pool price, the CoinGecko reference, and the Jupiter quote.
 
 6
-00:01:01.000 --> 00:01:17.000
-At the next valuation, B finished just under two cents ahead. Its half percent entry threshold never triggered. The app saved the signed match and its two observations.
+00:01:07.000 --> 00:01:23.000
+In this signed match, A finished less than one cent ahead. B's half percent entry threshold never triggered. Both ghosts held at the closing observation.
 
 7
-00:01:17.000 --> 00:01:26.000
-The exact gap was zero point zero one seven six two one USDC. The result card displays each closing balance to four decimal places.
+00:01:23.000 --> 00:01:32.000
+A finished zero point zero zero eight nine two seven USDC ahead. The card displays each closing balance to four decimal places.
 
 8
-00:01:26.000 --> 00:01:38.000
-The first pool observation was fifty four point six two USDC per SOL. Roughly a minute later, it was fifty four point five eight. Both ghosts held at the close.
+00:01:32.000 --> 00:01:44.000
+The pool price rose from fifty four point zero four zero to fifty four point zero four five USDC per SOL. The two observations were sixty three seconds apart.
 
 9
-00:01:38.000 --> 00:01:53.000
+00:01:44.000 --> 00:01:59.000
 In this separate Seeker test, the installed model reads a new sentence in airplane mode. The requested drop is six point three five percent, with a twenty USDC budget.
 
 10
-00:01:53.000 --> 00:02:07.000
+00:01:59.000 --> 00:02:13.000
 This recorded match uses GeckoTerminal observations and Jupiter quotes. A bought at the open. B waited. At the next valuation, the gap narrowed by just over ten cents.
 
 11
-00:02:07.000 --> 00:02:18.000
+00:02:13.000 --> 00:02:24.000
 Install the APK, open Start a wallet match, and approve the message in a compatible Solana wallet. Keep the app online for market observations.
