@@ -34,26 +34,24 @@ export async function discoverPool() {
   return { id: pool.attributes.address as string, evidence: r.evidence }
 }
 let chosen: Awaited<ReturnType<typeof discoverPool>> | undefined
-export async function market() {
+export async function market(includeTokenReference=false) {
   chosen ??= await discoverPool()
-  const [tokens, trades] = await Promise.all([
-    get(root + '/simple/networks/solana/token_price/' + SOL + ',' + USDC + '?include_last_updated_at=true', geckoHeaders),
-    get(root + '/networks/solana/pools/' + chosen.id + '/trades?trade_volume_in_usd_greater_than=10', geckoHeaders)
-  ])
+  const trades = await get(root + '/networks/solana/pools/' + chosen.id + '/trades?trade_volume_in_usd_greater_than=10', geckoHeaders)
   const trade = trades.json.data.map((t: any) => t.attributes)
     .filter((t: any) => !t.is_anomalous && [SOL, USDC].includes(t.from_token_address) && [SOL, USDC].includes(t.to_token_address) && t.from_token_address !== t.to_token_address)
     .sort((a: any,b: any) => Date.parse(b.block_timestamp) - Date.parse(a.block_timestamp))[0]
   const last = trade ? Date.parse(trade.block_timestamp) : NaN
-  const receivedAt = Math.max(tokens.evidence.receivedAt, trades.evidence.receivedAt)
+  const receivedAt = trades.evidence.receivedAt
   // The selected pool's actual last trade is the source for both mark and timestamp.
   const sol = trade && decimalAtoms(trade.from_token_address === SOL ? trade.from_token_amount : trade.to_token_amount, 9)
   const usd = trade && decimalAtoms(trade.from_token_address === USDC ? trade.from_token_amount : trade.to_token_amount, 6)
   const mark = sol && usd ? usd * 1000000000n / sol : 0n
+  const tokens = includeTokenReference ? await get(root + '/simple/networks/solana/token_price/' + SOL + ',' + USDC + '?include_last_updated_at=true', geckoHeaders) : null
   return { provider: key ? 'CoinGecko' : 'GeckoTerminal by CoinGecko', attribution: ATTRIBUTION,
     network: 'solana-mainnet', baseMint: SOL, quoteMint: USDC, pool: chosen.id, observedAt: Number.isFinite(last) ? last : null,
     requestedAt: trades.evidence.requestedAt, receivedAt, priceMicros: String(mark),
     status: mark > 0n && last <= receivedAt && receivedAt - last <= 120000 ? 'fresh' : 'stale',
-    simpleUsd: tokens.json.data.attributes.token_prices, evidence: [chosen.evidence, tokens.evidence, trades.evidence] }
+    simpleUsd: tokens?.json.data.attributes.token_prices, evidence: [chosen.evidence, ...(tokens ? [tokens.evidence] : []), trades.evidence] }
 }
 export function decimalAtoms(s: string, digits: number): bigint {
   if (!/^\d{1,20}(\.\d{1,40})?$/.test(s)) throw Error('invalid_provider_decimal')

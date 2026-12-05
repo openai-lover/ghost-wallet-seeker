@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
     val db = remember { Archive(c) }
     DisposableEffect(db) { onDispose { db.close() } }
     fun pref(name: String, value: String) { prefs.edit().putString(name,value).apply() }
-    var ko by remember { mutableStateOf(prefs.getBoolean("korean",false)) }
+    var ko by remember { mutableStateOf(prefs.getBoolean("korean",java.util.Locale.getDefault().language=="ko")) }
     var reducedMotion by remember {mutableStateOf(prefs.getBoolean("reducedMotion",false))}
     var clarification by rememberSaveable {mutableStateOf(false)}
     val sentenceFocus=remember {FocusRequester()}
@@ -77,6 +77,7 @@ class MainActivity : ComponentActivity() {
     var mode by rememberSaveable { mutableStateOf("personal") }
     var history by remember { mutableStateOf(db.all()) }
     var selected by rememberSaveable { mutableStateOf("") }
+    var pocketDip by rememberSaveable { mutableLongStateOf(50L) }
     var focusEvent by rememberSaveable { mutableStateOf("") }
     var remote by remember { mutableStateOf<JSONObject?>(null) }
     var league by remember { mutableStateOf<JSONObject?>(null) }
@@ -107,6 +108,7 @@ class MainActivity : ComponentActivity() {
     LaunchedEffect(incoming) {
         val id=incoming?.getStringExtra("ghostMatchId")
         if(id!=null && history.any{it.optString("id")==id}) {openMatch(id);focusEvent=incoming?.getStringExtra("ghostEventId").orEmpty()}
+        else if(incoming?.action == PocketWidget.OPEN_MATCH) { pocketDip=50L;go("pocketReview") }
         val uri=incoming?.data
         if(uri?.scheme=="https" && uri.host==BuildConfig.LINK_HOST && uri.pathSegments.firstOrNull()=="share") {
             val paths=uri.pathSegments
@@ -133,12 +135,27 @@ class MainActivity : ComponentActivity() {
         }
         if(incoming!=null) handled()
     }
-    fun archive(obj:JSONObject) { db.save(obj); history=db.all(); openMatch(obj.getString("id")) }
+    fun archive(obj:JSONObject) {
+        db.save(obj);history=db.all();openMatch(obj.getString("id"))
+        if(obj.optString("kind")=="pocket") PocketWidget.refresh(c)
+    }
     fun prior() = when(page) {
-        "assets","settings","league","ghosts","replay","stake" -> "home"
+        "assets","settings","league","ghosts","replay","stake","pocketReview" -> "home"
         "edit" -> "assets"; "compare" -> "edit"; "sign" -> "compare"; "match" -> "ghosts"; else -> "home"
     }
     fun connect() = job { val key=wallet.connect(); address=key; pref("address",key); info=l("Wallet connected on Devnet.","Devnet 지갑을 연결했어요.") }
+    fun signPocket() = job {
+        try {
+            val signed = wallet.signPocketMatch(pocketDip)
+            archive(signed)
+        } catch (ex: PocketWalletException) {
+            info = if (ex.missingWallet)
+                l("Open a Solana wallet that supports Mobile Wallet Adapter on this phone, then try again.",
+                    "이 휴대폰에서 Mobile Wallet Adapter를 지원하는 Solana 지갑을 준비한 뒤 다시 눌러 주세요.")
+            else l("The wallet did not return a verified signature. You can review the rule and try again.",
+                "지갑에서 검증 가능한 서명을 받지 못했어요. 규칙을 확인한 뒤 다시 시도할 수 있어요.")
+        }
+    }
     fun prepare() = job {
         require(address.isNotEmpty())
         val (aa,bb,amt)=checkRules(a,b,order)
@@ -193,21 +210,23 @@ class MainActivity : ComponentActivity() {
                         when(page) {
                             "home" -> {
                                 HomeHero()
-                                Act(l("Create a ghost","고스트 만들기"),"act_create",true) { parent="";publicSource="";singleFork=false;forkTape=null;baseA="";saveRules();go("assets") }
-                                Act(l("Explore a recorded match","기록된 경기 보기"),"act_replay") {go("replay")}
+                                Act(l("Start a wallet match","지갑으로 첫 경기 시작"),"act_sign",true) {pocketDip=50L;go("pocketReview")}
                                 history.firstOrNull()?.let { last ->
                                     Panel { Tag(l("LATEST MATCH","최근 경기")); Body(matchTitle(last,ko),true)
                                         TextButton(onClick={openMatch(last.getString("id"))}) {Art("act_open",Modifier.size(24.dp));Text(l("Open match","경기 열기"))} }
                                 }
+                                Act(l("Explore a recorded match","기록된 경기 보기"),"act_replay") {go("replay")}
+                                Act(l("Create a ghost","고스트 만들기"),"act_create") { parent="";publicSource="";singleFork=false;forkTape=null;baseA="";saveRules();go("assets") }
                                 TextButton(onClick={go("stake")}) {Art("act_stake",Modifier.size(24.dp));Text(l("Staking practice","스테이킹 연습"))}
                             }
+                            "pocketReview" -> PocketReview(pocketDip, busy, {pocketDip=it}, {signPocket()})
                             "stake" -> StakePractice(ko)
                             "assets" -> {
                                 Head(l("Choose your basket","시작 자산 선택")); Body(l("Both ghosts start with the same quantities.","두 고스트는 같은 수량으로 시작해요."))
                                 Panel { Tag(l("PRACTICE ASSETS","연습 자산"));Body("4 SOL  +  400 USDC",true); Body(l("Simulated starting balances. No funds move.","모의 시작 잔액이에요. 실제 자산은 이동하지 않아요.")) }
                                 Act(l("Use practice assets","연습 자산 쓰기"),"act_practice",true,!busy) { basket("Practice",4_000_000_000,400_000_000);go("edit") }
                                 Act(if(address.isBlank()) l("Connect wallet","지갑 연결") else l("Connected · switch wallet","연결됨 · 지갑 선택"),"act_connect",false,!busy) { connect() }
-                                if(address.isNotBlank()) {
+                                if(address.isNotBlank() && endpoint.isNotBlank()) {
                                     Body(l("Send the selected public address to your judge service for a read-only Mainnet SOL, wrapped SOL and USDC snapshot. Weekly matches use common practice assets.","선택한 공개 주소를 심사 서버로 보내 메인넷 SOL·wSOL·USDC 수량을 조회해요. 공개 주간 경기는 공통 연습 자산을 사용해요."))
                                     Act(l("Read my wallet balances","내 지갑 잔액 조회"),"act_evidence",false,!busy) { job {
                                         val s=request(serviceUrl(endpoint)+"/v1/snapshots",JSONObject().put("network","solana-mainnet").put("wallet",address))
@@ -216,6 +235,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                             "edit" -> {
+                                var sourceNumbers by remember(draft) { mutableStateOf<Pair<String,String>?>(null) }
                                 Head(l("Write your rule","내 규칙 작성")); Tag(if(snap=="Wallet") l("PRIVATE SNAPSHOT","비공개 스냅숏") else l("PRACTICE BASKET","연습 바구니"))
                                 Body("${fixed(sol.toString(),9)} SOL + ${fixed(cash.toString())} USDC")
                                 if(snap=="Wallet") Body("$snapTime · "+l("Excluded mints","제외 mint")+" · $excluded")
@@ -227,12 +247,23 @@ class MainActivity : ComponentActivity() {
                                     val result=withContext(Dispatchers.IO) {GhostModel.interpret(c,sentence)}
                                     if(draft!=sentence) {info=l("Your sentence changed. Interpret it again.","문장이 바뀌었어요. 다시 읽어 주세요.");return@job}
                                     clarification=result.optString("status")=="clarify"
+                                    sourceNumbers=null
                                     if(result.optString("status")=="review") {
                                         a=result.getString("dropPercent");order=result.getString("amountUsdc");saveRules()
                                         acceptDraft(draft)
                                         info=l("Local model returned a draft. Check the amount and direction below.","로컬 모델이 초안을 만들었어요. 아래에서 금액과 방향을 확인해 주세요.")
+                                    } else if(result.optString("field")=="source_numbers") {
+                                        acceptDraft("")
+                                        sourceNumbers=result.getString("sourcePercent") to result.getString("sourceAmountUsdc")
+                                        info=l("The model read different numbers. Confirm the values written in your sentence.","모델이 숫자를 다르게 읽었어요. 입력한 문장의 값을 확인해 주세요.")
                                     } else {acceptDraft("");info=result.optString("question",result.optString("reason",l("Clarify your opening price and exact USDC amount.","시작가와 정확한 USDC 금액을 지정해 주세요.")))}
                                 } } else if(!modelReady) Act(l("Set up local model","로컬 모델 설정"),"act_download") {go("settings")}
+                                if(draft!=resolvedDraft && !singleFork) sourceNumbers?.let { (drop,spend) ->
+                                    Act(l("Use my $drop% drop and $spend USDC buy","내 문장의 ${drop}% 하락 · ${spend} USDC 매수 적용"),"act_edit",false,!busy) {
+                                        a=drop;order=spend;saveRules();acceptDraft(draft);sourceNumbers=null
+                                        info=l("Your values are in the editor below.","확인한 값을 아래 편집기에 적용했어요.")
+                                    }
+                                }
                                 if(modelReady && busy) TextButton(onClick={GhostModel.cancel()}) {Text(l("Cancel inference","추론 취소"))}
                                 Tag(l("MANUAL RULE EDITOR","수동 규칙 편집"));Body(l("One SOL buy per ghost, measured from the opening price.","시작가에서 하락하면 고스트마다 SOL을 한 번 매수해요."))
                                 if(singleFork) {
@@ -271,7 +302,12 @@ class MainActivity : ComponentActivity() {
                                 for((id,title) in listOf("personal" to l("Personal · 7 days","개인 · 7일"),"judge" to l("Judge · 10 minutes","심사 · 10분"),"weekly" to l("Weekly league · 7 days","공개 리그 · 7일"))) {
                                     Row(verticalAlignment=Alignment.CenterVertically) { RadioButton(mode==id,{mode=id}); Text(title,Modifier.clickable {mode=id}) }
                                 }
-                                Act(if(address.isEmpty()) l("Connect wallet","지갑 연결") else l("Review enrollment","참가 서명 검토"),"act_sign",false,!busy && liveSize && liveBasket) {if(address.isEmpty()) connect() else prepare()}
+                                if(endpoint.isNotBlank()) {
+                                    Act(if(address.isEmpty()) l("Connect wallet","지갑 연결") else l("Review enrollment","참가 서명 검토"),"act_sign",false,!busy && liveSize && liveBasket) {if(address.isEmpty()) connect() else prepare()}
+                                } else {
+                                    Body(l("Server-verified entries need a league service. Start a private wallet match here on your phone.","서버 검증 경기에 참가하려면 리그 서버가 필요해요. 개인 서명 경기는 이 휴대폰에서 시작할 수 있어요."))
+                                    Act(l("Start a wallet match","지갑으로 첫 경기 시작"),"act_sign") {pocketDip=runCatching {atomic(b,2)}.getOrDefault(50L);go("pocketReview")}
+                                }
                             }
                             "sign" -> {
                                 Head(l("Sign and start","서명하고 시작"));val p=pending
@@ -288,7 +324,13 @@ class MainActivity : ComponentActivity() {
                             "replay","match" -> {
                                 val item=if(page=="replay") replay else history.find {it.optString("id")==selected}
                                 if(item==null) {Head(l("Match unavailable","경기를 열 수 없어요"));Body(l("Return home and select a saved match.","홈에서 저장된 경기를 선택해 주세요."))}
-                                else if(item.optString("kind")=="signed") {
+                                else if(item.optString("kind")=="pocket") {
+                                    PocketResult(item,
+                                        onSave={ updated -> db.save(updated);history=db.all();PocketWidget.refresh(c) },
+                                        onRematch={ dip -> pocketDip=dip;go("pocketReview") },
+                                        onRecorded={go("replay")},
+                                        onShare={gap,utc -> job {shareResultCard(c,gap,utc,ko,true,true)}})
+                                } else if(item.optString("kind")=="signed") {
                                     val manifest=item.getJSONObject("manifest")
                                     Head(l("Your live match","내 라이브 경기"));Tag(l("VERIFIED MESSAGE · DEVNET","메시지 서명 검증 · DEVNET"))
                                     Panel {Body(matchTitle(item,ko),true);Body("UTC · "+Instant.ofEpochMilli(manifest.getLong("start"))+" → "+Instant.ofEpochMilli(manifest.getLong("end")))
@@ -334,13 +376,21 @@ class MainActivity : ComponentActivity() {
                             "ghosts" -> {
                                 Head(l("My ghosts","내 고스트"))
                                 if(history.isEmpty()) Body(l("Your first match will appear here.","첫 경기를 시작하면 여기에 표시돼요."))
-                                history.forEach {m -> Panel {Tag(if(m.optString("kind")=="signed") "DEVNET" else l("PRIVATE REPLAY","개인 재생"));Body(matchTitle(m,ko),true)
+                                history.forEach {m -> Panel {Tag(when(m.optString("kind")) {
+                                    "pocket" -> l("WALLET SIGNED · PRIVATE","지갑 서명 · 개인 경기")
+                                    "signed" -> "DEVNET"
+                                    else -> l("PRIVATE REPLAY","개인 재생")
+                                });Body(matchTitle(m,ko),true)
                                     Body(Instant.ofEpochMilli(m.getLong("created")).toString());Act(l("Open match","경기 열기"),"act_evidence"){openMatch(m.getString("id"))} } }
                                 Act(l("Create a ghost","고스트 만들기"),"act_create",history.isEmpty()) { parent="";publicSource="";singleFork=false;forkTape=null;baseA="";saveRules();go("assets") }
                             }
                             "league" -> {
                                 Head(l("Weekly league","주간 리그"));Body(l("All entrants use 4 SOL and 400 USDC, common UTC rounds and the same quote policy.","모든 참가자는 4 SOL과 400 USDC, 같은 UTC 라운드와 견적 정책을 사용해요."))
-                                Act(l("Load standings","순위 조회"),"act_retry",true,!busy) {job { league=request(serviceUrl(endpoint)+"/v1/league") }}
+                                if(endpoint.isNotBlank()) Act(l("Load standings","순위 조회"),"act_retry",true,!busy) {job { league=request(serviceUrl(endpoint)+"/v1/league") }}
+                                else Panel {
+                                    Body(l("The weekly league opens when a league service is connected.","리그 서버가 연결되면 주간 리그가 열려요."))
+                                    Act(l("Start a private wallet match","개인 서명 경기 시작"),"act_sign",true) {pocketDip=50L;go("pocketReview")}
+                                }
                                 league?.let {data ->
                                     Body("UTC · "+Instant.ofEpochMilli(data.getLong("start"))+" → "+Instant.ofEpochMilli(data.getLong("end")))
                                     val rows=data.getJSONArray("rows");if(rows.length()==0) Panel {Body(l("No entrants in this season yet.","아직 이번 시즌 참가자가 없어요."))}
@@ -355,12 +405,12 @@ class MainActivity : ComponentActivity() {
                                         if(endpoint.startsWith("https://")) TextButton(onClick={copyPublicLink(c,serviceUrl(endpoint)+"/share/strategy/"+row.getString("strategyHash"));info=l("Strategy link copied.","전략 링크를 복사했어요.")}) {Text(l("Copy strategy link","전략 링크 복사"))}
                                     }}
                                 }
-                                Act(l("Enter a new match","새 경기 참가"),"act_challenge"){mode="weekly";parent="";publicSource="";singleFork=false;baseA="";forkTape=null;saveRules();go("assets")}
+                                if(endpoint.isNotBlank()) Act(l("Enter a new match","새 경기 참가"),"act_challenge"){mode="weekly";parent="";publicSource="";singleFork=false;baseA="";forkTape=null;saveRules();go("assets")}
                                 Act(l("Staking practice","스테이킹 연습"),"act_stake"){go("stake")}
                             }
                             "settings" -> {
                                 Head(l("Settings","설정"))
-                                Panel {Tag(l("LANGUAGE","언어"));TextButton(onClick={ko=!ko;prefs.edit().putBoolean("korean",ko).apply()}) {Text(if(ko) "English" else "한국어")}}
+                                Panel {Tag(l("LANGUAGE","언어"));TextButton(onClick={ko=!ko;prefs.edit().putBoolean("korean",ko).apply();PocketWidget.refresh(c)}) {Text(if(ko) "English" else "한국어")}}
                                 Row(verticalAlignment=Alignment.CenterVertically) {Text(l("Reduce motion","동작 줄이기"),Modifier.weight(1f));Switch(reducedMotion,{reducedMotion=it;prefs.edit().putBoolean("reducedMotion",it).apply()})}
                                 Panel {Tag(l("ON-DEVICE MODEL","온디바이스 모델"));Body("Qwen3-0.6B · Q4_K_M",true)
                                     Body(if(modelReady) l("Installed · works offline","설치 완료 · 오프라인 사용 가능") else l("396.7 MB · download once or import a verified GGUF.","396.7 MB · 한 번 다운로드하거나 검증된 GGUF를 가져오세요."))
@@ -375,9 +425,8 @@ class MainActivity : ComponentActivity() {
                                     }
                                     if(busy) TextButton(onClick={modelStop.set(true);GhostModel.cancel()}) {Text(l("Cancel","취소"))}
                                 }
-                                Input(l("Judge service URL","심사 서버 주소"),endpoint,{endpoint=it})
-                                Act(l("Test and save connection","연결 확인 후 저장"),"act_verify",false,!busy){job {val url=serviceUrl(endpoint);check(request("$url/v1/health").getBoolean("ok"));pref("endpoint",url);endpoint=url;info=l("Connected.","연결됐어요.")}}
-                                Body(l("USB demo uses adb reverse tcp:8787 tcp:8787 with the local judge server.","USB 심사는 로컬 서버와 adb reverse tcp:8787 tcp:8787로 연결해요."))
+                                Input(l("League service URL (optional)","리그 서버 주소 (선택)"),endpoint,{endpoint=it})
+                                Act(l("Test and save connection","연결 확인 후 저장"),"act_verify",false,!busy && endpoint.isNotBlank()){job {val url=serviceUrl(endpoint);check(request("$url/v1/health").getBoolean("ok"));pref("endpoint",url);endpoint=url;info=l("Connected.","연결됐어요.")}}
                                 if(address.isNotBlank()) Act(l("Disconnect wallet","지갑 연결 해제"),"act_connect",false,!busy){job {wallet.disconnect();address="";pref("address","");basket("Practice",4_000_000_000,400_000_000)}}
                                 MatchInbox(ko) {id,event -> if(history.any{it.optString("id")==id}) {openMatch(id);focusEvent=event}}
                             }
@@ -393,7 +442,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun matchTitle(m: JSONObject,ko:Boolean):String = if(m.has("thresholdA"))
+private fun matchTitle(m: JSONObject,ko:Boolean):String = if(m.optString("kind")=="pocket") {
+    val dip=fixed(m.getString("thresholdB"),2)
+    if(ko) "바로 매수 vs ${dip}% 하락 기다리기" else "Buy now vs wait for a ${dip}% dip"
+} else if(m.has("thresholdA"))
     "−${fixed(m.getString("thresholdA"),2)}%  /  −${fixed(m.getString("thresholdB"),2)}%" else if(ko) "기록된 경기" else "Recorded match"
 
 private fun copyPublicLink(c:Context,url:String) {

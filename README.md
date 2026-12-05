@@ -1,20 +1,26 @@
 # Ghost Wallet
 
-**Same wallet. Different decisions.** Give two simulated portfolios the same opening SOL and USDC. Change an entry rule, see the first different decision and follow its effect through the next valuation.
+What did waiting cost? Sign two paper-trading rules with your Solana wallet, let the next minute of real SOL prices play out, then see which decision finished ahead and by how much.
 
-[Install the signed Android APK](releases/GhostWallet-0.1.0-release.apk) · [SHA-256](releases/GhostWallet-0.1.0-release.apk.sha256) · [Watch the 2:45 demo](media/Ghost-Wallet-demo.mp4) · [Verification record](evidence/acceptance.md)
+[Download the signed Android APK](releases/GhostWallet-0.2.0-release.apk) · [SHA-256](releases/GhostWallet-0.2.0-release.apk.sha256) · [Watch the demo](media/Ghost-Wallet-demo.mp4) · [한국어 안내](docs/start-ko.md)
 
-## First minute after installation
+## Try your first match on your phone
 
-1. Open **Explore a recorded match**. The recording works offline on first launch. Compare the opening buy with the other ghost's HOLD. Tap **Open turning point** to see how the gap changed at the next observation.
-2. Select **Create a ghost → Use practice assets**. Try **0.50%** and **1.00%**, with **20 USDC** per ghost. In **Compare ghosts → Start private replay**, only the first threshold crosses on this recording. With 5% and 10% both ghosts wait. **My ghosts** keeps earlier matches.
-3. For local inference, open **Settings → Download model** or **Import model file**. Select the Qwen GGUF from the separate offline pack. Try “If SOL falls 6.35% from the opening price, buy 20 USDC.” Inspect the proposal, set the second threshold and compare. Installation and the 396.7 MB model transfer are separate from the first-minute walkthrough.
+1. Install the APK on Android 9 or later. Open **Start a wallet match**. Use a phone with internet and an MWA-compatible Solana wallet that supports message signing. The private match requests a standard Solana mainnet wallet session for an off-chain message. An empty account is enough. Solana Mobile's [official test wallet](https://github.com/solana-mobile/mobile-wallet-adapter/releases/tag/v2.2.1) also works for judging.
+2. Review the two rules. Both players start with 4 simulated SOL and 400 USDC. A buys 20 USDC of SOL at the open. B waits for a 0.50% drop at the closing observation. Select **Sign and start match** and approve the enrollment message in the wallet. The app verifies the Ed25519 signature on the phone. The wallet balance can be zero.
+3. Keep the match open or return to it via **My ghosts**. After at least 60 seconds, the next eligible price settles the comparison. The receipt identifies the price source and times, quote and simulated result. If a current price or executable-size quote is missing, the app displays the reason and retries. **Race again** lets you sign a different threshold.
 
-English is the default. Select **Settings → 한국어** for Korean UI. The recorded match and private replay require neither a wallet nor a running backend. [한국어 시작 안내](docs/start-ko.md)
+The first match uses public data. It needs no USB connection, PC, backend address, API key or AI model download. An optional home-screen widget opens the most recent signed match. Records stay on the phone. Weekly rankings are a separate service-backed competition.
+
+## Explore the rest of the app
+
+- **Explore a recorded match** works offline on first launch. Open **Turning point** to see the first buy and the change on the following observation. Try a private replay with 0.50% and 1.00% thresholds and 20 USDC per ghost.
+- **Create a ghost** supports on-device English or Korean strategy entry. Download or import the optional 396.7 MB Qwen model. Try “If SOL falls 6.35% from the opening price, buy 20 USDC.” Inspect the numbers before accepting the draft.
+- For the hosted competition, the service runs the clock, verifies enrollments, retains a league-wide ledger and ranks competitors. The deployment package is under [server](server/README.md). The local developer setup below serves this separate mode.
 
 ## Install and sign
 
-The APK targets Android 9 and later and includes native inference for ARM64 and x86-64. Open the APK on the device, or use Android Platform Tools for the USB judge path. The service runs on a computer with Node.js 24.22.3. It binds to that computer's loopback interface. Start it in one terminal.
+For your first wallet-signed match, follow the three phone steps above. For development or an independently hosted league, start the Node.js 24.22.3 service.
 
 ```sh
 cd server
@@ -24,21 +30,23 @@ node src/main.ts
 From the repository root in another terminal, with one Android device connected, run:
 
 ```sh
-adb install -r releases/GhostWallet-0.1.0-release.apk
+adb install -r releases/GhostWallet-0.2.0-release.apk
 adb reverse tcp:8787 tcp:8787
 ```
 
 Install the official **fakewallet-v1-release.apk** on a test device or emulator. The v2.2.1 asset used in QA has SHA-256 `ba0b09ef332ef74dcf80144376cfd08607fbfc7d706391a852dc35953ea088af`. In Ghost Wallet, use **Settings → Test and save connection**. Open a comparison with a supported live size (10, 20 or 40 USDC), choose **Judge · 10 minutes**, connect, review the enrollment and sign. The signed message commits the match settings. The service issues a one-use nonce, verifies Ed25519, then opens the new match. The optional Devnet Memo action is separate and requires Devnet fee funds. [Official Fake Wallet release](https://github.com/solana-mobile/mobile-wallet-adapter/releases/tag/v2.2.1)
 
-No public judge-service host is configured. For a remote deployment, use an owner-controlled HTTPS endpoint, persistent storage and an associated Android App Links domain. Restore the USB port forward after reconnecting. Server configuration goes in a local copy of [the environment example](server/.env.example). [Service setup](server/README.md) · [Android build and template provenance](android/README.md)
+The APK's private first match works independently. A public weekly-league host is not configured in this release. For a remote deployment, use an owner-controlled HTTPS endpoint, persistent storage and an associated Android App Links domain. Restore the USB port forward after reconnecting. Server configuration goes in a local copy of [the environment example](server/.env.example). [Service setup](server/README.md) · [Android build and template provenance](android/README.md)
 
 ## How CoinGecko API is used
 
-The service retrieves Solana token prices, candidate pools, pool trades and OHLCV. In the no-key run, the CoinGecko-operated GeckoTerminal API supplied the live data. The selected pool's trade gives both the SOL/USDC mark and its observation time. The optional CoinGecko Demo/Pro credentials stay on the server. Jupiter's amount-specific output quote supplies the simulated fill; stale marks, expired quotes and missing routes have explicit outcomes. The four-round recorded match includes derived events, source URLs, receive/observe times and hashes. [On-chain data provided by GeckoTerminal](https://www.geckoterminal.com) · [Recorded evidence](server/data/replay.json)
+On the phone, a GeckoTerminal SOL/USDC pool trade supplies the opening and closing marks. The official CoinGecko simple-price endpoint supplies independent SOL/USD and USDC/USD observations. When both references are current, a difference over 5% with the pool blocks that mark. If the pool is unavailable at the start, the phone can use the fresh CoinGecko ratio for both observations. Each fill still requires a valid Jupiter quote for its exact size. [CoinGecko price API](https://docs.coingecko.com/reference/simple-price)
+
+The optional league service retrieves Solana token prices, candidate pools, pool trades and OHLCV. In the no-key run, the CoinGecko-operated GeckoTerminal API supplied the live data. The selected pool's trade gives both the SOL/USDC mark and its observation time. The optional CoinGecko Demo/Pro credentials stay on the server. Jupiter's amount-specific output quote supplies the simulated fill; stale marks, expired quotes and missing routes have explicit outcomes. The four-round recorded match includes derived events, source URLs, receive/observe times and hashes. [On-chain data provided by GeckoTerminal](https://www.geckoterminal.com) · [Recorded evidence](server/data/replay.json)
 
 ## How Solana Mobile is used
 
-The official CLI created the Kotlin Compose starter. Mobile Wallet Adapter connects a Devnet account and signs the exact enrollment message. Personal wallet snapshots use read-only Solana RPC. The APK has no private-key import or Mainnet transaction submission path. An optional Devnet Memo records the strategy commitment. The standard local test setup uses an unpublished development domain and Fake Wallet can display a domain-verification warning. That identity check is separate from the backend's verification of the enrollment signature. [Mobile Wallet Adapter](https://docs.solanamobile.com/solana-mobile-stack/mobile-wallet-adapter)
+The official CLI created the Kotlin Compose starter. The private first match uses Mobile Wallet Adapter to authorize the account and sign reproducible rule text. Google Tink verifies Ed25519 on the device. The signature and address stay in the private app archive. Mobile Wallet Adapter connects a Devnet account and signs the exact enrollment message. Personal wallet snapshots use read-only Solana RPC. The APK has no private-key import or Mainnet transaction submission path. An optional Devnet Memo records the strategy commitment. Android verifies the release signing identity through the site's Digital Asset Links record. Wallets control their own approval UI. [Mobile Wallet Adapter](https://docs.solanamobile.com/solana-mobile-stack/mobile-wallet-adapter)
 
 ## Local inference
 

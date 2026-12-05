@@ -12,7 +12,7 @@ import java.net.HttpURLConnection
 import java.net.URI
 import java.net.URL
 
-const val DEFAULT_SERVICE = "http://127.0.0.1:8787"
+val DEFAULT_SERVICE: String = BuildConfig.JUDGE_SERVICE
 private const val DEVNET = "https://api.devnet.solana.com"
 private const val MEMO = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
 private const val ABC = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
@@ -28,7 +28,7 @@ fun base58(bytes: ByteArray): String {
     return "1".repeat(bytes.takeWhile { it == 0.toByte() }.size) + digits.reverse()
 }
 
-private fun decode58(text: String): ByteArray {
+internal fun decode58(text: String): ByteArray {
     var n = BigInteger.ZERO
     for (c in text) {
         val digit = ABC.indexOf(c)
@@ -87,9 +87,11 @@ private suspend fun rpc(endpoint: String, method: String, args: JSONArray): JSON
 }
 
 class Wallet(private val sender: ActivityResultSender) {
-    private val adapter = MobileWalletAdapter(connectionIdentity = ConnectionIdentity(
+    private val identity = ConnectionIdentity(
         identityUri = Uri.parse("https://"+BuildConfig.LINK_HOST), iconUri = Uri.parse("icon.png"), identityName = "Ghost Wallet"
-    )).apply { blockchain = Solana.Devnet }
+    )
+    private val adapter = MobileWalletAdapter(connectionIdentity = identity).apply { blockchain = Solana.Devnet }
+    private val privateAdapter = MobileWalletAdapter(connectionIdentity = identity).apply { blockchain = Solana.Mainnet }
 
     suspend fun connect(): String = when(val result = adapter.connect(sender)) {
         is TransactionResult.Success -> base58(result.authResult.accounts.first().publicKey)
@@ -98,6 +100,23 @@ class Wallet(private val sender: ActivityResultSender) {
     }
 
     suspend fun disconnect() { adapter.disconnect(sender); adapter.authToken = null }
+
+    /** Authorize and sign in one wallet session, including the account selected in the wallet. */
+    suspend fun signPocketMatch(dipBps: Long): JSONObject {
+        val result = privateAdapter.transact(sender) { authorization ->
+            val key = authorization.accounts.first().publicKey
+            val challenge = PocketMatch.create(base58(key), dipBps)
+            val bytes = challenge.getString("message").toByteArray(Charsets.UTF_8)
+            val signed = signMessagesDetached(arrayOf(bytes), arrayOf(key)).messages.single()
+            val signature = Base64.encodeToString(signed.signatures.single(), Base64.NO_WRAP)
+            PocketMatch.verifyAndSign(challenge, signature)
+        }
+        return when (result) {
+            is TransactionResult.Success -> requireNotNull(result.successPayload)
+            is TransactionResult.NoWalletFound -> throw PocketWalletException(true)
+            is TransactionResult.Failure -> throw PocketWalletException(false)
+        }
+    }
 
     suspend fun sign(address: String, message: String): String {
         val bytes = message.toByteArray(Charsets.UTF_8)
@@ -133,6 +152,8 @@ class Wallet(private val sender: ActivityResultSender) {
         }
     }
 }
+
+class PocketWalletException(val missingWallet: Boolean) : Exception()
 
 suspend fun memoStatus(signature: String): String {
     val entries = rpc(DEVNET, "getSignatureStatuses", JSONArray().put(JSONArray().put(signature))

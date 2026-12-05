@@ -7,13 +7,33 @@ A single Node.js process verifies wallet messages, records timestamped market ob
 Run these commands in this directory. The default bind address is loopback and the database is created under `.private/`.
 
 ```sh
-node --test test/server.test.ts
+node --test test/server.test.ts test/deploy.test.ts
 node src/main.ts
 ```
 
-Open `http://127.0.0.1:8787/v1/health`. With a USB-connected Android device or emulator, run `adb reverse tcp:8787 tcp:8787` and use the app's default service URL. A port-forward lasts for that connection. Set up forwarding again after a reboot. The bundled offline recording works without a service.
+Open `http://127.0.0.1:8787/v1/health`. For a developer test with a USB-connected Android device or emulator, run `adb reverse tcp:8787 tcp:8787` and select the loopback URL in the app's service settings. This optional path exercises the competitive server. The bundled offline recording works independently.
 
-For custom settings, copy `.env.example` to `.env` and start with `node --env-file=.env src/main.ts`. An operator can supply a CoinGecko Demo or Pro key and an optional Jupiter key here. Without keys the server uses GeckoTerminal's public API and Jupiter's quote-only Swap v2 endpoint. For a remote installation, terminate TLS at an operator-owned HTTPS reverse proxy, forward to the single local service, use a persistent volume for `GHOST_DB`, and set the domain, APK URL and release signing certificate fingerprint before configuring Android App Links. The product bundle has no publicly hosted service or share URL.
+For custom settings, copy `.env.example` to `.env` and start with `node --env-file=.env src/main.ts`. An operator can supply a CoinGecko Demo or Pro key and an optional Jupiter key here. Without keys the server uses GeckoTerminal's public API and Jupiter's quote-only Swap v2 endpoint.
+
+## Public judge service
+
+The [Compose deployment](compose.yaml) runs one judge process and a Caddy HTTPS endpoint on an existing Linux host with Docker Compose v2.20 or newer, a persistent system disk, public inbound TCP ports 80 and 443, and a DNS name pointed to the host. An existing always-on free-tier VM with these capabilities can run the same configuration. Hosting and domain charges depend on the owner's plan. The configuration itself provisions no cloud resources. [Automatic HTTPS](https://caddyserver.com/docs/quick-starts/https) · [Volume persistence](https://docs.docker.com/engine/storage/volumes/)
+
+1. Set `JUDGE_HOST` to the actual DNS hostname in a private `.env` in this directory. Set `APK_URL` to the public HTTPS APK download. The included certificate fingerprint matches the Ghost Wallet release signing identity. Set `ANDROID_CERT_SHA256` when building with your own signing key.
+2. Run the following commands in this directory on the host.
+
+   ```sh
+   docker compose config --quiet
+   docker compose up -d --build
+   docker compose ps
+   ```
+
+3. From another internet connection run `node check-public.ts https://YOUR-HOST`. It checks the public TLS connection, response types, backend clock, app-to-domain association and a recent mainnet SOL/USDC observation. A stale or unavailable feed fails the check and can be retried after a fresh trade. For a rotated signing identity pass its colon-delimited SHA-256 as the second argument. This check reads public routes. Android wallet consent and signature verification require a separate phone run.
+4. For a public competitive build set the APK's default service URL to this HTTPS origin and build with `-PghostLinkHost=YOUR-HOST` when serving the app's share links and MWA identity from the same host. Install on a phone using cellular data or independent Wi-Fi, connect its wallet, authorize a fresh simulation message and open the verified match.
+
+Caddy is the sole public listener. The judge accepts HTTP on its container's loopback interface. Both containers share that network namespace. Caddy overwrites the client address header used for rate limiting. The API allows 120 requests, 30 writes and four snapshot requests per client per minute. It returns HTTP 429 with a retry time once any allowance is exhausted. Concurrent market requests share one upstream fetch. After pool discovery, a live valuation uses one pool-trades request. A failed fetch yields HTTP 503 to all waiters. Missing observations keep rounds unvalued.
+
+The named `judge_data` volume holds the database, its SQLite WAL and shared-memory files. Keep one instance on the same host for the minute scheduler. To update, rerun `docker compose up -d --build`. Before moving to another host, stop both containers, snapshot the complete judge volume and restore it there before startup. Keep the Caddy certificate volume across updates. The deployment contains private enrollment messages and match tokens in its database. Restrict backups to the operator. Public APKs, source releases and static video hosting use separate storage.
 
 ## Recorded match
 

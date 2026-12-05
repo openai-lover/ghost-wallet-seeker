@@ -41,6 +41,13 @@ class Archive(context: Context): SQLiteOpenHelper(context, "ghosts.db", null, 1)
     fun all(): List<JSONObject> = readableDatabase.rawQuery("SELECT json FROM matches ORDER BY created DESC",null).use { rows ->
         buildList { while(rows.moveToNext()) add(JSONObject(rows.getString(0))) }
     }
+    fun latestPocket(): JSONObject? = readableDatabase.rawQuery("SELECT json FROM matches ORDER BY created DESC", null).use { rows ->
+        while (rows.moveToNext()) {
+            val item = JSONObject(rows.getString(0))
+            if (item.optString("kind") == "pocket") return@use item
+        }
+        null
+    }
 }
 
 private data class ReplayGhost(val bps: Long, var cash: BigInteger, var sol: BigInteger, var filled: Boolean = false)

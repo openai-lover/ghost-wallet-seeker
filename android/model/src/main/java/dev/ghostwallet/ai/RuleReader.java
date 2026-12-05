@@ -66,9 +66,13 @@ public final class RuleReader {
             try {
                 BigDecimal drop = new BigDecimal(src[0]), amount = new BigDecimal(src[1]);
                 if (drop.signum() > 0 && drop.compareTo(new BigDecimal("100")) < 0 && drop.stripTrailingZeros().scale() <= 2
-                    && amount.signum() > 0 && amount.compareTo(new BigDecimal("400")) <= 0
-                    && drop.compareTo(new BigDecimal(parts[1])) == 0 && amount.compareTo(new BigDecimal(parts[2])) == 0)
-                    return new Result("review", "", drop.stripTrailingZeros().toPlainString(), amount.stripTrailingZeros().toPlainString());
+                    && amount.signum() > 0 && amount.compareTo(new BigDecimal("400")) <= 0) {
+                    BigDecimal inferredDrop = new BigDecimal(parts[1]), inferredAmount = new BigDecimal(parts[2]);
+                    boolean agreed = drop.compareTo(inferredDrop) == 0 && amount.compareTo(inferredAmount) == 0;
+                    // Only the literal source values can be offered. A mismatch still requires manual consent.
+                    return new Result(agreed ? "review" : "manual", agreed ? "" : "source_numbers",
+                        drop.stripTrailingZeros().toPlainString(), amount.stripTrailingZeros().toPlainString());
+                }
             } catch (NumberFormatException ignored) { /* A malformed generation goes to manual review. */ }
         }
         if (parts.length == 1 && (parts[0].equals("REFERENCE") || parts[0].equals("AMOUNT")))

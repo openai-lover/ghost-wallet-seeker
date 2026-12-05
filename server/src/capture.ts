@@ -12,7 +12,7 @@ const save = () => writeFileSync(join(destination, 'capture.json'), JSON.stringi
 save()
 for (let index = 0; index < 4; index++) {
   try {
-    const observation = await market()
+    const observation = await market(true)
     const result = await Promise.allSettled(['20000000','40000000'].map(amount => quote(USDC, amount)))
     const quotes = result.map((q) => q.status === 'fulfilled' ? q.value : { failure: String(q.reason) })
     session.rounds.push({ index, observation, quotes, evaluatedAt: Date.now() })

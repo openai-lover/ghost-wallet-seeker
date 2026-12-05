@@ -1,0 +1,49 @@
+name: ghost-wallet-judge
+services:
+  judge:
+    build: .
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - judge_data:/var/lib/ghost
+    environment:
+      HOST: 127.0.0.1
+      PORT: "8787"
+      GHOST_DOMAIN: ${JUDGE_HOST:?Set JUDGE_HOST to the public DNS hostname}
+      GHOST_TRUST_LOOPBACK_PROXY: "true"
+      ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-46:9F:EE:C4:63:12:25:10:11:93:19:51:56:7C:C8:63:F8:74:DF:9A:B2:B2:74:7D:B1:F0:F7:C7:B6:27:BD:F2}
+      APK_URL: ${APK_URL:-}
+      CG_API_KEY: ${CG_API_KEY:-}
+      CG_PLAN: ${CG_PLAN:-demo}
+      JUP_API_KEY: ${JUP_API_KEY:-}
+      DEVNET_RPC: ${DEVNET_RPC:-https://api.devnet.solana.com}
+      MAINNET_RPC: ${MAINNET_RPC:-https://api.mainnet-beta.solana.com}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    network_mode: "service:judge"
+    depends_on:
+      judge:
+        condition: service_healthy
+        restart: true
+    environment:
+      JUDGE_HOST: ${JUDGE_HOST:?Set JUDGE_HOST to the public DNS hostname}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+      - caddy_config:/config
+volumes:
+  judge_data:
+  certs:
+  caddy_config:

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pocket_widget"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center_vertical" android:orientation="horizontal"
+    android:background="@drawable/pocket_widget_background" android:paddingHorizontal="12dp"
+    android:paddingVertical="5dp">
+    <ImageView android:layout_width="40dp" android:layout_height="40dp"
+        android:src="@drawable/ghost_rule" android:scaleType="fitCenter"
+        android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="6dp" android:paddingEnd="2dp">
+        <TextView android:id="@+id/pocket_widget_title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/pocket_widget_empty"
+            android:textStyle="bold" android:textSize="15sp" android:textColor="#17243A" android:maxLines="2"
+            android:ellipsize="end"/>
+        <TextView android:id="@+id/pocket_widget_detail" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/pocket_widget_hint"
+            android:textSize="12sp" android:textColor="#314878" android:maxLines="2" android:ellipsize="end"/>
+    </LinearLayout>
+</LinearLayout>

@@ -155,6 +155,8 @@ public final class GhostModel {
         }
         if (result.status.equals("review")) draft.put("dropPercent",result.percent).put("amountUsdc",result.amount)
             .put("direction","BUY").put("reference","match_open").put("maxExecutions",1);
+        if (result.status.equals("manual") && result.field.equals("source_numbers"))
+            draft.put("sourcePercent", result.percent).put("sourceAmountUsdc", result.amount);
         return draft;
     }
     public static final String SOL_MINT = "So11111111111111111111111111111111111111112";

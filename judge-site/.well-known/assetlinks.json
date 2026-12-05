@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.ghostwallet",
+      "sha256_cert_fingerprints": ["46:9F:EE:C4:63:12:25:10:11:93:19:51:56:7C:C8:63:F8:74:DF:9A:B2:B2:74:7D:B1:F0:F7:C7:B6:27:BD:F2"]
+    }
+  }
+]

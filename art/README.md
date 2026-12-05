@@ -25,6 +25,8 @@ The built-in ImageGen tool produced three transparent master sheets. `export.py`
 | act_stake, act_buy, act_sell, act_hold | Stake / 스테이킹 · Buy / 매수 · Sell / 매도 · Hold / 관망 | Strategy actions |
 | nav_home, nav_league, nav_ghosts | Home / 홈 · League / 리그 · My ghosts / 내 고스트 | Primary navigation |
 | util_back, util_close, util_settings, util_more | Back / 뒤로 · Close / 닫기 · Settings / 설정 · More / 더보기 | Navigation utilities |
+| act_sign, act_buy, act_hold, act_rematch | Start a wallet match / 지갑으로 첫 경기 시작 · Sign and start match / 서명하고 경기 시작 · Race again / 다시 겨루기 | Phone-only, private signature review and live result |
+| ghost_rule | Ghost Wallet · My match / Ghost Wallet · 내 경기 | Optional Android home-screen widget opens the latest private match |
 | act_alerts, act_memo, act_open | Match updates / 경기 알림 · Devnet proof / Devnet 증명 · Open match / 경기 열기 | Notifications, optional Memo, archive |
 
 Each output exists independently. For the exact labels attached to individual buttons in this build, see `MainActivity.kt`, `Design.kt`, `Replay.kt` and the feature composables. Some operations use system dialogs or native text-only controls.

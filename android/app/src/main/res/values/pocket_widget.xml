@@ -1,0 +1,6 @@
+<resources>
+    <string name="pocket_widget_name">Ghost Wallet · My match</string>
+    <string name="pocket_widget_description">Open your latest private wallet match and see the last recorded difference.</string>
+    <string name="pocket_widget_empty">Start a wallet match</string>
+    <string name="pocket_widget_hint">Buy now or wait for a dip?</string>
+</resources>

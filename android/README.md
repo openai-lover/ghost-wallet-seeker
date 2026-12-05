@@ -37,13 +37,15 @@ The generated template was configured for Gradle 9.7.1, Android Gradle Plugin 9.
 
 ## Judge path
 
-1. Launch the app in English. Choose **Explore a recorded match**. The card gives the capture interval in UTC and opens the source pool. View the turning point and step through the original decisions.
-2. Choose **Change one rule** and edit A's threshold. B's threshold and order size are locked in this mode. Start a private replay to save a new match on the phone. The local SQLite archive survives a restart.
-3. For a signed live enrollment, start the server described in the top-level README, connect the test phone via USB, then run `adb reverse tcp:8787 tcp:8787`. Choose **Create a ghost**, **Use practice assets**, **Compare ghosts**, then **Judge · 10 minutes**. Connect a compatible wallet, review the challenge and approve the Devnet message. The server verifies the signature before the match is archived. Memo proof is a separate optional action and requires Devnet SOL.
+1. On a phone with an MWA-compatible Solana wallet, choose **Start a wallet match**. Read the two rules and press **Sign and start match**. The wallet authorizes the selected Mainnet account and signs a message in one session. The app verifies Ed25519 and saves the signed rules locally.
+2. On an internet connection, read the opening price, Jupiter's 20 USDC quote and simulated fill. The app checks for another fresh price after 60 seconds. It preserves the price source selected at opening and displays the two simulated outcomes when it obtains the closing observation. A rate limit or stale feed can extend the wait. Reopen the pending match from **My ghosts** to resume.
+3. Tap **Race again** and change B's dip threshold, or share the completed result. From Android's widget picker, **Ghost Wallet · My match** opens the most recently saved private match and shows its last result. The widget updates as the app records observations.
 
-The default judge endpoint is `http://127.0.0.1:8787`. A publicly deployed HTTPS service can be selected in Settings. Remote cleartext is blocked. A healthy private server and an MWA-compatible wallet on the same device are needed for live enrollment. Device reconnects may clear adb port forwarding. Set it again before the next online match.
+**Explore a recorded match** opens the included market recording offline. **Change one rule** starts a replay with A's new threshold and the original period. The SQLite archive keeps personal matches across restarts.
 
-For public Android App Links, build with `-PghostLinkHost=your-owned-host.example` and host the server under the same HTTPS origin. Configure the server's `ANDROID_CERT_SHA256` for the release signing certificate and `APK_URL` for your approved HTTPS download. Android routes verified `/share/recorded`, `/share/strategy/{hash}` and weekly `/share/match/{id}` links into the app. Other clients get a read-only browser preview. The local release declares the reserved `ghost-wallet.invalid` host because a public domain has not been provisioned.
+Server-verified competition entries are a separate feature. Configure a league service in Settings or build with `-PghostServiceUrl=https://your-league-host.example`. These entries use a Devnet message. The optional Devnet Memo can require fee funds. For development, the server also supports loopback and Android USB port forwarding as described in the service README.
+
+For public Android App Links, build with `-PghostLinkHost=your-owned-host.example` and serve the release certificate's Digital Asset Links association under that host. Configure the server's `ANDROID_CERT_SHA256` and `APK_URL` if it serves this origin. Android routes verified `/share/recorded`, `/share/strategy/{hash}` and weekly `/share/match/{id}` links into the app. The link host and optional ranked service are separate build settings.
 
 ## Local inference
 
@@ -53,7 +55,7 @@ In Settings, download or import the pinned 396,705,472-byte Qwen3-0.6B Q4_K_M GG
 
 The native app never imports a private key. Practice fills use previously captured exact-size, same-round Jupiter quotes. A quote already includes its route costs. The modeled chain fee is zero. A missing or size-mismatched quote yields an unfilled order. A fixed common basket is required for weekly comparisons. Personal replays use the chosen practice amounts or a read-only public wallet snapshot. Per-match results store the snapshot, configured thresholds, strategy parent and capture period. Chain Memo proof and Ed25519 enrollment are separate from simulated positions.
 
-Use **Settings → 한국어** to change the interface language. Market evidence keeps provider event identifiers, UTC timestamps, proof hashes and source-native reason codes intact.
+The first launch follows the phone's Korean or English language preference. Use **Settings → 한국어 / English** to switch. Market evidence keeps provider event identifiers, UTC timestamps, proof hashes and source-native reason codes intact.
 
 ## Android verification
 

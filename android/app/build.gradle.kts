@@ -12,11 +12,14 @@ android {
         require(host.matches(Regex("[a-z0-9]+(?:[.-][a-z0-9]+)+")))
         manifestPlaceholders["ghostLinkHost"] = host
         buildConfigField("String","LINK_HOST","\"$host\"")
+        val service = providers.gradleProperty("ghostServiceUrl").orNull?.trimEnd('/') ?: ""
+        require(service.isEmpty() || service.matches(Regex("https://[a-z0-9]+(?:[.-][a-z0-9]+)+")))
+        buildConfigField("String","JUDGE_SERVICE","\"$service\"")
         applicationId = "dev.ghostwallet"
         minSdk = 28
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
     val store = System.getenv("GHOST_SIGNING_STORE")
     if (store != null) {
@@ -54,6 +57,7 @@ dependencies {
     implementation("androidx.tracing:tracing:1.2.0")
     constraints { implementation("com.google.code.findbugs:jsr305:3.0.2") }
     implementation("com.solanamobile:mobile-wallet-adapter-clientlib-ktx:2.0.3")
+    implementation("com.google.crypto.tink:tink-android:1.24.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")

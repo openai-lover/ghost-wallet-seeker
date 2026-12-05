@@ -16,10 +16,19 @@ The source package contains derived round records and collection tools. Keep raw
 Ghost Wallet lets you race two versions of a Solana decision from the same starting balance and revisit the moment they diverged.
 
 **Project description**  
-How much did waiting change the outcome? Ghost Wallet gives two simulated portfolios the same SOL and USDC, then lets you change an entry rule and compare their decisions with holding. Its native Android app includes a recorded match built from timestamped GeckoTerminal observations and amount-specific Jupiter quotes. Follow one simulated buy through the ledger, inspect the change in the gap, then try a different threshold. A compact bilingual model runs on the phone and asks for clarification when a strategy is ambiguous. A wallet can sign a time-limited enrollment message on Devnet while the starting assets stay in place. Judges can also compare an actual Solana epoch reward with a liquid holding and inspect the finalized block.
+Should I buy SOL now or wait for a dip? Ghost Wallet lets a Solana user test both choices with the next minute of real prices. On Android, sign the rules in your wallet and follow two simulated portfolios from the same starting balance. GeckoTerminal supplies timestamped pool trades. CoinGecko supplies an independent price reference for SOL and USDC, and Jupiter supplies the order-size quote. Open the result to see the gap, sign a rematch with a new threshold, or return through the home-screen widget. The private match verifies the signature on the phone and works with an empty wallet. For a longer experiment, explore a recorded market sequence or use the optional bilingual model to describe a rule offline.
 
 **Judge actions**  
-Open the recorded match, find the first buy, and compare its observation time with its quote time. Change one threshold and inspect the new strategy. Import the model and interpret a fresh sentence. Run the local service and authorize a new enrollment with the test wallet.
+Install the APK, open **Start a wallet match**, approve the message, and return to the first result. Compare the two actions and source times, then tap **Race again** to change the dip threshold. The optional model and the weekly league are separate from the first match.
+
+**Video upload title**  
+Ghost Wallet on Seeker | Buy SOL now or wait one minute?
+
+**Video description**  
+Two ghosts start with the same paper SOL and USDC. Watch a real Android wallet approve the rules and see what a minute of live market data changes. Private matches run on your phone. On-chain data provided by GeckoTerminal. Powered by CoinGecko API. Amount-specific quotes from Jupiter.
+
+**Draft X post for the owner's review**  
+Buy SOL now, or wait for a dip? I built Ghost Wallet for Seeker. Sign two paper-trading rules, watch live prices, and see the cost of waiting. Public market data and an empty wallet are enough to try the first match. @solanamobile @coingecko_api @superteam
 
 **Services and SDKs**  
 [Solana Mobile templates](https://templates.solanamobile.com/) · [Mobile Wallet Adapter](https://docs.solanamobile.com/solana-mobile-stack/mobile-wallet-adapter) · [CoinGecko on-chain pricing](https://docs.coingecko.com/reference/onchain-simple-price) · [Jupiter Swap](https://developers.jup.ag/docs/swap) · [llama.cpp Android](https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md) · [Upstream Qwen model](https://huggingface.co/Qwen/Qwen3-0.6B)

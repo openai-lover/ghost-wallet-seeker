@@ -9,7 +9,7 @@ import java.io.File
 import java.math.BigDecimal
 
 /** Export only the provided gap and public observation timestamp. */
-fun shareResultCard(context: Context, differenceMicros: String, utc: String, ko: Boolean, isGeckoData: Boolean = true) {
+fun shareResultCard(context: Context, differenceMicros: String, utc: String, ko: Boolean, isGeckoData: Boolean = true, signedPrivate: Boolean = false) {
     val delta = BigDecimal(differenceMicros).movePointLeft(6)
     val value = (if (delta.signum() > 0) "+" else "") + delta.stripTrailingZeros().toPlainString()
     val bitmap = Bitmap.createBitmap(1080, 1200, Bitmap.Config.ARGB_8888)
@@ -32,7 +32,10 @@ fun shareResultCard(context: Context, differenceMicros: String, utc: String, ko:
     hero.recycle()
     paint.color = Color.WHITE
     canvas.drawRoundRect(48f,652f,1032f,1152f,48f,48f,paint)
-    line(if (ko) "기록 경기  /  모의 결과" else "RECORDED MATCH  /  SIMULATION", 750f, 32f, muted)
+    val category = if (signedPrivate) {
+        if (ko) "개인 서명 경기  /  모의 결과" else "SIGNED PRIVATE MATCH  /  SIMULATION"
+    } else if (ko) "기록 경기  /  모의 결과" else "RECORDED MATCH  /  SIMULATION"
+    line(category, 750f, 32f, muted)
     line(if (ko) "A와 B의 평가액 차이" else "Ghost A minus Ghost B", 835f, 47f, ink, true)
     line(value + " USDC", 957f, 92f, Color.rgb(36,87,214), true)
     line(utc, 1040f, 33f, muted)

@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { timingSafeEqual } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { isIP } from 'node:net'
 import { pathToFileURL } from 'node:url'
 import { market, quote, SOL, USDC, ATTRIBUTION } from './market.ts'
 import { AI_AMOUNTS } from './player.ts'
@@ -14,7 +15,7 @@ const readData = (name: string) => {
   if (!existsSync(url)) throw new Problem(404,'recording_unavailable')
   return JSON.parse(readFileSync(url,'utf8'))
 }
-export function service(file: string, domain='ghost-wallet.local') {
+export function service(file: string, domain='ghost-wallet.local', trustLoopbackProxy=false) {
   const store = openStore(file, domain)
   let cached: Awaited<ReturnType<typeof market>>|null = null
   let pending: ReturnType<typeof market>|undefined
@@ -40,11 +41,14 @@ export function service(file: string, domain='ghost-wallet.local') {
       return { ...cached, status: cached.observedAt && Date.now() - cached.observedAt <= 120000 ? cached.status : 'stale' }
     }
     lastAttempt = Date.now()
-    pending = market()
-    try { cached = await pending; return cached } catch {
+    pending = market().then(mark => {
+      cached = mark
+      return mark
+    }).catch(() => {
       cached = null
       throw new Problem(503,'market_unavailable')
-    } finally { pending = undefined }
+    }).finally(() => { pending = undefined })
+    return pending
   }
   let busy=false
   async function tick() {
@@ -85,7 +89,7 @@ export function service(file: string, domain='ghost-wallet.local') {
       }
     } finally { busy=false }
   }
-  const ips = new Map<string,{minute:number,count:number}>()
+  const ips = new Map<string,{minute:number,count:number,writes:number,snapshots:number}>()
   const server=createServer(async (req,res)=>{
     const json=(code:number, body:any) => {
       res.writeHead(code,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'})
@@ -93,11 +97,19 @@ export function service(file: string, domain='ghost-wallet.local') {
     }
     try {
       const u=new URL(req.url??'/', 'http://localhost'), p=u.pathname
-      const ip=req.socket.remoteAddress??'unknown', minute=Math.floor(Date.now()/60000)
+      const peer=req.socket.remoteAddress??'unknown'
+      const fromLocalProxy=trustLoopbackProxy && ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(peer)
+      const forwarded=req.headers['x-real-ip']
+      const ip=fromLocalProxy && typeof forwarded==='string' && isIP(forwarded) ? forwarded : peer
+      const minute=Math.floor(Date.now()/60000)
       if (ips.size>256) for(const [k,v] of ips) if(v.minute!==minute) ips.delete(k)
       let quota=ips.get(ip)
-      if(!quota || quota.minute!==minute) {quota={minute,count:0};ips.set(ip,quota)}
-      if (++quota.count>120) throw new Problem(429,'rate_limited')
+      if(!quota || quota.minute!==minute) {quota={minute,count:0,writes:0,snapshots:0};ips.set(ip,quota)}
+      if (++quota.count>120 || (req.method==='POST' && ++quota.writes>30) ||
+          (req.method==='POST' && p==='/v1/snapshots' && ++quota.snapshots>4)) {
+        res.setHeader('retry-after',String(60-Math.floor(Date.now()/1000)%60))
+        throw new Problem(429,'rate_limited')
+      }
       if (req.method==='GET') {
         if (p==='/v1/health') return json(200,{ok:true,network:'solana-devnet',serverTime:Date.now()})
         if(p==='/.well-known/assetlinks.json'){
@@ -188,7 +200,7 @@ export function service(file: string, domain='ghost-wallet.local') {
 if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
   const db=resolve(process.env.GHOST_DB||'.private/ghost.sqlite')
   mkdirSync(dirname(db),{recursive:true})
-  const app=service(db,process.env.GHOST_DOMAIN||'ghost-wallet.local')
+  const app=service(db,process.env.GHOST_DOMAIN||'ghost-wallet.local',process.env.GHOST_TRUST_LOOPBACK_PROXY==='true')
   const timer=setInterval(()=>app.tick().catch(()=>console.error('Round unavailable; check database and network.')),2000)
   app.server.listen(Number(process.env.PORT||8787),process.env.HOST||'127.0.0.1',()=>console.log('Ghost Wallet server ready on port '+(process.env.PORT||8787)))
   const close=()=>{clearInterval(timer);app.server.close(()=>process.exit(0))}
