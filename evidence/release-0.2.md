@@ -16,6 +16,8 @@ The completed match reopened after an app force-stop. Changing the next threshol
 
 An unauthenticated HTTP client retrieved the APK, MP4, English subtitles and checksum via their release asset URLs. All four downloads matched the local bytes. The 138-second MP4 is 3,074,530 bytes, SHA-256 `7fffd9da62e50b04e2592d747b84c46583daf3dd06915e2934f8708032ea4323`. [Public release](https://github.com/openai-lover/ghost-wallet-seeker/releases/tag/v0.2.0)
 
+Six unauthenticated production requests on the public judge site returned HTTP 200 and byte-identical files for the landing page, video player, Android asset links, app icon, English captions and MP4. [Judge site](https://ghost-wallet-seeker.vercel.app/) · [Public video](https://ghost-wallet-seeker.vercel.app/watch.html)
+
 ## Test scope
 
 Android verification covered signing, quote validation, provider disagreement, stale and repeated observations, integer accounting, UI recovery and the source-number confirmation. Server regression tests cover the optional service, including deployment checks. The raw bilingual model measurement remains 12/36 on the original fixed set; input validation prevented incorrect reviewable orders in those cases. Independent participant retention and a public seven-day league season have not been measured. [Android build](android-v0.2-build.md) · [Market and input validation tests](pocket-regression.md) · [Earlier physical Seeker league and model evidence](acceptance.md)

@@ -2,7 +2,7 @@
 
 What did waiting cost? Sign two paper-trading rules with your Solana wallet, let the next minute of real SOL prices play out, then see which decision finished ahead and by how much.
 
-[Download the signed Android APK](https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/GhostWallet-0.2.0-release.apk) · [SHA-256](releases/GhostWallet-0.2.0-release.apk.sha256) · [Demo video](https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/Ghost-Wallet-demo.mp4) · [한국어 안내](docs/start-ko.md)
+[Download the signed Android APK](https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/GhostWallet-0.2.0-release.apk) · [SHA-256](releases/GhostWallet-0.2.0-release.apk.sha256) · [Watch the demo](https://ghost-wallet-seeker.vercel.app/watch.html) · [Judge page](https://ghost-wallet-seeker.vercel.app/) · [한국어 안내](docs/start-ko.md)
 
 ## Try your first match on your phone
 

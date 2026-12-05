@@ -35,3 +35,5 @@ Buy SOL now, or wait for a dip? I built Ghost Wallet for Seeker. Sign two paper-
 
 **Public submission fields**  
 The [public repository](https://github.com/openai-lover/ghost-wallet-seeker) and [v0.2.0 release](https://github.com/openai-lover/ghost-wallet-seeker/releases/tag/v0.2.0) include the signed APK, demo, checksums and instructions. The mobile competition listing names YouTube, Loom or X as the video platform. The publishable video and English captions are in the release. The competition entry has not been filed. The weekly ranking service is separate from the phone-only first match.
+
+The [judge page](https://ghost-wallet-seeker.vercel.app/) and [public video player](https://ghost-wallet-seeker.vercel.app/watch.html) work without sign-in. The same origin publishes the Android app certificate at [Digital Asset Links](https://ghost-wallet-seeker.vercel.app/.well-known/assetlinks.json).
