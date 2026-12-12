@@ -18,8 +18,8 @@ android {
         applicationId = "dev.ghostwallet"
         minSdk = 28
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.4.0"
     }
     val store = System.getenv("GHOST_SIGNING_STORE")
     if (store != null) {

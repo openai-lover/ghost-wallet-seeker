@@ -13,3 +13,7 @@ local.properties
 *.log
 node_modules/
 judge-site/.vercel/
+
+judge-site/*.apk
+judge-site/*.apk.sha256
+judge-site/*.zip

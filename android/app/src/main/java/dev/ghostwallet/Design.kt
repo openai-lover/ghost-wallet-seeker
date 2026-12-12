@@ -13,7 +13,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -21,11 +29,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import org.json.JSONObject
 
-val Ink = Color(0xff17243a)
+val Ink = Color(0xff101d37)
 val Muted = Color(0xff475569)
-val Blue = Color(0xff2457d6)
-val Purple = Color(0xff6941ba)
-val Paper = Color(0xfff6f8fb)
+val Blue = Color(0xff1d55d8)
+val Purple = Color(0xff693bc0)
+val Paper = Color(0xfff4f6fc)
 val Tinted = Color(0xffeaf0ff)
 val Border = Color(0xffdce2ec)
 val LocalKorean = compositionLocalOf { false }
@@ -75,13 +83,13 @@ private val illustrations=mapOf(
     illustrations[id]?.let { Image(painterResource(it), null, modifier, contentScale = ContentScale.Fit) }
 }
 @Composable fun Head(text: String) {
-    Text(text, fontSize = 32.sp, lineHeight = 35.sp, fontWeight = FontWeight.Bold, letterSpacing = (-1.4).sp, color = Ink)
+    Text(text, fontSize = 29.sp, lineHeight = 35.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.9).sp, color = Ink)
 }
 @Composable fun Body(text: String, bold: Boolean = false) {
     Text(text, color=if(bold) Ink else Muted, fontSize = 15.sp, lineHeight = 21.sp, fontWeight = if(bold) FontWeight.SemiBold else FontWeight.Normal)
 }
 @Composable fun Tag(text: String) {
-    Text(text, fontSize=12.sp, fontWeight=FontWeight.Bold, color=Blue)
+    Text(text, fontSize=12.sp, lineHeight=17.sp, letterSpacing=0.5.sp, fontWeight=FontWeight.Bold, color=Blue)
 }
 @Composable fun Panel(content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White)
@@ -90,13 +98,14 @@ private val illustrations=mapOf(
 }
 @Composable fun Act(text: String, action: String, primary: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     val src = remember { MutableInteractionSource() }
+    val haptic = LocalHapticFeedback.current
     val pressed by src.collectIsPressedAsState()
     val scale by animateFloatAsState(if(pressed && !LocalReducedMotion.current) 0.98f else 1f, tween(if(LocalReducedMotion.current) 0 else if(pressed) 95 else 160), label="Press")
-    Button(onClick=onClick, enabled=enabled, interactionSource=src,modifier=Modifier.fillMaxWidth().heightIn(min=54.dp).scale(scale),
+    Button(onClick={ if (primary) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); onClick() }, enabled=enabled, interactionSource=src,modifier=Modifier.fillMaxWidth().heightIn(min=54.dp).scale(scale),
         colors=ButtonDefaults.buttonColors(containerColor=if(primary) Blue else Color.White,contentColor=if(primary) Color.White else Ink),
         border=if(primary) null else BorderStroke(1.dp,Border), shape=RoundedCornerShape(16.dp),
         contentPadding=PaddingValues(start=18.dp,end=12.dp,top=7.dp,bottom=7.dp)) {
-        Text(text,Modifier.weight(1f),fontWeight=FontWeight.SemiBold,fontSize=16.sp)
+        Text(text,Modifier.weight(1f),fontWeight=FontWeight.Bold,fontSize=16.sp,lineHeight=21.sp)
         Art(action, Modifier.size(36.dp))
     }
 }
@@ -116,13 +125,67 @@ private val illustrations=mapOf(
         minLines=if(single) 1 else 2, enabled=enabled, shape=RoundedCornerShape(14.dp))
 }
 @Composable fun HomeHero() {
-    Head(tr("What if you had waited?", "조금 더 기다렸다면?"))
-    Box(Modifier.fillMaxWidth().height(178.dp).clip(RoundedCornerShape(22.dp)).background(Tinted)) {
-        Column(Modifier.align(Alignment.TopStart).padding(19.dp)) {
-            Text(tr("Same wallet.","같은 지갑,"),color=Blue,fontWeight=FontWeight.Bold,fontSize=15.sp)
-            Text(tr("Different decisions.","다른 선택."),color=Ink,fontWeight=FontWeight.SemiBold,fontSize=15.sp)
+    val reduced = LocalReducedMotion.current
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { visible = true }
+    val reveal by animateFloatAsState(if (visible || reduced) 1f else 0f,
+        tween(if (reduced) 0 else 550), label="Opening reveal")
+    BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Color(0xFF060D20))) {
+        val compact = maxWidth.value/LocalDensity.current.fontScale < 298f
+        val small = maxWidth.value/LocalDensity.current.fontScale < 350f
+        if (compact) {
+            Column {
+                Image(painterResource(R.drawable.ghost_crossroads),null,
+                    Modifier.fillMaxWidth().height(114.dp),contentScale=ContentScale.Crop,alignment=Alignment.CenterEnd)
+                Text(tr("Buy SOL now or wait?", "지금 살까, 기다릴까?"),Modifier.padding(18.dp),
+                    fontSize=24.sp,lineHeight=30.sp,color=Color.White,fontWeight=FontWeight.Bold)
+            }
+        } else {
+            Image(painterResource(R.drawable.ghost_crossroads),null,Modifier.matchParentSize()
+                .graphicsLayer { scaleX=1.035f-0.035f*reveal;scaleY=scaleX },
+                contentScale=ContentScale.Crop,alignment=Alignment.CenterEnd)
+            Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
+                0f to Color(0xff070d22),0.37f to Color(0xe6070d22),0.63f to Color.Transparent)))
+            Column(Modifier.fillMaxWidth(0.57f).heightIn(min=(maxWidth*0.54f).coerceIn(176.dp,258.dp))
+                .padding(start=18.dp,top=18.dp,bottom=18.dp),verticalArrangement=Arrangement.Center) {
+                Text(tr("SOL   /   60 SEC", "SOL   /   60초"),color=Color(0xff90eed7),
+                    fontSize=12.sp,lineHeight=16.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)
+                Spacer(Modifier.height(10.dp))
+                val size=if(small) 25.sp else 29.sp
+                Text(tr("Buy now?", "지금 살까?"),color=Color.White,fontSize=size,
+                    lineHeight=if(small) 30.sp else 34.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=(-0.8).sp)
+                Text(tr("Or wait?", "기다릴까?"),color=Color(0xffbcabff),fontSize=size,
+                    lineHeight=if(small) 30.sp else 34.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=(-0.8).sp)
+                Spacer(Modifier.height(13.dp))
+                Text(tr("Paper trading","모의 투자"),color=Color(0xffc6d5f6),fontSize=13.sp,lineHeight=18.sp,fontWeight=FontWeight.Medium)
+            }
         }
-        Art("ghost_hero",Modifier.align(Alignment.BottomEnd).width(195.dp).fillMaxHeight())
+    }
+}
+
+@Composable fun ExploreItem(icon:String, title:String, hint:String, tint:Color, onClick:()->Unit) {
+    Row(Modifier.fillMaxWidth().clickable(role=Role.Button,onClick=onClick)
+        .padding(horizontal=14.dp,vertical=13.dp),verticalAlignment=Alignment.CenterVertically) {
+        Box(Modifier.size(46.dp).background(tint,RoundedCornerShape(15.dp)),
+            contentAlignment=Alignment.Center) { Art(icon,Modifier.size(40.dp)) }
+        Column(Modifier.weight(1f).padding(horizontal=12.dp)) {
+            Text(title,fontSize=16.sp,lineHeight=21.sp,color=Ink,fontWeight=FontWeight.Bold)
+            Text(hint,fontSize=13.sp,lineHeight=18.sp,color=Muted)
+        }
+        Text("›",fontSize=24.sp,color=Muted)
+    }
+}
+
+@Composable fun BottomDestination(id:String,label:String,active:Boolean,modifier:Modifier,onClick:()->Unit) {
+    val strength by animateFloatAsState(if(active)1f else 0f,
+        tween(if(LocalReducedMotion.current)0 else 170),label="Selected section")
+    Column(modifier.clip(RoundedCornerShape(16.dp)).semantics { selected=active }
+        .clickable(role=Role.Tab,onClick=onClick).padding(vertical=5.dp),
+        horizontalAlignment=Alignment.CenterHorizontally) {
+        Box(Modifier.width(58.dp).height(31.dp).background(Tinted.copy(alpha=strength),RoundedCornerShape(18.dp)),
+            contentAlignment=Alignment.Center) { Art("nav_"+id,Modifier.size(27.dp)) }
+        Text(label,color=if(active) Blue else Muted,fontWeight=if(active) FontWeight.Bold else FontWeight.Medium,
+            fontSize=13.sp,lineHeight=18.sp)
     }
 }
 @Composable fun Stats(title:String, micros:String) {

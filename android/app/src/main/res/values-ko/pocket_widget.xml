@@ -1,6 +1,6 @@
 <resources>
-    <string name="pocket_widget_name">Ghost Wallet · 내 경기</string>
-    <string name="pocket_widget_description">최근 개인 서명 경기의 평가액 차이를 확인하고 경기를 엽니다.</string>
-    <string name="pocket_widget_empty">지갑으로 첫 경기 시작</string>
-    <string name="pocket_widget_hint">바로 살까, 하락을 기다릴까?</string>
+    <string name="pocket_widget_name">Ghost Wallet · 내 고스트</string>
+    <string name="pocket_widget_description">진행 중인 경기를 이어가거나 최근 저장한 시세로 모의 전략 성과를 확인하세요.</string>
+    <string name="pocket_widget_empty">나의 고스트</string>
+    <string name="pocket_widget_hint">다른 선택도 비교해 보세요</string>
 </resources>

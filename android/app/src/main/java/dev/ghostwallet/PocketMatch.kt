@@ -20,6 +20,7 @@ object PocketMatch {
     private const val ORDERS = "https://api.jup.ag/swap/v2/order?inputMint=$USDC&outputMint=$SOL&amount="
     private const val REFERENCE = "https://api.coingecko.com/api/v3/simple/price?ids=solana%2Cusd-coin&vs_currencies=usd&include_last_updated_at=true&precision=full"
     private const val ROUND_MS = 60_000L
+    private const val CURRENT_RULES = 2
     private const val MAX_MARK_AGE_MS = 120_000L
     private const val STARTING_SOL = 4_000_000_000L
     private const val STARTING_USDC = 400_000_000L
@@ -29,7 +30,7 @@ object PocketMatch {
         require(address.length in 32..44 && decode58(address).size == 32) { "Invalid wallet address." }
         require(dipBps in 1L..9999L && amountMicros in supportedAmounts) { "Invalid first match rules." }
         val row = JSONObject()
-            .put("schema", 1).put("id", UUID.randomUUID().toString()).put("created", System.currentTimeMillis())
+            .put("schema", CURRENT_RULES).put("id", UUID.randomUUID().toString()).put("created", System.currentTimeMillis())
             .put("kind", "pocket").put("address", address).put("thresholdB", dipBps)
             .put("orderMicros", amountMicros.toString()).put("phase", "awaiting_open")
             .put("observations", JSONArray()).put("verified", false)
@@ -40,11 +41,13 @@ object PocketMatch {
     }
 
     private fun message(row: JSONObject): String = listOf(
-        "Ghost Wallet | Private paper match v1",
+        "Ghost Wallet | Private paper match v${row.getInt("schema")}",
         "A buys ${fixed(row.getString("orderMicros"))} USDC of SOL at open.",
         "B buys once if the closing mark is at least ${fixed(row.getLong("thresholdB").toString(), 2)}% below open.",
         "Each starts with 4 SOL + 400 USDC in practice assets.",
-        "Close at the next fresh observation sampled after 60 seconds.",
+        // Keep the exact original bytes for existing signed v1 receipts.
+        if (row.getInt("schema") == 1) "Close at the next fresh observation sampled after 60 seconds."
+        else "Wait 60 seconds. Close on the next fresh market observation at least 60 seconds after the opening observation. For a CoinGecko ratio, each USD feed must advance at least 60 seconds.",
         "Use GeckoTerminal SOL/USDC pool trades, or fresh CoinGecko SOL/USD and USDC/USD if the pool is unavailable at open. Keep that price source for both marks. Jupiter exact-input quotes. No funds move.",
         "Solana wallet: ${row.getString("address")}",
         "Local match: ${row.getString("id")}",
@@ -52,7 +55,7 @@ object PocketMatch {
     ).joinToString("\n")
 
     private fun verify(row: JSONObject, signatureBase64: String) {
-        require(row.getInt("schema") == 1 && row.getString("kind") == "pocket")
+        require(row.getInt("schema") in 1..CURRENT_RULES && row.getString("kind") == "pocket")
         require(row.getLong("thresholdB") in 1..9999 && row.getLong("orderMicros") in supportedAmounts)
         val bytes = message(row).toByteArray(Charsets.UTF_8)
         require(row.getString("message") == String(bytes, Charsets.UTF_8)) { "Signed rules do not match." }
@@ -196,13 +199,20 @@ object PocketMatch {
         val marketSource = if (freshPool != null) "geckoterminal" else "coingecko"
         val sourceUrl = if (freshPool != null) "https://www.geckoterminal.com/solana/pools/$POOL" else "https://www.coingecko.com/en/api"
         if (first != null) {
-            val repeated = trade.id == first.getString("observationId") ||
-                trade.observed <= Instant.parse(first.getString("observedUtc")).toEpochMilli()
-            val oldReference = first.getJSONObject("crossCheck")
-            val reusedLeg = marketSource == "coingecko" && listOf("solObservedUtc", "usdcObservedUtc").any {
-                Instant.parse(reference.getString(it)) <= Instant.parse(oldReference.getString(it))
-            }
-            if (repeated || reusedLeg) return retry(row, "market_unchanged", refReceived)
+            require(pinned == marketSource) { "The price source changed during the match." }
+            // The poll clock and the provider clock are independent. A fresh, new
+            // trade returned after a minute can still be only 49s past the open.
+            val markGap = trade.observed - Instant.parse(first.getString("observedUtc")).toEpochMilli()
+            val shortestGap = if (marketSource == "coingecko") {
+                val old = first.getJSONObject("crossCheck")
+                fun legGap(field: String) = Instant.parse(reference.getString(field)).toEpochMilli() -
+                    Instant.parse(old.getString(field)).toEpochMilli()
+                minOf(markGap, legGap("solObservedUtc"), legGap("usdcObservedUtc"))
+            } else markGap
+            if (trade.id == first.getString("observationId") || shortestGap <= 0L)
+                return retry(row, "market_unchanged", refReceived)
+            if (row.getInt("schema") >= 2 && shortestGap < ROUND_MS)
+                return retry(row, "market_too_soon", refReceived)
         }
         val bBuys = first != null && crossed(first.getString("priceMicros").toBigInteger(),
             first.getString("priceMicros").toBigInteger(), trade.mark.toBigInteger(), row.getLong("thresholdB"))

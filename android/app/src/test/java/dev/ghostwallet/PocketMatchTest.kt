@@ -56,17 +56,123 @@ class PocketMatchTest {
 
     @Test fun checksRealDetachedSignatureAndEverySignedRule() {
         val draft = PocketMatch.create(address)
+        assertEquals(2, draft.getInt("schema"))
+        assertTrue(draft.getString("message").startsWith("Ghost Wallet | Private paper match v2\n"))
+        assertTrue(draft.getString("message").contains("at least 60 seconds after the opening observation"))
         val signature = sign(draft)
         val checked = PocketMatch.verifyAndSign(draft, signature)
         assertTrue(checked.getBoolean("verified"))
         assertFalse(draft.getBoolean("verified"))
         assertEquals(sha(draft.getString("message")), checked.getString("commitment"))
         assertThrows(Exception::class.java) { PocketMatch.verifyAndSign(draft, Base64.getEncoder().encodeToString(ByteArray(64))) }
-        for ((field, value) in mapOf("thresholdB" to 500, "orderMicros" to "10000000", "id" to "changed")) {
+        for ((field, value) in mapOf("thresholdB" to 500, "orderMicros" to "10000000", "id" to "changed", "schema" to 1)) {
             val tampered = JSONObject(draft.toString()).put(field, value)
             assertThrows(Exception::class.java) { PocketMatch.verifyAndSign(tampered, signature) }
         }
         assertThrows(Exception::class.java) { PocketMatch.verifyAndSign(PocketMatch.create(address), signature) }
+    }
+
+    @Test fun archivedV1SignatureKeepsItsOriginalTerms() = runBlocking {
+        val draft = PocketMatch.create(address).put("schema", 1)
+        val original = listOf(
+            "Ghost Wallet | Private paper match v1",
+            "A buys 20 USDC of SOL at open.",
+            "B buys once if the closing mark is at least 0.5% below open.",
+            "Each starts with 4 SOL + 400 USDC in practice assets.",
+            "Close at the next fresh observation sampled after 60 seconds.",
+            "Use GeckoTerminal SOL/USDC pool trades, or fresh CoinGecko SOL/USD and USDC/USD if the pool is unavailable at open. Keep that price source for both marks. Jupiter exact-input quotes. No funds move.",
+            "Solana wallet: $address",
+            "Local match: ${draft.getString("id")}",
+            "Created: ${Instant.ofEpochMilli(draft.getLong("created"))}"
+        ).joinToString("\n")
+        draft.put("message", original)
+        val v1 = PocketMatch.verifyAndSign(draft, sign(draft))
+        val first = PocketMatch.advance(v1, { start }) { url ->
+            when {
+                url.contains("geckoterminal") -> response(start, "57.739766")
+                url.contains("coingecko") -> reference(start, start, "57.727432")
+                else -> quote("346371120")
+            }
+        }
+        val last = PocketMatch.advance(first, { start + 60_000L }) { url ->
+            if (url.contains("geckoterminal")) response(start + 49_000L, "57.757737")
+            else reference(start + 49_000L, start + 49_000L, "57.737254")
+        }
+        assertEquals("ended", last.getString("phase"))
+        assertEquals("5612", last.getJSONArray("observations").getJSONObject(1).getString("gapMicros"))
+        assertEquals(original, last.getString("message"))
+        assertEquals(last.toString(), PocketMatch.advance(last, { start + 180_000L }) { error("Archived") }.toString())
+    }
+
+    @Test fun poolRequiresBothLocalWaitAndMarketMinuteBeforeSettlement() = runBlocking {
+        val first = open()
+        val openAt = start - 5_000L
+        var networkCalls = 0
+        PocketMatch.advance(first, { start + 59_999L }) { networkCalls++; error("Too soon") }
+        assertEquals(0, networkCalls)
+        for (seconds in listOf(0, 49, 59, 60, 61)) {
+            val observed = openAt + seconds * 1_000L
+            var quotes = 0
+            val result = PocketMatch.advance(first, { start + 60_000L }) { url ->
+                when {
+                    url.contains("geckoterminal") -> response(observed, "48")
+                    url.contains("coingecko") -> reference(observed, observed, "48")
+                    else -> { quotes++; quote("410000000") }
+                }
+            }
+            if (seconds < 60) {
+                assertEquals("running", result.getString("phase"))
+                assertEquals(if (seconds == 0) "market_unchanged" else "market_too_soon", result.getString("note"))
+                assertEquals(first.getJSONArray("observations").toString(), result.getJSONArray("observations").toString())
+                assertEquals(0, quotes)
+            } else {
+                assertEquals("ended", result.getString("phase"))
+                assertEquals(2, result.getJSONArray("observations").length())
+                assertEquals(1, quotes)
+            }
+        }
+    }
+
+    @Test fun bothCoinGeckoLegsMustAdvanceByOneMinuteIndividually() = runBlocking {
+        // Each newer leg can fall short while the minimum of the two timestamps
+        // still advances a whole minute. Exercise both orderings.
+        for (solIsNewer in listOf(false, true)) {
+            fun pair(a: Long, b: Long) = if (solIsNewer) reference(b, a) else reference(a, b)
+            val first = PocketMatch.advance(signed(), { start }) { url ->
+                when {
+                    url.contains("geckoterminal") -> throw ServiceError(429, "busy")
+                    url.contains("coingecko") -> pair(start - 15_000L, start)
+                    else -> quote("400000000")
+                }
+            }
+            for (seconds in listOf(49, 59, 60)) {
+                val result = PocketMatch.advance(first, { start + 60_000L }) { url ->
+                    assertTrue(url.contains("coingecko"))
+                    pair(start + 45_000L, start + seconds * 1_000L)
+                }
+                assertEquals(if (seconds < 60) "market_too_soon" else "finished", result.getString("note"))
+            }
+        }
+    }
+
+    @Test fun retryResumesOnceAtItsDeadlineWithoutSigningAgain() = runBlocking {
+        val first = open()
+        for ((status, pause) in listOf(503 to 15_000L, 429 to 60_000L)) {
+            val attempt = start + 60_000L
+            val failed = PocketMatch.advance(first, { attempt }) { throw ServiceError(status, "unavailable") }
+            assertEquals(attempt + pause, failed.getLong("retryAt"))
+            var calls = 0
+            PocketMatch.advance(failed, { attempt + pause - 1 }) { calls++; error("Early") }
+            assertEquals(0, calls)
+            val end = PocketMatch.advance(failed, { attempt + pause }) { url ->
+                calls++
+                if (url.contains("geckoterminal")) response(attempt, "50") else reference(attempt, attempt)
+            }
+            assertEquals(2, calls)
+            assertEquals("ended", end.getString("phase"))
+            assertEquals(first.getString("signature"), end.getString("signature"))
+            assertEquals(first.getString("id"), end.getString("id"))
+        }
     }
 
     @Test fun buysAtOpeningAndComparesLaterMarkWithoutCallingRouterAgain() = runBlocking {

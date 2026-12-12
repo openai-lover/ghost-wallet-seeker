@@ -1,45 +1,117 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:11.000
-Would buying SOL now beat waiting for a dip? Ghost Wallet tests both decisions with the same starting balance. I open Start a wallet match.
+00:00:00.000 --> 00:00:02.467
+What if you bought right now?
 
 2
-00:00:11.000 --> 00:00:25.000
-Both ghosts start with four SOL and four hundred simulated USDC. A buys twenty USDC of SOL at the opening price. B waits for the chosen dip.
+00:00:02.467 --> 00:00:04.000
+What if you waited?
 
 3
-00:00:25.000 --> 00:00:43.000
-The official test wallet recognizes the public Ghost Wallet domain. Its status reads verification successful. I approve the connection and sign the simulation message. The app verifies the returned signature.
+00:00:04.000 --> 00:00:06.667
+Ghost Wallet lets you try both decisions
 
 4
-00:00:43.000 --> 00:00:53.000
-Back in Ghost Wallet, the phone saves the signed match. Both ghosts use practice funds. The app waits for the first usable market observation.
+00:00:06.667 --> 00:00:08.500
+with the same starting balance.
 
 5
-00:00:53.000 --> 00:01:07.000
-At the opening observation, A spent twenty simulated USDC for about zero point three seven SOL. B waited. The screen shows the pool price, the CoinGecko reference, and the Jupiter quote.
+00:00:08.500 --> 00:00:11.700
+Change one rule and try again.
 
 6
-00:01:07.000 --> 00:01:23.000
-In this signed match, A finished less than one cent ahead. B's half percent entry threshold never triggered. Both ghosts held at the closing observation.
+00:00:11.740 --> 00:00:13.480
+[Dip hunter 3% · Patient ghost 5%]
 
 7
-00:01:23.000 --> 00:01:32.000
-A finished zero point zero zero eight nine two seven USDC ahead. The card displays each closing balance to four decimal places.
+00:00:13.600 --> 00:00:16.333
+Find the decision
+that changed the outcome.
 
 8
-00:01:32.000 --> 00:01:44.000
-The pool price rose from fifty four point zero four zero to fifty four point zero four five USDC per SOL. The two observations were sixty three seconds apart.
+00:00:16.400 --> 00:00:18.450
+[Hold, keep cash or buy the dip?]
 
 9
-00:01:44.000 --> 00:01:59.000
-In this separate Seeker test, the installed model reads a new sentence in airplane mode. The requested drop is six point three five percent, with a twenty USDC budget.
+00:00:18.500 --> 00:00:21.400
+Two ghosts get identical practice funds.
 
 10
-00:01:59.000 --> 00:02:13.000
-This recorded match uses GeckoTerminal observations and Jupiter quotes. A bought at the open. B waited. At the next valuation, the gap narrowed by just over ten cents.
+00:00:21.400 --> 00:00:23.967
+Blue buys twenty dollars of SOL.
 
 11
-00:02:13.000 --> 00:02:24.000
-Install the APK, open Start a wallet match, and approve the message in a compatible Solana wallet. Keep the app online for market observations.
+00:00:23.967 --> 00:00:26.800
+Purple waits for a half percent drop
+at the close.
+
+12
+00:00:26.800 --> 00:00:29.100
+Connect your wallet and sign the rules.
+
+13
+00:00:29.133 --> 00:00:31.633
+Watch the test wallet verify our app.
+
+14
+00:00:31.667 --> 00:00:34.133
+One signature locks in the decision.
+
+15
+00:00:34.133 --> 00:00:35.500
+No money moves.
+
+16
+00:00:35.500 --> 00:00:38.733
+The clock starts with a real pool trade.
+
+17
+00:00:38.733 --> 00:00:41.033
+We check the price
+against a second source,
+
+18
+00:00:41.033 --> 00:00:44.300
+then get a quote for exactly twenty USDC.
+
+19
+00:00:45.200 --> 00:00:48.470
+[Purple wins by 0.013601 USDC.]
+
+20
+00:00:48.500 --> 00:00:50.970
+[68 seconds between price samples.]
+
+21
+00:00:51.000 --> 00:00:53.300
+Replay the same market.
+
+22
+00:00:54.000 --> 00:00:55.733
+Now look at this phone.
+
+23
+00:00:55.830 --> 00:00:58.210
+[Weekly report and reminder]
+
+24
+00:00:58.250 --> 00:01:00.400
+[Share a card or send the rule.]
+
+25
+00:01:00.500 --> 00:01:03.467
+Next time you wonder
+if you bought too soon,
+
+26
+00:01:03.467 --> 00:01:05.500
+race both choices.
+
+27
+00:01:05.500 --> 00:01:06.800
+Ghost Wallet.
+
+28
+00:01:06.800 --> 00:01:10.000
+Same wallet. Different decisions.

@@ -12,8 +12,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 To reproduce a signed release, supply your own PKCS#12 signing identity. Keep the keystore outside this repository. The example uses the key alias `ghost`. Subsequent installs over an existing package require the same signing key.
 
 ```sh
-keytool -genkeypair -keystore ../ghost-private.p12 -storetype PKCS12 -alias ghost -keyalg RSA -keysize 3072 -validity 7300
-export GHOST_SIGNING_STORE="$PWD/../ghost-private.p12"
+keytool -genkeypair -keystore "$HOME/ghost-private.p12" -storetype PKCS12 -alias ghost -keyalg RSA -keysize 3072 -validity 7300
+export GHOST_SIGNING_STORE="$HOME/ghost-private.p12"
 read -rs GHOST_SIGNING_PASSWORD
 export GHOST_SIGNING_PASSWORD
 ./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
@@ -33,7 +33,7 @@ npx solana-mobile@latest create ghost-template --template kotlin-compose-minimal
 
 The upstream path is [solana-mobile/templates/mobile/kotlin-compose-minimal](https://github.com/solana-mobile/templates/tree/2818bb5fe76bdac628b325e3b2c6c457d7d3449e/mobile/kotlin-compose-minimal). The generated version catalog's Git blob hash was checked against upstream and matched `4582226a6430664500ff6c95a2e2aa16542d5ecc`.
 
-The generated template was configured for Gradle 9.7.1, Android Gradle Plugin 9.3.2, SDK 37 and Seeker Connect 0.2.0. This build adapts the scaffold to the installed SDK 36 and directly uses the official Kotlin MWA client for Devnet signing and memo submission. Runtime resolution is pinned in `app/gradle.lockfile`. The primary build versions are Gradle 8.13, Android Gradle Plugin 8.11.1, Kotlin 2.1.10, Compose BOM 2025.09.01 and Mobile Wallet Adapter 2.0.3.
+The generated template was configured for Gradle 9.7.1, Android Gradle Plugin 9.3.2, SDK 37 and Seeker Connect 0.2.0. This build adapts the scaffold to the installed SDK 36 and uses the official Kotlin MWA client for Mainnet off-chain signatures and the optional Devnet league. Runtime resolution is pinned in `app/gradle.lockfile`. The primary build versions are Gradle 8.13, Android Gradle Plugin 8.11.1, Kotlin 2.1.10, Compose BOM 2025.09.01 and Mobile Wallet Adapter 2.0.3.
 
 ## Judge path
 

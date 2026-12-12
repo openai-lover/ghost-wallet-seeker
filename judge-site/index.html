@@ -3,46 +3,229 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fb">
-  <meta name="description" content="Try two Solana trading decisions from the same simulated balance. Sign a private match on your Android phone and find out what waiting changed.">
+  <meta name="theme-color" content="#03091e">
+  <meta name="description" content="What if you had held SOL? Compare your paper trades with up to eight dip rules, revisit your choices each week and share a strategy with a friend.">
+  <meta property="og:title" content="Ghost Wallet · Every decision creates a ghost.">
+  <meta property="og:description" content="Replay a SOL decision, see what another choice was worth and share the rule. No funds move.">
+  <meta property="og:image" content="https://ghost-wallet-seeker.vercel.app/crossroads.png">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="stylesheet" href="/site.css">
-  <title>Ghost Wallet · Buy now or wait?</title>
+  <title>Ghost Wallet · Every decision creates a ghost.</title>
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="/"><img src="/icon.png" width="40" height="40" alt="">Ghost Wallet</a>
-      <a class="source" href="https://github.com/openai-lover/ghost-wallet-seeker">Source code <span aria-hidden="true">↗</span></a>
-    </header>
-    <main>
-      <section class="hero" aria-labelledby="headline">
+  <header class="wrap topbar">
+    <a class="brand" href="/"><img src="/icon.png" width="36" height="36" alt="">Ghost Wallet</a>
+    <nav aria-label="Main"><a href="#replay">Try a replay</a><a href="#download">Get the app</a></nav>
+  </header>
+  <main>
+    <section id="invitation" class="wrap receipt" aria-labelledby="invite-title" hidden>
+      <p class="eyebrow">Shared ghost <span> / </span> SOL</p>
+      <h2 id="invite-title">Check the link</h2>
+      <p id="invite-body">This rule link is incomplete or invalid. Ask the sender to copy it again.</p>
+      <div class="actions">
+        <a class="primary" id="open-app" hidden>Preview in Ghost Wallet <span aria-hidden="true">↗</span></a>
+        <a class="secondary" id="try-rule" href="#replay" hidden>Test the rule below</a>
+        <a class="secondary" href="/GhostWallet-0.4.0-release.apk" download>Get Android APK <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap stage">
+        <div class="scene" aria-hidden="true"><img src="/crossroads.png" fetchpriority="high" width="1672" height="941" alt=""></div>
         <div class="intro">
-          <p class="platform">Solana Seeker · Native Android</p>
-          <h1 id="headline">What if you<br>had waited?</h1>
-          <p class="lead">Give two ghosts the same simulated balance. One buys SOL now. The other waits for a dip. See what the next minute changes.</p>
+          <p class="eyebrow">Solana Seeker <span> / </span> Android</p>
+          <h1 id="headline">Every decision<br>creates <em>a ghost.</em></h1>
+          <p class="lead">What if you’d held SOL? Keep a paper portfolio of the trades you almost made. Check it next week and share the rule that won.</p>
           <div class="actions">
-            <a class="primary" href="https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/GhostWallet-0.2.0-release.apk">Install the APK <span aria-hidden="true">↓</span></a>
-            <a class="secondary" href="/watch.html">Watch the demo <span aria-hidden="true">→</span></a>
+            <a class="primary" href="/watch.html"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 3a1 1 0 011.5-.87l12 7a1 1 0 010 1.74l-12 7A1 1 0 014 17Z"/></svg>Watch demo <span class="runtime">1:10</span></a>
+            <a class="secondary" href="/GhostWallet-0.4.0-release.apk" download>Get APK <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="requirements">Android 9+ · Arm64 or x86-64 · Version 0.2.0</p>
+          <p class="fine">v0.4.0 &nbsp;·&nbsp; Simulated trades &nbsp;·&nbsp; No funds move</p>
         </div>
-        <div class="art"><img src="/ghosts.webp" width="448" height="448" alt="Two porcelain ghosts following different paths from the same starting point."></div>
-      </section>
-      <section class="guide" aria-labelledby="first-match">
-        <h2 id="first-match">Your first wallet match</h2>
-        <ol class="steps">
-          <li><h3>Choose a rule</h3><p>Open <strong>Start a wallet match</strong>. Keep the default dip or choose how far SOL must drop before the second ghost buys.</p></li>
-          <li><h3>Sign on your phone</h3><p>Approve the simulation message in a compatible Solana mobile wallet. The signature commits your rules. Your funds stay in place.</p></li>
-          <li><h3>Read the result</h3><p>Keep the app open for the closing observation. Compare the two actions and the gap in USDC. Change the dip for a rematch.</p></li>
-        </ol>
-        <p class="scope">The first match is private and verified on your phone. Live observations need internet. Competitive rankings use a separate judge service.</p>
-      </section>
-    </main>
-    <footer>
-      <p>Powered by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>. On-chain data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a>. Simulated fills use <a href="https://developers.jup.ag/docs/swap">Jupiter</a> quotes.</p>
-      <a href="https://github.com/openai-lover/ghost-wallet-seeker/releases/tag/v0.2.0">Release files <span aria-hidden="true">↗</span></a>
-    </footer>
-  </div>
+      </div>
+    </section>
+
+    <section class="wrap feature" id="replay" aria-labelledby="challenge">
+      <div class="story">
+        <p class="eyebrow">Interactive replay <span> / </span> 5 Dec 2026</p>
+        <h2 id="challenge">How long would<br>you wait?</h2>
+        <p class="copy">You kept 1,000 USDC in cash. One ghost bought SOL right away. A second waited for a dip. Give it a rule and step through four recorded prices.</p>
+        <div class="controls" hidden>
+          <fieldset id="thresholds">
+            <legend>Buy once SOL falls by…</legend>
+            <div class="choices">
+              <label><input type="radio" name="dip" value="25"><span>0.25%</span></label>
+              <label><input type="radio" name="dip" value="50" checked><span>0.50%</span></label>
+              <label><input type="radio" name="dip" value="52"><span>0.52%</span></label>
+              <label><input type="radio" name="dip" value="100"><span>1.00%</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <p id="verdict" aria-live="polite">Waiting for a 0.50% dip finished 5.17 USDC ahead of buying at the start.</p>
+        <div class="controls share-row" hidden>
+          <button id="share-rule" class="secondary" type="button">Copy rule link</button>
+          <span id="status" role="status">Only the dip percentage is shared.</span>
+          <input id="manual-copy" aria-label="Select and copy the rule link" type="text" readonly hidden>
+        </div>
+      </div>
+      <div class="receipt">
+        <div class="receipt-head"><span>SOL / USDC</span><span class="subtle" id="moment">14:33:49 UTC</span></div>
+        <div class="quote"><strong id="price">56.080419</strong><span id="change">−0.46%</span></div>
+        <svg class="spark" viewBox="0 0 480 112" role="img" aria-label="Four SOL price samples in sequence. The second fell by 0.516%, then prices recovered slightly.">
+          <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#a3cfff" stop-opacity=".24"/><stop offset="1" stop-color="#a3cfff" stop-opacity="0"/></linearGradient></defs>
+          <path d="M12 14 164 94 316 59.12 468 84.66V112H12Z" fill="url(#fade)"/>
+          <path d="M12 14 164 94 316 59.12 468 84.66" stroke="#97cbff" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+          <path id="gate" d="M0 91.49H480" stroke="#dcb6ff" stroke-width="2" stroke-dasharray="3 4"/>
+          <g fill="#9bccff"><circle cx="12" cy="14" r="5"/><circle cx="164" cy="94" r="5"/><circle cx="316" cy="59.12" r="5"/><circle cx="468" cy="84.66" r="5"/></g>
+          <circle id="pointer" cx="468" cy="84.66" r="9" stroke="#e6f6ff" fill="#3868a4" stroke-width="3"/>
+        </svg>
+        <div class="target"><span id="trigger">Buy at or below 56.055593</span><span id="fill">Bought at sample 2</span></div>
+        <fieldset class="controls" id="samples" hidden>
+          <legend>View a saved price</legend>
+          <div class="choices">
+            <label><input type="radio" name="mark" value="0"><span>Open</span></label>
+            <label><input type="radio" name="mark" value="1"><span>2</span></label>
+            <label><input type="radio" name="mark" value="2"><span>3</span></label>
+            <label><input type="radio" name="mark" value="3" checked><span>Close</span></label>
+          </div>
+        </fieldset>
+        <dl class="standings" aria-live="polite">
+          <div><dt>You · Cash</dt><dd>1,000.00</dd></div>
+          <div><dt>Buy &amp; hold</dt><dd id="hold">995.44</dd></div>
+          <div><dt id="dip-label">Buy the 0.50% dip</dt><dd id="dip">1,000.61</dd></div>
+        </dl>
+        <p class="sources">Paper USDC · First qualifying sample only · No fees or fills between samples. On-chain data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a>. <a href="https://github.com/openai-lover/ghost-wallet-seeker/blob/main/android/app/src/main/assets/market-replay.json">See the recorded prices ↗</a></p>
+      </div>
+    </section>
+
+    <section class="wrap guide" aria-labelledby="first-match">
+      <p class="eyebrow">Ghost portfolio <span> / </span> Android 0.4.0</p>
+      <h2 id="first-match">Give your next “what if” a week.</h2>
+      <ol class="steps">
+        <li><h3>Pick a starting point</h3><p>Choose <b>Create my portfolio</b> to start at the current SOL price. Already sold? Replay a supported public SOL-to-USDC sale to see what holding would be worth.</p></li>
+        <li><h3>Try another decision</h3><p>Tap <b>You</b> to make a paper trade. Add up to eight dip rules with <b>+ New ghost</b>. Each ghost uses the same starting budget and saved prices.</p></li>
+        <li><h3>Come back and compare</h3><p>Turn on <b>Weekly check-in</b> or pin the widget. Refresh prices, open <b>Weekly report</b> and share a return card or a link to just the rule.</p></li>
+      </ol>
+      <p class="sources">Powered by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> · On-chain data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a>. The report compares your latest saved price with a sample seven to eight days earlier. Until then, you’ll see changes since you started. Paper trades skip fees and slippage.</p>
+      <details id="record">
+        <summary>Inside the signed Seeker match · 68 seconds</summary>
+        <p>Select <b>Start a wallet match</b> to sign the rules with a Solana wallet. Ghost Wallet verifies the message on your device. The phone waits at least 60 seconds and requires a full minute between market observations. An empty wallet works.</p>
+        <p>On 12 Dec 2026, Ghost Wallet 0.4.0 verified one Ed25519 rules signature from Solana Mobile Fake Wallet on a Seeker. Over 68 seconds, SOL moved from 58.078174 to 58.052211 USDC. Ghost A’s simulated 20 USDC purchase was worth 19.986399 at the close. Ghost B waited for a 0.50% drop and kept the cash, finishing 0.013601 USDC ahead.</p>
+        <p><a href="/watch.html">Watch the signature and result ↗</a> · Opening quote from <a href="https://developers.jup.ag/docs/swap">Jupiter</a> · <a href="https://github.com/solana-mobile/mobile-wallet-adapter/releases/tag/v2.2.1">Mobile Wallet Adapter test wallet ↗</a></p>
+      </details>
+    </section>
+
+    <section class="wrap guide" id="download" aria-labelledby="install-title">
+      <p class="eyebrow">Download <span> / </span> v0.4.0</p>
+      <h2 id="install-title">Start your ghost portfolio.</h2>
+      <div class="install">
+        <a class="primary" href="/GhostWallet-0.4.0-release.apk" download>Download Android APK <span aria-hidden="true">↓</span></a>
+        <p>Android 9+ · ARM64 or x86-64 · Internet for price updates<br>No wallet needed for the paper portfolio.</p>
+      </div>
+      <nav class="files" aria-label="Release materials">
+        <a href="/watch.html#seeker">Seeker screenshots ↗</a>
+        <a href="/GhostWallet-0.4.0-release.apk.sha256" download>APK SHA-256 ↓</a>
+        <a href="/GhostWallet-0.4.0-source.zip" download>Exact v0.4.0 source ZIP ↓</a>
+        <a href="https://github.com/openai-lover/ghost-wallet-seeker">GitHub · 0.4.0 source ↗</a>
+        <a href="https://youtu.be/ElM-gij2DfU">YouTube ↗</a>
+      </nav>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Ghost Wallet · v0.3.0 archive</span>
+    <nav aria-label="Earlier release">
+      <a href="https://youtu.be/0F8NYORm3KQ">Earlier demo ↗</a>
+      <a href="/GhostWallet-0.3.0-release.apk" download>APK ↓</a>
+      <a href="/GhostWallet-0.3.0-release.apk.sha256" download>SHA-256 ↓</a>
+      <a href="/GhostWallet-0.3.0-source.zip" download>Source ZIP ↓</a>
+    </nav>
+  </footer>
+  <script>
+    (() => {
+      const node = id => document.getElementById(id)
+      // Four ordered market marks from assets/market-replay.json. Like GhostBook,
+      // keep lamports, micro-USDC, and the fraction left after buying whole lamports.
+      const prices = [56337280n, 56046468n, 56173259n, 56080419n]
+      const times = ['14:30:00', '14:30:36', '14:32:41', '14:33:49']
+      const budget = 1000000000n, unit = 1000000000n
+      const coins = budget * unit
+      function value(entry, mark) {
+        if (entry === -1) return budget
+        return (coins / prices[entry] * prices[mark] + coins % prices[entry]) / unit
+      }
+      const price = n => (Number(n) / 1e6).toFixed(6)
+      const fmt = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      const usdc = n => fmt.format(Number(n) / 1e6)
+      const pct = bps => (bps / 100).toFixed(2) + '%'
+      const path = '/share/ghost'
+      const host = 'ghost-wallet-seeker.vercel.app'
+      const url = bps => 'https://' + host + path + '?dip=' + bps
+      const rule = () => Number(node('thresholds').querySelector('input:checked').value)
+      const clearCopy = () => {
+        node('manual-copy').hidden = true
+        node('status').textContent = 'Only the dip percentage is shared.'
+      }
+      function replay() {
+        const bps = rule()
+        const step = Number(node('samples').querySelector('input:checked').value)
+        const open = prices[0], last = prices[step]
+        const gate = open * BigInt(10000 - bps) / 10000n
+        const hit = prices.findIndex((p, i) => i > 0 && i <= step && p <= gate)
+        const hold = value(0, step), wait = value(hit, step)
+        const y = p => (14 + Number(open - p) * 80 / Number(open - prices[1])).toFixed(2)
+        node('price').textContent = price(last)
+        node('moment').textContent = times[step] + ' UTC'
+        node('change').textContent = (Number(last - open) / Number(open) * 100).toFixed(2).replace('-', '−') + '%'
+        node('trigger').textContent = 'Buy at or below ' + price(gate)
+        node('pointer').setAttribute('cx', String(12 + 152 * step))
+        node('pointer').setAttribute('cy', y(last))
+        node('gate').setAttribute('d', Number(y(gate)) < 112 ? 'M0 ' + y(gate) + 'H480' : '')
+        node('fill').textContent = hit === -1 ? 'Still in cash' : 'Bought at sample ' + (hit + 1)
+        node('dip-label').textContent = 'Buy the ' + pct(bps) + ' dip'
+        node('hold').textContent = usdc(hold)
+        node('dip').textContent = usdc(wait)
+        node('verdict').textContent = step === 0
+          ? 'All three start with 1,000 USDC. Select sample 2 to see the first price move.'
+          : hit === -1
+            ? 'The ' + pct(bps) + ' rule kept the cash. That’s ' + usdc(budget - hold) + ' USDC ahead of buying at the start.'
+            : 'The ' + pct(bps) + ' ghost bought at ' + price(prices[hit]) + '. It’s ' + usdc(wait - hold) + ' USDC ahead of buying at the start.'
+        clearCopy()
+      }
+      if (location.pathname === path) {
+        node('invitation').hidden = false
+        const match = /^\?dip=([1-9][0-9]{0,3})$/.exec(location.search)
+        if (match && !location.hash) {
+          const bps = Number(match[1])
+          node('invite-title').textContent = 'Buy SOL after a ' + pct(bps) + ' drop.'
+          node('invite-body').textContent = 'This shared paper rule includes only the dip percentage. On Android, reopen the link after installing and review the rule before saving. Or tap Create my portfolio or + New ghost and enter ' + pct(bps) + ' as the drop.'
+          node('open-app').href = 'intent://' + host + path + '?dip=' + bps + '#Intent;scheme=https;package=dev.ghostwallet;end'
+          node('open-app').hidden = !/Android/i.test(navigator.userAgent)
+          node('try-rule').hidden = false
+          const options = node('thresholds').querySelectorAll('input')
+          const selected = Array.from(options).find(input => Number(input.value) === bps) || options[0]
+          selected.value = String(bps)
+          selected.nextElementSibling.textContent = pct(bps)
+          selected.checked = true
+          node('try-rule').addEventListener('click', () => { selected.checked = true; replay() })
+        }
+      }
+      node('share-rule').addEventListener('click', async () => {
+        const link = url(rule())
+        try {
+          await navigator.clipboard.writeText(link)
+          node('status').textContent = 'Rule link copied.'
+        } catch {
+          const input = node('manual-copy')
+          input.value = link
+          input.hidden = false
+          input.select()
+          node('status').textContent = 'Copy the selected link.'
+        }
+      })
+      node('thresholds').addEventListener('change', replay)
+      node('samples').addEventListener('change', replay)
+      replay()
+      document.querySelectorAll('.controls').forEach(section => { section.hidden = false })
+    })()
+  </script>
 </body>
 </html>

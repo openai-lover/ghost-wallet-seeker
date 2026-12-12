@@ -3,34 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fb">
+  <meta name="theme-color" content="#03091e">
+  <meta name="description" content="Watch Ghost Wallet compare a paper SOL trade with holding, staying in cash and waiting for a dip. English demo and transcript.">
+  <meta property="og:title" content="Ghost Wallet · What if you’d held SOL?">
+  <meta property="og:image" content="https://ghost-wallet-seeker.vercel.app/demo-poster.jpg">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="stylesheet" href="/site.css">
   <title>Watch the demo · Ghost Wallet</title>
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="/"><img src="/icon.png" width="40" height="40" alt="">Ghost Wallet</a>
-      <a class="source" href="https://github.com/openai-lover/ghost-wallet-seeker/releases/tag/v0.2.0">Release files <span aria-hidden="true">↗</span></a>
-    </header>
-    <main class="watch">
-      <div class="watch-intro">
-        <p class="platform">Android 0.2.0 · 2 min 24 sec · English narration</p>
-        <h1>Watch the<br>first match.</h1>
-        <p class="lead">Watch the test wallet verify the public domain, approve a match and follow both simulated decisions through the closing price. The demo also revisits offline strategy entry on a Seeker.</p>
-        <div class="actions">
-          <a class="primary" href="https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/GhostWallet-0.2.0-release.apk">Install the APK <span aria-hidden="true">↓</span></a>
-          <a class="secondary" href="https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/Ghost-Wallet-verified-demo.mp4">Download video <span aria-hidden="true">↓</span></a>
-        </div>
+  <header class="wrap topbar">
+    <a class="brand" href="/"><img src="/icon.png" width="36" height="36" alt="">Ghost Wallet</a>
+    <nav aria-label="Main"><a href="/#replay">Try a replay</a><a href="/#download">Get the app</a></nav>
+  </header>
+  <main class="wrap watch">
+    <div class="watch-heading">
+      <h1>What if you’d held <em>SOL?</em></h1>
+      <p class="fine">1:10 &nbsp;·&nbsp; English &nbsp;·&nbsp; <a href="#seeker">Seeker screenshots</a> &nbsp;·&nbsp; <a href="/demo.en.vtt" download>Captions ↓</a></p>
+    </div>
+    <div class="player">
+      <a href="https://youtu.be/ElM-gij2DfU" id="play" aria-label="Play the Ghost Wallet demo on YouTube">
+        <img src="/demo-poster.jpg" alt="Ghost Wallet Android demo" fetchpriority="high">
+        <span><svg viewBox="0 0 20 20" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3a1 1 0 011.5-.87l12 7a1 1 0 010 1.74l-12 7A1 1 0 014 17Z"/></svg></span>
+      </a>
+    </div>
+    <div class="watch-foot">
+      <div>
+        <p id="footage">Buy now or wait? Watch two ghosts try both choices with the same practice funds. Then change the rule, check your weekly report or send a friend the challenge.</p>
+        <p class="sources">Recorded on a physical Solana Seeker with Ghost Wallet 0.4.0. At 0:27, Solana Mobile Fake Wallet signs one off-chain rules message. The phone verifies it locally. At 0:45, two prices 68 seconds apart show why waiting won by 0.013601 USDC. All trades are simulated.</p>
+        <p class="sources">Powered by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> · On-chain data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · Quotes from <a href="https://developers.jup.ag/docs/swap">Jupiter</a></p>
       </div>
-      <video controls playsinline preload="metadata" poster="/demo-poster.jpg" aria-label="Ghost Wallet narrated Android demonstration">
-        <source src="/demo.mp4" type="video/mp4">
-        <source src="https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/Ghost-Wallet-verified-demo.mp4" type="video/mp4">
-        <track label="English" kind="captions" srclang="en" src="/demo.en.vtt">
-        <a href="https://github.com/openai-lover/ghost-wallet-seeker/releases/download/v0.2.0/Ghost-Wallet-verified-demo.mp4">Download the demo video</a>
-      </video>
-    </main>
-  </div>
+      <div class="actions">
+        <a class="primary" href="/GhostWallet-0.4.0-release.apk" download>APK v0.4.0 ↓</a>
+        <a class="secondary" href="https://youtu.be/ElM-gij2DfU">YouTube ↗</a>
+      </div>
+    </div>
+    <details id="captions">
+      <summary>English transcript</summary>
+      <p id="transcript"><a href="/demo.en.vtt" download>Download English captions</a></p>
+    </details>
+    <section id="seeker" aria-labelledby="screens-title">
+      <p class="eyebrow">Solana Seeker <span> / </span> Android 0.4.0</p>
+      <h2 id="screens-title">What changed when we waited?</h2>
+      <div class="device-shots">
+        <figure>
+          <figcaption><strong>01 &nbsp; Four ghosts</strong>Holding SOL beat cash by 6.21 practice USDC in the portfolio.</figcaption>
+          <a href="/ghost-home.png"><img loading="lazy" src="/ghost-home.png" width="770" height="1586" alt="The portfolio compares holding, cash and dips of 3% and 5%"></a>
+        </figure>
+        <figure>
+          <figcaption><strong>02 &nbsp; One signature</strong>In a separate match, the phone verified both rules before checking the price.</figcaption>
+          <a href="/ghost-verified.png"><img loading="lazy" src="/ghost-verified.png" width="770" height="1552" alt="The Ed25519 verification and Jupiter quote shown on the Seeker"></a>
+        </figure>
+        <figure>
+          <figcaption><strong>03 &nbsp; 68 seconds later</strong>Waiting won this time. The price fell, but never far enough at the close to trigger B’s buy.</figcaption>
+          <a href="/ghost-match.png"><img loading="lazy" src="/ghost-match.png" width="770" height="1470" alt="Ghost B leads by 0.013601 practice USDC after the close"></a>
+        </figure>
+      </div>
+      <p class="sources">12 December 2026 · 23:06:52 to 23:08:00 KST · <a href="/GhostWallet-0.4.0-source.zip" download>Download source, tests and match record ↓</a></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="/">← Back to Ghost Wallet</a>
+    <nav aria-label="Downloads">
+      <a href="/GhostWallet-0.4.0-release.apk.sha256" download>APK SHA-256 ↓</a>
+      <a href="/GhostWallet-0.4.0-source.zip" download>Exact v0.4.0 source ZIP ↓</a>
+      <a href="https://github.com/openai-lover/ghost-wallet-seeker">GitHub · 0.4.0 source ↗</a>
+      <a href="https://youtu.be/0F8NYORm3KQ">v0.3.0 demo ↗</a>
+    </nav>
+  </footer>
+  <script>
+    const poster = document.getElementById('play')
+    poster.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+      event.preventDefault()
+      const frame = document.createElement('iframe')
+      frame.title = 'Ghost Wallet · English product demo'
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      frame.allowFullscreen = true
+      frame.referrerPolicy = 'strict-origin-when-cross-origin'
+      frame.src = 'https://www.youtube-nocookie.com/embed/ElM-gij2DfU?autoplay=1&playsinline=1&rel=0&cc_lang_pref=en'
+      poster.replaceWith(frame)
+      frame.focus()
+    })
+    document.getElementById('captions').addEventListener('toggle', async () => {
+      try {
+        const response = await fetch('/demo.en.vtt')
+        if (!response.ok) return
+        const vtt = (await response.text()).replace(/\r/g, '')
+        if (!vtt.trimStart().startsWith('WEBVTT')) return
+        const lines = vtt.split(/\n\n+/).flatMap(cue => {
+          const rows = cue.split('\n')
+          const time = rows.findIndex(row => row.includes(' --> '))
+          return time < 0 ? [] : [rows.slice(time + 1).join(' ').trim()]
+        }).filter(Boolean)
+        if (lines.length) document.getElementById('transcript').textContent = lines.join(' ')
+      } catch { /* The caption file also has a direct download link. */ }
+    }, { once: true })
+  </script>
 </body>
 </html>
